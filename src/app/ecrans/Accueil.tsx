@@ -194,6 +194,10 @@ export function Accueil() {
                 <Icone nom="suite" taille={18} />
               </button>
             </form>
+            <Link to="/importer" className="secondaire mt-3 w-full">
+              <Icone nom="importer" taille={18} />
+              {t('import.lien')}
+            </Link>
           </div>
           {vide && (
             <div className="relative hidden place-items-center bg-linear-to-br from-[#eef4ff] to-[#dee8ff] p-5 md:grid">

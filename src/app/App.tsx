@@ -10,6 +10,11 @@ const EcranEditeur = lazy(() =>
   import('../features/editeur/EcranEditeur').then((m) => ({ default: m.EcranEditeur })),
 );
 
+// Import : pdfjs et mammoth chargés seulement sur cet écran.
+const EcranImport = lazy(() =>
+  import('../features/import/EcranImport').then((m) => ({ default: m.EcranImport })),
+);
+
 export function App() {
   useEffect(() => installerSauvegardeSortie(), []);
   return (
@@ -22,6 +27,14 @@ export function App() {
             element={
               <Suspense fallback={<p className="p-4 text-slate-600">…</p>}>
                 <EcranEditeur />
+              </Suspense>
+            }
+          />
+          <Route
+            path="importer"
+            element={
+              <Suspense fallback={<p className="p-4 text-slate-600">…</p>}>
+                <EcranImport />
               </Suspense>
             }
           />
