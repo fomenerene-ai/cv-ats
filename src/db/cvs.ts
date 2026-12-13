@@ -1,8 +1,13 @@
+import { appliquerModele } from '../data/modeles';
 import { creerCv, cvSchema, type Cv, type Langue } from '../schema';
 import { db } from './db';
 
-export async function creerEtEnregistrerCv(nom: string, langue: Langue): Promise<Cv> {
-  const cv = creerCv(nom, langue);
+export async function creerEtEnregistrerCv(
+  nom: string,
+  langue: Langue,
+  modele = 'generaliste',
+): Promise<Cv> {
+  const cv = appliquerModele(creerCv(nom, langue), modele);
   await db.cvs.add(cv);
   return cv;
 }
