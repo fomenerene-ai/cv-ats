@@ -1,3 +1,29 @@
-# cv-ats
+# CV ATS
 
-PWA personnelle de CV optimisés ATS
+PWA personnelle pour créer des CV FR et EN lisibles par les logiciels de recrutement (ATS),
+mesurer leur compatibilité avec une offre et suivre ses candidatures.
+
+Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (IndexedDB).
+
+- Application : https://fomenerene-ai.github.io/cv-ats/
+- Feuille de route : [docs/roadmap.md](docs/roadmap.md)
+- Modèle de données : [docs/modele-donnees.md](docs/modele-donnees.md)
+
+## Développement
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173/cv-ats/
+npm test           # Vitest
+npm run test:e2e   # Playwright (build + preview automatiques)
+npm run build
+```
+
+Déploiement : chaque push sur `main` publie sur GitHub Pages après les tests.
+
+## Installer sur téléphone
+
+- **Android** : ouvrir l'adresse dans Chrome, menu ⋮, « Installer l'application ».
+- **iPhone** : ouvrir l'adresse dans Safari, Partager, « Sur l'écran d'accueil ».
+
+Pensez à exporter vos données (Paramètres, « Exporter en JSON ») de temps en temps.

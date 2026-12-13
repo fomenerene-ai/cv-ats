@@ -20,26 +20,31 @@ Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
 
 ## Structure des dossiers
 
-Cible, complétée phase après phase. Un dossier absent n'existe pas encore.
-
 ```
-.github/workflows/   CI (tests) et déploiement Pages
-docs/                roadmap.md, vérifications manuelles, rapports de phase
-public/              icônes PWA, polices
+.github/workflows/   tests.yml (branches, PR), deploy.yml (main → Pages)
+docs/                roadmap, modèle de données, vérifications manuelles par phase
+public/              favicon, icons/ (générées par scripts/make-icons.mjs)
+scripts/             outils Node (icônes)
 src/
-  app/               App, routes (HashRouter), layout
-  features/          un dossier par domaine (cv, editeur, ats, ia, candidatures, sauvegarde)
-  schema/            types et schémas Zod (source de vérité du CV)
-  db/                Dexie : base, tables, migrations
-  store/             stores Zustand
-  i18n/              config i18next, fr.json, en.json
-  ai/prompts/        prompts versionnés (Phase 3)
-  lib/               utilitaires purs
+  main.tsx           initialise i18n puis monte l'app
+  app/               App (HashRouter), Layout, ecrans/, composants/
+  schema/            schémas Zod et types inférés : source de vérité
+  db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
+  store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms)
+  i18n/              index.ts, fr.json, en.json
 tests/
-  unit/              Vitest
-  e2e/               Playwright
-extension/           extension navigateur (Phase 6)
+  unit/              Vitest (jsdom + fake-indexeddb)
+  e2e/               Playwright (projets mobile-390 et desktop, locale fr-FR)
 ```
+
+À venir : `src/features/` (Phase 1), `src/ai/prompts/` (Phase 3), `extension/` (Phase 6).
+
+## Conventions de code
+
+- Domaine en français (noms de fichiers, fonctions, clés i18n), comme le modèle de données.
+- Toute écriture d'un CV passe par `enregistrerCv` (validation Zod).
+- Tout texte d'interface passe par i18next ; `fr.json` et `en.json` gardent les mêmes clés (test).
+- Pas de tiret cadratin ni demi-cadratin dans les textes (test).
 
 ## Commandes
 
@@ -83,4 +88,4 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 
 ## État
 
-Phase en cours : 0 (plan en attente de validation).
+Phase 0 livrée sur `phase-0-fondations`, en attente de validation. Phase suivante : 1 (éditeur et export PDF), non commencée.
