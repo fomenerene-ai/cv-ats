@@ -444,6 +444,7 @@
     }
   },
   "ia": {
+    "quitter": "Dismiss dialog",
     "encours": "Thinking…",
     "annuler": "Cancel",
     "appliquer": "Apply",

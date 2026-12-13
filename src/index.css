@@ -229,3 +229,17 @@ body {
     box-shadow: 0 -4px 16px #13275b0c;
   }
 }
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: entree 0.16s ease-out;
+  }
+  @keyframes entree {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

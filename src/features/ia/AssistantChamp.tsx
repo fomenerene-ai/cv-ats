@@ -74,11 +74,11 @@ export function AssistantChamp({ fonctions, valeur, onAppliquer, contexte }: Pro
                 <li key={f}>
                   <button
                     type="button"
-                    className="w-full rounded-md border border-slate-200 p-3 text-left hover:bg-violet-50 disabled:opacity-50"
+                    className="w-full rounded-xl border border-slate-200 px-4 py-3 text-left hover:border-violet-300 hover:bg-violet-50 disabled:bg-slate-50 disabled:text-slate-600"
                     disabled={bloque}
                     onClick={() => (AVEC_TON.includes(f) ? setChoix(f) : demarrer(f))}
                   >
-                    <span className="block font-medium">{t(`ia.fonction.${f}`)}</span>
+                    <span className="mb-1 block font-semibold">{t(`ia.fonction.${f}`)}</span>
                     <span className="block text-slate-600">
                       {bloque ? t('ia.champVide') : t(`ia.aide.${f}`)}
                     </span>

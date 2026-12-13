@@ -444,6 +444,7 @@
     }
   },
   "ia": {
+    "quitter": "Quitter la fenêtre",
     "encours": "Réflexion…",
     "annuler": "Annuler",
     "appliquer": "Appliquer",
