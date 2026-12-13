@@ -62,6 +62,10 @@
     "fermer": "Close"
   },
   "ed": {
+    "reduire": "Zoom out",
+    "agrandir": "Zoom in",
+    "reinitialiser": "Zoom {{zoom}}%. Fit to panel",
+    "zoom": "{{zoom}}%",
     "onglets": "Editor sections",
     "onglet": {
       "contenu": "Content",

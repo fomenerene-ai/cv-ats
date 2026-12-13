@@ -243,3 +243,29 @@ html:has(dialog[open]) {
     }
   }
 }
+.planche {
+  background: #e8edf5 radial-gradient(#ced7e5 0.9px, transparent 0.9px) 0 0/14px 14px;
+  padding-block: 0 12px;
+}
+.planche [role='status'] {
+  background: white;
+  padding: 10px 16px;
+  margin: 0;
+}
+.planche > div {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.planche [role='status'] {
+  position: sticky;
+  left: 0;
+}
+.planche [data-testid='apercu'] {
+  width: var(--zoom);
+  padding: 16px 8px 4px;
+}
+@media (width>=64rem) {
+  .planche [data-testid='apercu'] {
+    padding: 22px 24px 12px;
+  }
+}

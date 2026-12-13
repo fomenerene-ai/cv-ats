@@ -62,6 +62,10 @@
     "fermer": "Fermer"
   },
   "ed": {
+    "reduire": "Réduire le zoom",
+    "agrandir": "Agrandir le document",
+    "reinitialiser": "Zoom à {{zoom}} %. Rétablir la largeur du panneau",
+    "zoom": "{{zoom}} %",
     "onglets": "Sections de l'éditeur",
     "onglet": {
       "contenu": "Contenu",

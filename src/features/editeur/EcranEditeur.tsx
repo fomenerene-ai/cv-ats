@@ -1,3 +1,4 @@
+import { CadreApercu } from './CadreApercu';
 import { AideIa } from '../ia/AideIa';
 import { Icone } from '../../app/composants/Icone';
 import type { KeyboardEvent } from 'react';
@@ -244,7 +245,9 @@ export function EcranEditeur() {
               aria-labelledby="onglet-apercu"
               className="lg:hidden"
             >
-              <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+              <CadreApercu>
+                <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+              </CadreApercu>
             </div>
           )}
           {onglet === 'analyse' && !large && (
@@ -297,7 +300,9 @@ export function EcranEditeur() {
               </div>
               <div role="tabpanel" id={`panneau-${volet}`} aria-labelledby={`onglet-${volet}`}>
                 {volet === 'apercu' ? (
-                  <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+                  <CadreApercu>
+                    <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+                  </CadreApercu>
                 ) : (
                   analyse
                 )}
