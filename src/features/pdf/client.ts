@@ -2,7 +2,7 @@ import type { Cv } from '../../schema';
 import type { ResultatPdf } from './generer';
 import type { Demande, Reponse } from './travailleur';
 
-const dossierPolices = () =>
+export const dossierPolices = () =>
   new URL(`${import.meta.env.BASE_URL}fonts/`, window.location.origin).href;
 
 let travailleur: Worker | null = null;
