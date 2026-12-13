@@ -31,6 +31,7 @@ export async function simulerApi(page: Page, repondre: (a: AppelSimule) => unkno
     const corps = req.postDataJSON() as {
       model: string;
       system: string;
+      stream?: boolean;
       messages: { content: string }[];
     };
     const a = {
@@ -39,6 +40,41 @@ export async function simulerApi(page: Page, repondre: (a: AppelSimule) => unkno
       model: corps.model,
     };
     appels.push(a);
+    if (corps.stream) {
+      // Réponse en flux (coach) : événements SSE de l'API Messages.
+      const texte = String(repondre(a));
+      const ev = (type: string, data: object) =>
+        `event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`;
+      const morceaux = texte.match(/.{1,12}/gs) ?? [];
+      const body = [
+        ev('message_start', {
+          message: {
+            id: 'msg_flux',
+            type: 'message',
+            role: 'assistant',
+            model: corps.model,
+            content: [],
+            stop_reason: null,
+            stop_sequence: null,
+            usage: { input_tokens: 500, output_tokens: 0 },
+          },
+        }),
+        ev('content_block_start', { index: 0, content_block: { type: 'text', text: '' } }),
+        ...morceaux.map((m) =>
+          ev('content_block_delta', { index: 0, delta: { type: 'text_delta', text: m } }),
+        ),
+        ev('content_block_stop', { index: 0 }),
+        ev('message_delta', {
+          delta: { stop_reason: 'end_turn', stop_sequence: null },
+          usage: { output_tokens: 80 },
+        }),
+        ev('message_stop', {}),
+      ].join('');
+      return route.fulfill({
+        headers: { ...CORS, 'content-type': 'text/event-stream' },
+        body,
+      });
+    }
     await route.fulfill({
       headers: CORS,
       json: {
