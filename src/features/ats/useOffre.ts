@@ -3,7 +3,11 @@ import { enregistrerOffre, lireOffre } from '../../db/offres';
 import { nouvelId, type Cv, type Offre } from '../../schema';
 import { useCvStore } from '../../store/cvStore';
 
-type Champs = Pick<Offre, 'titre' | 'entreprise' | 'texte'>;
+export type ChampsOffre = Pick<
+  Offre,
+  'titre' | 'entreprise' | 'texte' | 'motsClesIa' | 'utiliserIa'
+>;
+type Champs = ChampsOffre;
 const VIDE: Champs = { titre: '', entreprise: '', texte: '' };
 
 /**

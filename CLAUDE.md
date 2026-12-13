@@ -47,14 +47,22 @@ src/
   db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
   store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms), navigationStore
                      (champ demandé par le rapport ATS)
+  ai/                client.ts (SDK navigateur, erreurs typées, flux), gardeFou.ts ([X] pour tout
+                     nombre absent de la source), texteCv.ts (CV minimal envoyé : ni nom, ni contact),
+                     prompts/ (commun.ts : REGLE_VERITE, definir() ; champ.ts, cv.ts, coach.ts)
+  features/ia/       BoutonIa (grisé sans clé), Dialogue, PanneauSuggestion et RevueBlocs (avant/après),
+                     AssistantChamp, PropositionConstat, AdaptationOffre, TraductionCv, MotsClesIa,
+                     AssistantCompetences, Coach
+  store/iaStore.ts   clé, modèles, compteur de tokens, consentement
   i18n/              index.ts, fr.json, en.json
 tests/
   fixtures/          CV complets FR et EN
   unit/              Vitest (jsdom + fake-indexeddb ; tests PDF en environnement node)
   e2e/               Playwright (projets mobile-390 et desktop, locale fr-FR)
+  reel/              prompts contre la vraie API (npm run test:ia-reel), jamais en CI
 ```
 
-À venir : `src/ai/prompts/` (Phase 3), `extension/` (Phase 6).
+À venir : `extension/` (Phase 6).
 
 ## Conventions de code
 
@@ -109,8 +117,18 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 
 - Phase 0 : livrée, fusionnée, déployée.
 - Phase 1 : validée (PR #2).
-- Phase 2 : livrée sur `phase-2-ats`, en attente de validation.
-- Phase suivante : 3 (IA via l'API Claude), non commencée.
+- Phase 2 : livrée sur `phase-2-ats` (PR #3), en attente de fusion.
+- Phase 3 : livrée sur `phase-3-ia`, PR empilée sur `phase-2-ats`, en attente de validation.
+- Phase suivante : 4 (import, exports, partage).
+
+Conventions Phase 3 :
+
+- Tout prompt se construit avec `definir()` (ou inclut `REGLE_VERITE`) ; `tests/unit/prompts.test.ts`
+  charge tous les modules de `src/ai/prompts` et le vérifie. Modifier un prompt incrémente sa `version`.
+- Toute sortie IA passe `protegerNombres` (source = CV, plus notes ou messages de l'utilisateur ;
+  jamais l'offre) avant affichage. Modification globale : copie du CV, original intact.
+- Tests : API simulée par `page.route('https://api.anthropic.com/**')` (`tests/e2e/outilsIa.ts`).
+  La CI n'appelle jamais l'API. Aucune clé dans le dépôt.
 
 Conventions Phase 2 : tout champ de l'éditeur porte l'identifiant `idChamp(cible)`
 (`src/features/ats/types.ts`) ; un nouveau champ doit recevoir sa prop `nom`. Les seuils

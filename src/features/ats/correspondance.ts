@@ -44,7 +44,8 @@ export function comparer(motsCles: MotCle[], texteCv: string): Correspondance {
   const total = Math.max(cv.length, 1);
   const presents = new Set(cv);
   const resultats = motsCles.map((m) => {
-    const occurrences = compter(m.cles, cv);
+    const occurrences =
+      compter(m.cles, cv) + (m.variantes ?? []).reduce((n, v) => n + compter(v, cv), 0);
     const utiles = m.cles.filter((k) => !estLiaison(k) && !estMotVide(k));
     const partPresente = utiles.length
       ? utiles.filter((k) => presents.has(k)).length / utiles.length

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useCvStore } from '../../store/cvStore';
@@ -8,6 +8,7 @@ import { PanneauAnalyse } from '../ats/ui/PanneauAnalyse';
 import { useAllerAuChamp } from '../ats/useAllerAuChamp';
 import { useAnalyse } from '../ats/useAnalyse';
 import { useOffre } from '../ats/useOffre';
+import { motsClesDepuisIa } from '../ats/offre';
 import { useMediaQuery } from '../../app/composants/useMediaQuery';
 import { Apercu } from '../apercu/Apercu';
 import { usePdf } from '../apercu/usePdf';
@@ -17,6 +18,8 @@ import { boutonPrincipal } from './champs/styles';
 import { FormCoordonnees } from './formulaires/FormCoordonnees';
 import { PanneauFormat } from './PanneauFormat';
 import { PanneauSections } from './PanneauSections';
+import { TraductionCv } from '../ia/TraductionCv';
+import { Coach } from '../ia/Coach';
 
 type Onglet = 'contenu' | 'format' | 'apercu' | 'analyse';
 type Volet = 'apercu' | 'analyse';
@@ -31,7 +34,12 @@ export function EcranEditeur() {
   const [export_, setExport] = useState<'repos' | 'encours' | 'erreur'>('repos');
   const pdf = usePdf(cv && cv.id === id ? cv : null);
   const offre = useOffre(cv && cv.id === id ? cv : null);
-  const ats = useAnalyse(pdf.pour, pdf.resultat, offre.champs.texte);
+  const { motsClesIa, utiliserIa } = offre.champs;
+  const enrichis = useMemo(
+    () => (utiliserIa && motsClesIa?.length ? motsClesDepuisIa(motsClesIa) : undefined),
+    [utiliserIa, motsClesIa],
+  );
+  const ats = useAnalyse(pdf.pour, pdf.resultat, offre.champs.texte, enrichis);
   const [volet, setVolet] = useState<Volet>('apercu');
   // Mobile : après un clic dans le rapport, un bouton ramène à l'analyse.
   const [retour, setRetour] = useState(false);
@@ -110,6 +118,8 @@ export function EcranEditeur() {
         <p role="status" aria-live="polite" className="text-sm text-slate-600" data-testid="etat">
           {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
         </p>
+        <TraductionCv cv={cv} />
+        <Coach cv={cv} />
         <button
           type="button"
           className={boutonPrincipal}

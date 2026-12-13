@@ -20,8 +20,8 @@ export function commenceParVerbe(texte: string, langue: 'fr' | 'en'): boolean {
   return VERBES[langue].has(premierMot(texte));
 }
 
-/** Contient un chiffre, un pourcentage, un montant ou un repère [X %] à compléter. */
-export const estChiffree = (t: string) => /\d|\[x\s*%?\]/i.test(t);
+/** Contient un chiffre ou un repère à compléter : [X], [X %], [X €], [X k€], [X jours]. */
+export const estChiffree = (t: string) => /\d|\[\s*x\b[^\]]*\]/i.test(t);
 
 const PRONOMS = {
   fr: /(^|[\s'’])(je|j|moi|mon|ma|mes)(?=[\s'’]|$)/i,

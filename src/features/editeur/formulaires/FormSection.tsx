@@ -5,6 +5,13 @@ import { ChampMois } from '../champs/ChampMois';
 import { ChampMots } from '../champs/ChampMots';
 import { ChampPuces } from '../champs/ChampPuces';
 import { ChampTexte } from '../champs/ChampTexte';
+import { AssistantChamp } from '../../ia/AssistantChamp';
+import { AssistantCompetences } from '../../ia/AssistantCompetences';
+import type { FonctionChamp } from '../../ia/suggestions';
+
+const PUCES_IA: FonctionChamp[] = ['puces', 'verbes', 'chiffres', 'correction', 'cliches'];
+const TEXTE_IA: FonctionChamp[] = ['correction', 'cliches'];
+const PROFIL_IA: FonctionChamp[] = ['profil', 'correction', 'cliches'];
 import { ListeItems } from '../ListeItems';
 import {
   ajouterItem,
@@ -81,16 +88,24 @@ export function FormSection({ section }: { section: Section }) {
           libelleAjout={t('ed.ajouterProfil')}
           resume={() => ''}
           rendu={(it) => (
-            <ChampTexte
-              nom="texte"
-              label={t('ed.profil')}
-              aide={t('ed.profilAide')}
-              multiligne
-              lignes={5}
-              maxLength={2000}
-              value={it.texte}
-              onChange={(texte) => maj<'profil'>(it.id)({ texte })}
-            />
+            <>
+              <ChampTexte
+                nom="texte"
+                label={t('ed.profil')}
+                aide={t('ed.profilAide')}
+                multiligne
+                lignes={5}
+                maxLength={2000}
+                value={it.texte}
+                onChange={(texte) => maj<'profil'>(it.id)({ texte })}
+              />
+              <AssistantChamp
+                fonctions={PROFIL_IA}
+                valeur={it.texte}
+                contexte={t('ed.profil')}
+                onAppliquer={(v) => maj<'profil'>(it.id)({ texte: v as string })}
+              />
+            </>
           )}
         />
       );
@@ -131,6 +146,12 @@ export function FormSection({ section }: { section: Section }) {
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                />
+                <AssistantChamp
+                  fonctions={PUCES_IA}
+                  valeur={it.puces}
+                  contexte={[it.poste, it.employeur].filter(Boolean).join(', ')}
+                  onAppliquer={(v) => m({ puces: v as string[] })}
                 />
               </>
             );
@@ -177,6 +198,12 @@ export function FormSection({ section }: { section: Section }) {
                   value={it.details}
                   onChange={(details) => m({ details })}
                 />
+                <AssistantChamp
+                  fonctions={TEXTE_IA}
+                  valeur={it.details}
+                  contexte={[it.diplome, it.etablissement].filter(Boolean).join(', ')}
+                  onAppliquer={(v) => m({ details: v as string })}
+                />
               </>
             );
           }}
@@ -209,6 +236,10 @@ export function FormSection({ section }: { section: Section }) {
                 <SuggestionsCompetences
                   presentes={it.competences}
                   onAjouter={(c) => m({ competences: [...it.competences, c] })}
+                />
+                <AssistantCompetences
+                  valeur={it.competences}
+                  onAppliquer={(competences) => m({ competences })}
                 />
               </>
             );
@@ -313,11 +344,23 @@ export function FormSection({ section }: { section: Section }) {
                   value={it.description}
                   onChange={(description) => m({ description })}
                 />
+                <AssistantChamp
+                  fonctions={TEXTE_IA}
+                  valeur={it.description}
+                  contexte={it.nom}
+                  onAppliquer={(v) => m({ description: v as string })}
+                />
                 <ChampPuces
                   nom="puces"
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                />
+                <AssistantChamp
+                  fonctions={PUCES_IA}
+                  valeur={it.puces}
+                  contexte={it.nom}
+                  onAppliquer={(v) => m({ puces: v as string[] })}
                 />
               </>
             );
@@ -375,11 +418,23 @@ export function FormSection({ section }: { section: Section }) {
                   value={it.description}
                   onChange={(description) => m({ description })}
                 />
+                <AssistantChamp
+                  fonctions={TEXTE_IA}
+                  valeur={it.description}
+                  contexte={[it.titre, it.sousTitre].filter(Boolean).join(', ')}
+                  onAppliquer={(v) => m({ description: v as string })}
+                />
                 <ChampPuces
                   nom="puces"
                   label={t('ed.puces')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                />
+                <AssistantChamp
+                  fonctions={PUCES_IA}
+                  valeur={it.puces}
+                  contexte={[it.titre, it.sousTitre].filter(Boolean).join(', ')}
+                  onAppliquer={(v) => m({ puces: v as string[] })}
                 />
               </>
             );

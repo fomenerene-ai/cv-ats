@@ -4,6 +4,8 @@ import { changerLangue } from '../../i18n';
 import { importerTout, telechargerSauvegarde } from '../../db/sauvegarde';
 import { demanderStockagePersistant } from '../../db/persistance';
 import type { Langue } from '../../schema';
+import { SectionIa } from '../../features/ia/SectionIa';
+import { useIaStore } from '../../store/iaStore';
 
 const bouton = 'rounded-md bg-accent px-4 py-2 font-medium text-white hover:opacity-90';
 
@@ -21,6 +23,7 @@ export function Parametres() {
     if (!window.confirm(t('parametres.confirmerImport'))) return;
     try {
       const s = await importerTout(await f.text());
+      await useIaStore.getState().charger();
       setMessage({ ok: true, texte: t('parametres.importOk', { cvs: s.tables.cvs.length }) });
     } catch (e) {
       setMessage({
@@ -48,6 +51,8 @@ export function Parametres() {
           <option value="en">{t('langues.en')}</option>
         </select>
       </section>
+
+      <SectionIa />
 
       <section
         aria-labelledby="titre-sauvegarde"
