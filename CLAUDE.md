@@ -1,0 +1,91 @@
+# CLAUDE.md : CV ATS
+
+## Mission
+
+PWA personnelle, gratuite, sans compte ni serveur, pour créer et maintenir des CV FR et EN optimisés pour les ATS.
+Export PDF lisible par les ATS, score de compatibilité avec une offre, aide à la rédaction par l'API Claude sans invention.
+Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
+
+## Stack
+
+- React, Vite, TypeScript strict, Tailwind CSS, Zustand, Zod, i18next (react-i18next).
+- PWA : vite-plugin-pwa (Workbox). Routage : HashRouter (react-router).
+- Stockage : IndexedDB via Dexie. Aucune base distante.
+- PDF : @react-pdf/renderer (polices libres embarquées). Lecture PDF : pdfjs-dist. Word : mammoth (import), docx (export).
+- Glisser-déposer : dnd-kit.
+- IA : appels navigateur directs à l'API Anthropic, clé locale, en-tête `anthropic-dangerous-direct-browser-access: true`.
+- Tests : Vitest (unitaires), Playwright (parcours, viewport 390 px).
+- Hébergement : GitHub Pages, déploiement GitHub Actions à chaque push sur `main`. Vite `base: '/cv-ats/'`.
+- Node 22. TypeScript 6.0.x (TS 7 pas encore supporté par typescript-eslint).
+
+## Structure des dossiers
+
+```
+.github/workflows/   tests.yml (branches, PR), deploy.yml (main → Pages)
+docs/                roadmap, modèle de données, vérifications manuelles par phase
+public/              favicon, icons/ (générées par scripts/make-icons.mjs)
+scripts/             outils Node (icônes)
+src/
+  main.tsx           initialise i18n puis monte l'app
+  app/               App (HashRouter), Layout, ecrans/, composants/
+  schema/            schémas Zod et types inférés : source de vérité
+  db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
+  store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms)
+  i18n/              index.ts, fr.json, en.json
+tests/
+  unit/              Vitest (jsdom + fake-indexeddb)
+  e2e/               Playwright (projets mobile-390 et desktop, locale fr-FR)
+```
+
+À venir : `src/features/` (Phase 1), `src/ai/prompts/` (Phase 3), `extension/` (Phase 6).
+
+## Conventions de code
+
+- Domaine en français (noms de fichiers, fonctions, clés i18n), comme le modèle de données.
+- Toute écriture d'un CV passe par `enregistrerCv` (validation Zod).
+- Tout texte d'interface passe par i18next ; `fr.json` et `en.json` gardent les mêmes clés (test).
+- Pas de tiret cadratin ni demi-cadratin dans les textes (test).
+
+## Commandes
+
+| But                    | Commande                         |
+| ---------------------- | -------------------------------- |
+| Développement          | `npm run dev`                    |
+| Tests unitaires        | `npm test`                       |
+| Tests E2E              | `npm run test:e2e`               |
+| Lint et format         | `npm run lint`, `npm run format` |
+| Build                  | `npm run build`                  |
+| Prévisualiser le build | `npm run preview`                |
+| Déployer               | push sur `main` (GitHub Actions) |
+
+## Principes produit non négociables
+
+1. Source unique de vérité : le CV est un objet JSON validé par Zod. Éditeur, aperçu, analyse ATS et exports lisent ce même objet.
+2. Le PDF exporté est la référence : l'analyse ATS lit le texte extrait du PDF, pas l'écran.
+3. Modèles de CV conformes ATS : une colonne, lecture linéaire ; ni tableau, ni zone de texte, ni icône porteuse d'information ; rien dans en-têtes et pieds de page ; titres standards FR (Expérience professionnelle, Formation, Compétences, Langues, Certifications) et EN (Experience, Education, Skills, Languages, Certifications) ; un seul format de date ; corps 10 à 12 pt, jamais sous 10 pt ; photo optionnelle, désactivée par défaut en format anglo-saxon.
+4. L'IA propose, l'utilisateur valide : avant et après visibles, rien d'automatique.
+5. L'IA n'invente rien : ni expérience, ni chiffre, ni diplôme, ni compétence. Chiffre manquant : repère `[X %]`. Règle présente dans chaque prompt système.
+6. L'app reste entièrement utilisable sans clé API : fonctions IA grisées avec explication.
+7. Aucune donnée ne quitte l'appareil, hors appels IA déclenchés explicitement.
+8. Aucune clé API dans le code, les tests ou le dépôt.
+
+## Protocole de travail
+
+1. Une seule phase à la fois. Jamais la suivante sans accord écrit du product owner.
+2. Début de phase : plan détaillé (fichiers, composants, tests, risques). Aucun code avant validation.
+3. Une branche par phase (`phase-0-fondations`, `phase-1-editeur`...), commits atomiques Conventional Commits, pull request en fin de phase.
+4. Chaque critère de sortie : test automatisé ou procédure manuelle écrite dans `docs/`.
+5. Modifier uniquement les fichiers nécessaires. Pas de refactor non demandé.
+6. Info manquante bloquante : une seule question précise. Sinon, hypothèse écrite dans le rapport.
+7. Exigence impossible ou risquée : le dire avant de coder, proposer une alternative.
+8. Mobile d'abord : chaque écran testé en viewport 390 px.
+9. Accessibilité de base : labels, contrastes, navigation clavier.
+10. Avant d'installer une librairie : vérifier dernière version stable et compatibilité.
+
+## Rapport de fin de phase (format imposé)
+
+Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette technique et limites ; test sur téléphone en 5 étapes maximum ; proposition pour la phase suivante.
+
+## État
+
+Phase 0 livrée sur `phase-0-fondations`, en attente de validation. Phase suivante : 1 (éditeur et export PDF), non commencée.
