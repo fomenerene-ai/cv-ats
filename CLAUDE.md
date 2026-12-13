@@ -17,27 +17,38 @@ Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
 - Tests : Vitest (unitaires), Playwright (parcours, viewport 390 px).
 - Hébergement : GitHub Pages, déploiement GitHub Actions à chaque push sur `main`. Vite `base: '/cv-ats/'`.
 - Node 22. TypeScript 6.0.x (TS 7 pas encore supporté par typescript-eslint).
+- Polices PDF : Source Serif 4 (classique), Source Sans 3 (moderne), Carlito (compact).
 
 ## Structure des dossiers
 
 ```
 .github/workflows/   tests.yml (branches, PR), deploy.yml (main → Pages)
 docs/                roadmap, modèle de données, vérifications manuelles par phase
-public/              favicon, icons/ (générées par scripts/make-icons.mjs)
-scripts/             outils Node (icônes)
+public/              favicon, icons/, fonts/ (TTF libres réduits aux alphabets latins + licences OFL)
+scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices)
 src/
   main.tsx           initialise i18n puis monte l'app
-  app/               App (HashRouter), Layout, ecrans/, composants/
+  app/               App (HashRouter, éditeur chargé à la demande), Layout, ecrans/, composants/
+  features/
+    editeur/         EcranEditeur, PanneauSections (dnd-kit), PanneauFormat, formulaires/, champs/,
+                     operations.ts (fonctions pures sur le CV, testées)
+    pdf/             contenu.ts (ordre de lecture), DocumentCv.tsx (rendu react-pdf), polices, dates,
+                     reglages.ts (ajustement une page), generer.tsx, travailleur.ts (Web Worker),
+                     client.ts (worker ou repli), pdfjs.ts, exporter.ts, nomFichier.ts
+    apercu/          usePdf (recalcul différé), Apercu (canvas pdfjs)
+    competences/     suggestions par métier
+  data/competences/  bibliothèque JSON FR et EN
   schema/            schémas Zod et types inférés : source de vérité
   db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
   store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms)
   i18n/              index.ts, fr.json, en.json
 tests/
-  unit/              Vitest (jsdom + fake-indexeddb)
+  fixtures/          CV complets FR et EN
+  unit/              Vitest (jsdom + fake-indexeddb ; tests PDF en environnement node)
   e2e/               Playwright (projets mobile-390 et desktop, locale fr-FR)
 ```
 
-À venir : `src/features/` (Phase 1), `src/ai/prompts/` (Phase 3), `extension/` (Phase 6).
+À venir : `src/ai/prompts/` (Phase 3), `extension/` (Phase 6).
 
 ## Conventions de code
 
@@ -45,6 +56,8 @@ tests/
 - Toute écriture d'un CV passe par `enregistrerCv` (validation Zod).
 - Tout texte d'interface passe par i18next ; `fr.json` et `en.json` gardent les mêmes clés (test).
 - Pas de tiret cadratin ni demi-cadratin dans les textes (test).
+- PDF : tout texte passe par `preparerContenu` (ordre de lecture). `DocumentCv` met en forme sans ajouter ni retirer de texte. Pas de `textTransform`, pas de `letterSpacing`, pas d'élément `fixed` : ils dégradent l'extraction.
+- Toute modification du rendu PDF doit garder `tests/unit/pdf.test.tsx` vert.
 
 ## Commandes
 
@@ -88,4 +101,6 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 
 ## État
 
-Phase 0 livrée sur `phase-0-fondations`, en attente de validation. Phase suivante : 1 (éditeur et export PDF), non commencée.
+- Phase 0 : livrée, fusionnée, déployée.
+- Phase 1 : livrée sur `phase-1-editeur`, en attente de validation.
+- Phase suivante : 2 (analyse ATS sans IA), non commencée.

@@ -10,6 +10,20 @@ test('écrans sans débordement horizontal à 390 px', async ({ page }) => {
     );
     expect(deborde, route).toBe(false);
   }
+  // Éditeur : toutes les sections ouvertes, puis l'onglet Mise en forme
+  await page.goto('./');
+  await page.getByLabel('Nom du CV').fill('Largeur');
+  await page.getByRole('button', { name: 'Créer' }).click();
+  for (const b of await page.getByRole('button', { expanded: false }).all()) await b.click();
+  for (const b of await page.getByRole('button', { name: /^Ajouter (une|un) / }).all())
+    await b.click();
+  const deborde = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+  expect(await deborde(), 'éditeur contenu').toBe(false);
+  await page.getByRole('tab', { name: 'Mise en forme' }).click();
+  expect(await deborde(), 'éditeur mise en forme').toBe(false);
 });
 
 test('navigation clavier jusqu’au bouton Créer', async ({ page }) => {
