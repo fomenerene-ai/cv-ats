@@ -9,6 +9,7 @@ test('écrans sans débordement horizontal à 390 px', async ({ page }) => {
     './#/candidatures/nouvelle',
     './#/candidatures/statistiques',
     './#/import-offre/abime',
+    './#/realisations',
   ]) {
     await page.goto(route);
     await page.waitForLoadState('networkidle');

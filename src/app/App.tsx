@@ -50,6 +50,13 @@ const EcranImportOffre = lazy(() =>
   })),
 );
 
+// Banque de réalisations.
+const EcranRealisations = lazy(() =>
+  import('../features/realisations/EcranRealisations').then((m) => ({
+    default: m.EcranRealisations,
+  })),
+);
+
 const attente = <p className="p-4 text-slate-600">…</p>;
 
 export function App() {
@@ -120,6 +127,14 @@ export function App() {
             element={
               <Suspense fallback={attente}>
                 <EcranImportOffre />
+              </Suspense>
+            }
+          />
+          <Route
+            path="realisations"
+            element={
+              <Suspense fallback={attente}>
+                <EcranRealisations />
               </Suspense>
             }
           />

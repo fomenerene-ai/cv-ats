@@ -22,6 +22,7 @@ const traces = {
   valider: 'M4 12l5 5L20 6',
   stockage: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
   offre: 'M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0M12 12v3',
+  banque: 'M6 3h12v18l-6-4-6 4Z',
 };
 export function Icone({
   nom,

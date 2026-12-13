@@ -17,7 +17,10 @@ export function Dialogue({
   children,
   actions,
   onFermer,
+  icone = 'ia',
 }: {
+  /** Icône d'en-tête : l'IA par défaut ; une autre pour les fenêtres sans IA. */
+  icone?: Parameters<typeof Icone>[0]['nom'];
   titre: string;
   children: ReactNode;
   actions: Action[];
@@ -45,8 +48,10 @@ export function Dialogue({
       className="fixed inset-0 m-auto mb-0 max-h-[94dvh] w-full max-w-2xl overflow-hidden rounded-t-[22px] bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/45 open:flex open:flex-col sm:mb-auto sm:rounded-[22px]"
     >
       <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
-        <span className="rounded-xl bg-violet-100 p-2 text-violet-800">
-          <Icone nom="ia" />
+        <span
+          className={`rounded-xl p-2 ${icone === 'ia' ? 'bg-violet-100 text-violet-800' : 'bg-accent-light text-accent'}`}
+        >
+          <Icone nom={icone} />
         </span>
         <h2 id={id} className="flex-1 text-lg font-bold">
           {titre}

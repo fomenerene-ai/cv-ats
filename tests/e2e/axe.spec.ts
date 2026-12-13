@@ -50,6 +50,7 @@ test('écrans principaux sans violation grave', async ({ page }) => {
     ['nouvelle candidature', './#/candidatures/nouvelle'],
     ['statistiques', './#/candidatures/statistiques'],
     ['paramètres', './#/parametres'],
+    ['banque', './#/realisations'],
     ['offre reçue invalide', './#/import-offre/abime'],
     ['offre reçue', `./#/import-offre/${OFFRE}`],
   ] as const) {

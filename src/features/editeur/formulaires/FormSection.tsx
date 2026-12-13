@@ -146,6 +146,7 @@ export function FormSection({ section }: { section: Section }) {
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                  banque
                 />
                 <AssistantChamp
                   fonctions={PUCES_IA}
@@ -356,6 +357,7 @@ export function FormSection({ section }: { section: Section }) {
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                  banque
                 />
                 <AssistantChamp
                   fonctions={PUCES_IA}
@@ -430,6 +432,7 @@ export function FormSection({ section }: { section: Section }) {
                   label={t('ed.puces')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
+                  banque
                 />
                 <AssistantChamp
                   fonctions={PUCES_IA}
