@@ -32,6 +32,9 @@ const pastille = {
   mineur: 'bg-slate-100 text-slate-700',
 } as const;
 
+/** Hauteur du bloc score mesurée à 390 px et sur grand écran : réservée pendant le calcul. */
+const HAUTEUR_SCORE = 'min-h-[278px] lg:min-h-[238px]';
+
 export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, onAller }: Props) {
   const { t } = useTranslation();
   return (
@@ -39,12 +42,21 @@ export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, on
       <p
         role="status"
         aria-live="polite"
-        className={`text-sm empty:hidden ${erreur ? 'rounded-xl bg-red-50 p-4 text-red-800' : 'text-slate-600'}`}
+        className={`text-sm empty:hidden ${erreur ? 'rounded-xl bg-red-50 p-4 text-red-800' : analyse ? 'text-slate-600' : 'sr-only'}`}
         data-testid="etat-analyse"
       >
         {erreur ? t('ats.erreur', { message: erreur }) : calcul || !analyse ? t('ats.calcul') : ''}
       </p>
-      {analyse && <Score analyse={analyse} />}
+      {analyse ? (
+        <Score analyse={analyse} />
+      ) : (
+        !erreur && (
+          // Place du score réservée pendant le calcul : rien ne saute à son arrivée.
+          <div aria-hidden className={`surface grid place-items-center p-4 ${HAUTEUR_SCORE}`}>
+            <p className="text-sm text-slate-600">{t('ats.calcul')}</p>
+          </div>
+        )
+      )}
       <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
 
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
@@ -60,7 +72,7 @@ function Score({ analyse }: { analyse: Analyse }) {
   const { t } = useTranslation();
   const { global, parCategorie } = analyse.score;
   return (
-    <section className="surface p-4" aria-labelledby="titre-score">
+    <section className={`surface p-4 ${HAUTEUR_SCORE}`} aria-labelledby="titre-score">
       <div className="flex items-center gap-4">
         <div className={`relative grid size-24 shrink-0 place-items-center ${couleur(global)}`}>
           <svg
