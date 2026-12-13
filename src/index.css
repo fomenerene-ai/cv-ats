@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-accent: #1f3a5f;
+  --color-accent-light: #e8eef5;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
