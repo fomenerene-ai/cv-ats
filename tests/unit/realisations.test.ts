@@ -80,7 +80,7 @@ describe('banque de réalisations', () => {
 });
 
 describe('migration de la base v3 vers v4', () => {
-  it('ajoute la banque sans toucher aux CV', async () => {
+  it('ajoute la banque et la fiche d’entretien sans rien perdre', async () => {
     const nom = 'migration-v4';
     const ancienne = new Dexie(nom);
     ancienne.version(3).stores({
@@ -93,12 +93,27 @@ describe('migration de la base v3 vers v4', () => {
     });
     await ancienne.open();
     await ancienne.table('parametres').add({ cle: 'langue', valeur: 'fr' });
+    await ancienne.table('candidatures').add({
+      id: 'k1',
+      entreprise: 'Acme',
+      poste: 'Analyste',
+      statut: 'entretien',
+      offreId: null,
+      cvId: null,
+      historique: [],
+      creeLe: T.toISOString(),
+      majLe: T.toISOString(),
+    });
     ancienne.close();
 
     const nouvelle = new BaseCv(nom);
     await nouvelle.open();
     expect(await nouvelle.parametres.get('langue')).toEqual({ cle: 'langue', valeur: 'fr' });
     expect(await nouvelle.realisations.count()).toBe(0);
+    expect(await nouvelle.candidatures.get('k1')).toMatchObject({
+      poste: 'Analyste',
+      entretien: '',
+    });
     nouvelle.close();
     await Dexie.delete(nom);
   });

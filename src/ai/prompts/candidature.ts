@@ -79,3 +79,47 @@ Ce que la personne recherche : seulement si le titre visé du CV le dit.`,
   message: (e: { langue: 'fr' | 'en'; ton: Ton; cv: string }) =>
     [bloc('cv', e.cv), `${consigneTon(e.ton)} ${consigneLangue(e.langue)}`].join('\n\n'),
 });
+
+export const MAX_QUESTIONS = 10;
+
+export const schemaEntretien = z.object({
+  questions: z
+    .array(
+      z.object({
+        question: z.string(),
+        pourquoi: z.string().describe('Ce que le recruteur cherche à vérifier, en une phrase.'),
+        situation: z.string(),
+        tache: z.string(),
+        action: z.string(),
+        resultat: z.string(),
+        conseil: z
+          .string()
+          .describe('Vide si la piste suffit. Sinon : ce que le candidat doit préparer lui-même.'),
+      }),
+    )
+    .max(MAX_QUESTIONS),
+  remarques,
+});
+
+/**
+ * Préparation d'entretien : questions tirées de l'offre et du parcours, pistes STAR tirées
+ * du CV et des notes seulement. Sans exemple pertinent, pas de piste : un conseil.
+ */
+export const promptEntretien = definir({
+  id: 'entretien',
+  version: 1,
+  niveau: 'puissant',
+  effort: 'medium',
+  role: "Tu prépares des candidats aux entretiens d'embauche, de façon concrète et honnête.",
+  consignes: `Propose 6 à 8 questions probables pour cet entretien, ${MAX_QUESTIONS} au plus :
+- questions sur les missions et exigences de l'offre ;
+- questions sur le parcours du CV (réalisations, choix, transitions) ;
+- au moins une question sur une exigence de l'offre peu ou pas couverte par le CV.
+Pour chaque question :
+- pourquoi : ce que le recruteur veut vérifier, une phrase ;
+- piste de réponse STAR (situation, tache, action, resultat), construite UNIQUEMENT avec des faits du CV ou des notes. Notes de préparation en phrases courtes, pas un texte à réciter. Résultat chiffré absent du CV et des notes : repère [X] ;
+- si le CV et les notes ne contiennent aucun exemple pertinent : laisse situation, tache, action et resultat vides et indique dans conseil ce que le candidat doit préparer, sans proposer d'exemple inventé.
+L'offre sert à choisir les questions, jamais à fournir des faits sur le candidat.`,
+  schema: schemaEntretien,
+  message: (e: EntreeCandidature) => messageCandidature(e, "Prépare l'entretien."),
+});
