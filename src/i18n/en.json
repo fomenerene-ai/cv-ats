@@ -761,5 +761,21 @@
     "copier": "Copy the bookmark code",
     "copie": "Code copied",
     "confidentialite": "The bookmark sends nothing elsewhere: the offer travels in the app's address, on your device."
+  },
+  "transfert": {
+    "titre": "Move to another device",
+    "aide": "Creates a full backup encrypted with a password. Send it to yourself (AirDrop, Quick Share, email), then import it on the other device with “Import a JSON file”. Without the password, the file is unreadable.",
+    "motDePasse": "Password",
+    "confirmation": "Confirm password",
+    "regle": "At least {{n}} characters. It is never saved: it cannot be recovered.",
+    "different": "The two passwords differ.",
+    "creer": "Create the encrypted file",
+    "encours": "Encrypting…",
+    "fait": "Encrypted file created.",
+    "erreur": "The file could not be created. Try again.",
+    "verrouille": "This file is encrypted. Enter the password chosen when it was created.",
+    "ouvrir": "Decrypt and import",
+    "annuler": "Cancel",
+    "mauvais": "Wrong password or altered file. No data was changed."
   }
 }

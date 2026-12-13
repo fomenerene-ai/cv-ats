@@ -1,5 +1,5 @@
 import { Icone } from '../composants/Icone';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { changerLangue } from '../../i18n';
 import { importerTout, telechargerSauvegarde } from '../../db/sauvegarde';
@@ -7,6 +7,9 @@ import { demanderStockagePersistant } from '../../db/persistance';
 import type { Langue } from '../../schema';
 import { SectionIa } from '../../features/ia/SectionIa';
 import { SectionFavori } from '../../features/importOffre/SectionFavori';
+import { ExportChiffre } from '../../features/transfert/ExportChiffre';
+import { champ, etiquette } from '../../features/editeur/champs/styles';
+import { dechiffrer, ErreurMotDePasse, lireEnveloppe, type Enveloppe } from '../../db/chiffrement';
 import { useIaStore } from '../../store/iaStore';
 
 export function Parametres() {
@@ -19,10 +22,46 @@ export function Parametres() {
     void demanderStockagePersistant().then(setPersistant);
   }, []);
 
+  // Fichier de transfert chiffré : mot de passe demandé avant toute validation.
+  const [verrouille, setVerrouille] = useState<Enveloppe | null>(null);
+  const [mdp, setMdp] = useState('');
+
   async function importer(f: File) {
+    const texte = await f.text();
+    let brut: unknown = null;
+    try {
+      brut = JSON.parse(texte);
+    } catch {
+      // Laissé à importerTout, qui signale un JSON illisible.
+    }
+    const enveloppe = lireEnveloppe(brut);
+    if (enveloppe) {
+      setMessage(null);
+      setMdp('');
+      setVerrouille(enveloppe);
+      return;
+    }
+    await restaurer(texte);
+  }
+
+  async function deverrouiller(e: FormEvent) {
+    e.preventDefault();
+    if (!verrouille) return;
+    try {
+      const texte = await dechiffrer(verrouille, mdp);
+      setVerrouille(null);
+      setMdp('');
+      await restaurer(texte);
+    } catch (err) {
+      if (!(err instanceof ErreurMotDePasse)) throw err;
+      setMessage({ ok: false, texte: t('transfert.mauvais') });
+    }
+  }
+
+  async function restaurer(texte: string) {
     if (!window.confirm(t('parametres.confirmerImport'))) return;
     try {
-      const s = await importerTout(await f.text());
+      const s = await importerTout(texte);
       await useIaStore.getState().charger();
       setMessage({ ok: true, texte: t('parametres.importOk', { cvs: s.tables.cvs.length }) });
     } catch (e) {
@@ -86,6 +125,34 @@ export function Parametres() {
             />
           </label>
         </div>
+        {verrouille && (
+          <form
+            onSubmit={(e) => void deverrouiller(e)}
+            className="space-y-3 rounded-xl bg-slate-50 p-3"
+          >
+            <p className="text-sm text-slate-700">{t('transfert.verrouille')}</p>
+            <label htmlFor="import-mdp" className={etiquette}>
+              {t('transfert.motDePasse')}
+            </label>
+            <input
+              id="import-mdp"
+              type="password"
+              autoComplete="current-password"
+              className={champ}
+              value={mdp}
+              onChange={(e) => setMdp(e.target.value)}
+              autoFocus
+            />
+            <div className="flex flex-wrap gap-2">
+              <button type="submit" className="action" disabled={!mdp}>
+                {t('transfert.ouvrir')}
+              </button>
+              <button type="button" className="secondaire" onClick={() => setVerrouille(null)}>
+                {t('transfert.annuler')}
+              </button>
+            </div>
+          </form>
+        )}
         {message && (
           <p
             role="status"
@@ -98,6 +165,7 @@ export function Parametres() {
             {message.texte}
           </p>
         )}
+        <ExportChiffre />
       </section>
 
       <SectionFavori />

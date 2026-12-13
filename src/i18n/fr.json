@@ -761,5 +761,21 @@
     "copier": "Copier le code du favori",
     "copie": "Code copié",
     "confidentialite": "Le favori n'envoie rien ailleurs : l'offre passe dans l'adresse de l'application, sur votre appareil."
+  },
+  "transfert": {
+    "titre": "Transférer vers un autre appareil",
+    "aide": "Crée une sauvegarde complète chiffrée par un mot de passe. Envoyez-la à vous-même (AirDrop, Quick Share, e-mail), puis importez-la sur l'autre appareil avec « Importer un fichier JSON ». Sans le mot de passe, le fichier est illisible.",
+    "motDePasse": "Mot de passe",
+    "confirmation": "Confirmer le mot de passe",
+    "regle": "Au moins {{n}} caractères. Il n'est jamais enregistré : impossible de le retrouver.",
+    "different": "Les deux mots de passe diffèrent.",
+    "creer": "Créer le fichier chiffré",
+    "encours": "Chiffrement…",
+    "fait": "Fichier chiffré créé.",
+    "erreur": "Le fichier n'a pas pu être créé. Réessayez.",
+    "verrouille": "Ce fichier est chiffré. Saisissez le mot de passe choisi lors de sa création.",
+    "ouvrir": "Déchiffrer et importer",
+    "annuler": "Annuler",
+    "mauvais": "Mot de passe incorrect ou fichier modifié. Aucune donnée n'a été touchée."
   }
 }
