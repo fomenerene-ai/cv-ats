@@ -539,6 +539,30 @@
       "profil": "Rédige ou améliore le résumé à partir du CV.",
       "correction": "Corrige orthographe, grammaire et typographie.",
       "cliches": "Remplace les formules creuses par du concret."
+    },
+    "encoursLong": "L'IA travaille. Cela peut prendre jusqu'à une minute.",
+    "rienAChanger": "L'IA ne propose aucun changement.",
+    "garder": "Garder : {{bloc}}",
+    "traduireVers": "Traduire en {{langue}}",
+    "creerTraduit": "Créer le CV traduit",
+    "adapter": "Adapter le CV à cette offre",
+    "creerVersion": "Créer la version adaptée",
+    "versionAdaptee": "version adaptée",
+    "competencesAvertissement": "Ce sont des pistes. Cochez seulement les compétences que vous maîtrisez réellement : un recruteur peut les vérifier en entretien.",
+    "utiliserMotsCles": "Utiliser les {{n}} mots-clés enrichis par l'IA pour l'analyse",
+    "motsClesAide": "Avant : extraction automatique. Après : mots-clés de l'IA avec synonymes et compétences implicites. Appliquer les enregistre avec l'offre ; une case permet ensuite de revenir à l'extraction automatique.",
+    "importance": {
+      "haute": "exigé",
+      "moyenne": "souhaité",
+      "basse": "implicite"
+    },
+    "coachAide": "Le coach voit votre CV et l'offre liée. Il ne modifie rien. La conversation n'est pas enregistrée.",
+    "coachQuestion": "Votre question au coach",
+    "coachEffacer": "Nouvelle conversation",
+    "envoyer": "Envoyer",
+    "versLangue": {
+      "fr": "français",
+      "en": "anglais"
     }
   }
 }

@@ -539,6 +539,30 @@
       "profil": "Writes or improves the summary from the CV.",
       "correction": "Fixes spelling, grammar and typography.",
       "cliches": "Replaces buzzwords with concrete facts."
+    },
+    "encoursLong": "The AI is working. This may take up to a minute.",
+    "rienAChanger": "The AI suggests no changes.",
+    "garder": "Keep: {{bloc}}",
+    "traduireVers": "Translate to {{langue}}",
+    "creerTraduit": "Create translated resume",
+    "adapter": "Tailor resume to this job",
+    "creerVersion": "Create tailored version",
+    "versionAdaptee": "tailored version",
+    "competencesAvertissement": "These are leads. Only tick skills you truly master: a recruiter may check them in the interview.",
+    "utiliserMotsCles": "Use the {{n}} AI-enriched keywords for the analysis",
+    "motsClesAide": "Before: automatic extraction. After: AI keywords with synonyms and implicit skills. Apply saves them with the job offer; a checkbox lets you switch back to automatic extraction.",
+    "importance": {
+      "haute": "required",
+      "moyenne": "preferred",
+      "basse": "implicit"
+    },
+    "coachAide": "The coach sees your resume and the linked job offer. It changes nothing. The conversation is not saved.",
+    "coachQuestion": "Your question for the coach",
+    "coachEffacer": "New conversation",
+    "envoyer": "Send",
+    "versLangue": {
+      "fr": "French",
+      "en": "English"
     }
   }
 }

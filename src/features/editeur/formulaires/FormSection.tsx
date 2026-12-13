@@ -6,6 +6,7 @@ import { ChampMots } from '../champs/ChampMots';
 import { ChampPuces } from '../champs/ChampPuces';
 import { ChampTexte } from '../champs/ChampTexte';
 import { AssistantChamp } from '../../ia/AssistantChamp';
+import { AssistantCompetences } from '../../ia/AssistantCompetences';
 import type { FonctionChamp } from '../../ia/suggestions';
 
 const PUCES_IA: FonctionChamp[] = ['puces', 'verbes', 'chiffres', 'correction', 'cliches'];
@@ -235,6 +236,10 @@ export function FormSection({ section }: { section: Section }) {
                 <SuggestionsCompetences
                   presentes={it.competences}
                   onAjouter={(c) => m({ competences: [...it.competences, c] })}
+                />
+                <AssistantCompetences
+                  valeur={it.competences}
+                  onAppliquer={(competences) => m({ competences })}
                 />
               </>
             );

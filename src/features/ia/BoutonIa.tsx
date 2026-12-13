@@ -31,6 +31,7 @@ export function BoutonIa({ libelle, onLancer, encours, expliquer = true }: Props
         className={classe}
         disabled={raison !== null || encours}
         aria-describedby={indispo && expliquer ? idAide : undefined}
+        title={indispo ? t(`ia.indispo.${raison}`) : undefined}
         data-testid="bouton-ia"
         onClick={() => (consentement ? onLancer() : setDemande(true))}
       >
