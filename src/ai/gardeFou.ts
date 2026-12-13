@@ -61,13 +61,23 @@ export function protegerNombres(suggestion: string, source: string): Protection 
   return { texte, remplaces };
 }
 
-/** Compétences proposées qui n'apparaissent nulle part dans la source. */
+/**
+ * Compétences proposées qui n'apparaissent nulle part dans la source.
+ * Les variantes d'espacement comptent comme présentes (« Power BI » = « PowerBI »).
+ */
 export function absentesDe(liste: string[], source: string): string[] {
-  const s = ` ${normaliser(source).replace(/[^\p{L}\p{N}+#]+/gu, ' ')} `;
+  const mots = normaliser(source)
+    .replace(/[^\p{L}\p{N}+#]+/gu, ' ')
+    .trim()
+    .split(' ');
+  const s = ` ${mots.join(' ')} `;
+  const colles = new Set<string>();
+  for (let i = 0; i < mots.length; i++)
+    for (let n = 1; n <= 3 && i + n <= mots.length; n++) colles.add(mots.slice(i, i + n).join(''));
   return liste.filter((c) => {
     const k = normaliser(c)
       .replace(/[^\p{L}\p{N}+#]+/gu, ' ')
       .trim();
-    return k !== '' && !s.includes(` ${k} `);
+    return k !== '' && !s.includes(` ${k} `) && !colles.has(k.replaceAll(' ', ''));
   });
 }
