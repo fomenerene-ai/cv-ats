@@ -1,3 +1,5 @@
+import { IllustrationCv } from '../composants/IllustrationCv';
+import { Icone } from '../composants/Icone';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -29,124 +31,198 @@ export function Accueil() {
     timeStyle: 'short',
   });
 
+  const vide = !cvs?.length;
   return (
-    <div className="mx-auto max-w-3xl space-y-8 px-4 py-6">
-      <section aria-labelledby="titre-nouveau" className="rounded-lg bg-white p-4 shadow-sm">
-        <h1 id="titre-nouveau" className="mb-4 text-xl font-semibold">
-          {t('accueil.nouveau')}
+    <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-7 sm:py-10">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-7">
+        <h1 className="flex items-center gap-3 text-[28px] font-bold tracking-tight sm:text-[34px]">
+          {t('app.accueil')}
+          {!vide && (
+            <span className="rounded-xl border border-slate-200 bg-white px-3 py-1 text-base font-semibold text-slate-600">
+              {cvs?.length}
+            </span>
+          )}
         </h1>
-        <form onSubmit={(e) => void creer(e)} className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-          <div>
-            <label htmlFor="nom-cv" className="mb-1 block text-sm font-medium">
-              {t('accueil.nomCv')}
-            </label>
-            <input
-              id="nom-cv"
-              className={champ}
-              value={nom}
-              onChange={(e) => setNom(e.target.value)}
-              placeholder={t('accueil.nomParDefaut')}
-              maxLength={200}
-            />
-          </div>
-          <div>
-            <label htmlFor="langue-cv" className="mb-1 block text-sm font-medium">
-              {t('accueil.langueCv')}
-            </label>
-            <select
-              id="langue-cv"
-              className={champ}
-              value={langue}
-              onChange={(e) => setLangue(e.target.value as Langue)}
-            >
-              <option value="fr">{t('langues.fr')}</option>
-              <option value="en">{t('langues.en')}</option>
-            </select>
-          </div>
+        {!vide && (
           <button
-            type="submit"
-            className="self-end rounded-md bg-accent px-4 py-2 font-medium text-white hover:opacity-90"
+            className="action lg:hidden"
+            type="button"
+            onClick={() => document.getElementById('nom-cv')?.focus()}
           >
-            {t('accueil.creer')}
+            <Icone nom="plus" taille={18} />
+            {t('accueil.nouveau')}
           </button>
-        </form>
-      </section>
-
-      <section aria-labelledby="titre-liste">
-        <h2 id="titre-liste" className="mb-3 text-lg font-semibold">
-          {t('accueil.liste')}
-        </h2>
-        {cvs && cvs.length === 0 && <p className="text-slate-600">{t('accueil.vide')}</p>}
-        <ul className="space-y-2">
-          {cvs?.map((cv) => (
-            <li
-              key={cv.id}
-              className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm"
-              data-testid="cv-ligne"
-            >
-              <Link
-                to={`/cv/${cv.id}`}
-                className="min-w-0 flex-1"
-                aria-label={t('accueil.ouvrir', { nom: cv.nom })}
+        )}
+      </div>
+      <div className={vide ? '' : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'}>
+        {!vide && (
+          <section className="min-w-0" aria-labelledby="titre-liste">
+            <h2 id="titre-liste" className="sr-only">
+              {t('accueil.liste')}
+            </h2>
+            <ul className="space-y-3">
+              {cvs?.map((cv) => (
+                <li
+                  key={cv.id}
+                  className="surface flex items-center gap-2 p-3 hover:border-blue-300 sm:gap-4 sm:p-5"
+                  data-testid="cv-ligne"
+                >
+                  <Link
+                    to={`/cv/${cv.id}`}
+                    className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg sm:gap-4"
+                    aria-label={t('accueil.ouvrir', { nom: cv.nom })}
+                  >
+                    <span className="grid h-14 w-11 shrink-0 place-items-center rounded-lg border border-blue-100 bg-accent-light text-accent sm:h-16 sm:w-14">
+                      <Icone nom="documents" taille={25} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold leading-snug group-hover:text-accent sm:text-lg">
+                        {cv.nom}
+                      </span>
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
+                        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-bold">
+                          {cv.langue.toUpperCase()}
+                        </span>
+                        {t('accueil.majLe', { date: dateCourte.format(new Date(cv.majLe)) })}
+                      </span>
+                    </span>
+                    <span className="hidden items-center gap-1 text-sm font-semibold text-accent sm:flex">
+                      {t('accueil.ouvrirCourt')}
+                      <Icone nom="suite" taille={16} />
+                    </span>
+                  </Link>
+                  <details className="relative">
+                    <summary
+                      className="flex cursor-pointer list-none items-center gap-1 rounded-lg px-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-100 sm:px-3"
+                      aria-label={t('accueil.actions', { nom: cv.nom })}
+                    >
+                      {t('accueil.actionsCourt')}
+                      <Icone nom="bas" taille={15} />
+                    </summary>
+                    <div
+                      className="absolute right-0 z-10 mt-1 flex w-44 flex-col rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200"
+                      onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
+                    >
+                      <button
+                        type="button"
+                        className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
+                        onClick={() => {
+                          const nom = window.prompt(t('accueil.nouveauNom'), cv.nom)?.trim();
+                          if (nom)
+                            void db.cvs.update(cv.id, {
+                              nom: nom.slice(0, 200),
+                              majLe: new Date().toISOString(),
+                            });
+                        }}
+                      >
+                        {t('accueil.renommer')}
+                      </button>
+                      <button
+                        type="button"
+                        className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
+                        onClick={() =>
+                          void db.cvs.add(
+                            dupliquerCv(cv, t('accueil.nomCopie', { nom: cv.nom }).slice(0, 200)),
+                          )
+                        }
+                      >
+                        {t('accueil.dupliquer')}
+                      </button>
+                      <button
+                        type="button"
+                        className="rounded px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+                        onClick={() => {
+                          if (window.confirm(t('accueil.confirmerSuppression', { nom: cv.nom })))
+                            void supprimerCv(cv.id);
+                        }}
+                      >
+                        {t('accueil.supprimer')}
+                      </button>
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section
+          aria-labelledby="titre-nouveau"
+          className={`surface overflow-hidden ${vide ? 'grid md:grid-cols-2' : 'lg:sticky lg:top-5'}`}
+        >
+          <div className={vide ? 'p-5 sm:p-9 lg:px-14 lg:py-10' : 'p-5 sm:p-6'}>
+            <div className="mb-5 flex items-center gap-3">
+              <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-light text-accent">
+                <Icone nom="plus" taille={23} />
+              </div>
+              <h2 id="titre-nouveau" className="text-xl font-bold sm:text-2xl">
+                {t('accueil.nouveau')}
+              </h2>
+            </div>
+            {vide && (
+              <p className="mb-6 text-[15px] leading-6 text-slate-600">{t('accueil.vide')}</p>
+            )}
+            <form onSubmit={(e) => void creer(e)} className="grid gap-4">
+              <div>
+                <label htmlFor="nom-cv" className="mb-1.5 block text-sm font-medium">
+                  {t('accueil.nomCv')}
+                </label>
+                <input
+                  id="nom-cv"
+                  className={champ}
+                  value={nom}
+                  onChange={(e) => setNom(e.target.value)}
+                  placeholder={t('accueil.nomParDefaut')}
+                  maxLength={200}
+                />
+              </div>
+              <div>
+                <label htmlFor="langue-cv" className="mb-1.5 block text-sm font-medium">
+                  {t('accueil.langueCv')}
+                </label>
+                <select
+                  id="langue-cv"
+                  className={champ}
+                  value={langue}
+                  onChange={(e) => setLangue(e.target.value as Langue)}
+                >
+                  <option value="fr">{t('langues.fr')}</option>
+                  <option value="en">{t('langues.en')}</option>
+                </select>
+              </div>
+              <button type="submit" className="action w-full">
+                {t('accueil.creer')}
+                <Icone nom="suite" taille={18} />
+              </button>
+            </form>
+          </div>
+          {vide && (
+            <div className="relative hidden place-items-center bg-linear-to-br from-[#eef4ff] to-[#dee8ff] p-5 md:grid">
+              <IllustrationCv />
+            </div>
+          )}
+        </section>
+      </div>
+      {vide && (
+        <ol className="mt-6 grid gap-5 sm:mt-9 md:grid-cols-3 md:gap-8">
+          {(['contenu', 'analyse', 'telecharger'] as const).map((nom) => (
+            <li key={nom} className="flex gap-3">
+              <span
+                className={`grid size-10 shrink-0 place-items-center rounded-xl ${nom === 'analyse' ? 'bg-violet-100 text-violet-800' : nom === 'contenu' ? 'bg-blue-100 text-accent' : 'bg-teal-100 text-teal-800'}`}
               >
-                <span className="block truncate font-medium">{cv.nom}</span>
-                <span className="block text-sm text-slate-600">
-                  {cv.langue.toUpperCase()} ·{' '}
-                  {t('accueil.majLe', { date: dateCourte.format(new Date(cv.majLe)) })}
-                </span>
-              </Link>
-              <details className="relative">
-                <summary
-                  className="cursor-pointer list-none rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
-                  aria-label={t('accueil.actions', { nom: cv.nom })}
-                >
-                  {t('accueil.actionsCourt')}
-                </summary>
-                <div
-                  className="absolute right-0 z-10 mt-1 flex w-44 flex-col rounded-md bg-white p-1 shadow-lg ring-1 ring-slate-200"
-                  onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
-                >
-                  <button
-                    type="button"
-                    className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
-                    onClick={() => {
-                      const nom = window.prompt(t('accueil.nouveauNom'), cv.nom)?.trim();
-                      if (nom)
-                        void db.cvs.update(cv.id, {
-                          nom: nom.slice(0, 200),
-                          majLe: new Date().toISOString(),
-                        });
-                    }}
-                  >
-                    {t('accueil.renommer')}
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
-                    onClick={() =>
-                      void db.cvs.add(
-                        dupliquerCv(cv, t('accueil.nomCopie', { nom: cv.nom }).slice(0, 200)),
-                      )
-                    }
-                  >
-                    {t('accueil.dupliquer')}
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
-                    onClick={() => {
-                      if (window.confirm(t('accueil.confirmerSuppression', { nom: cv.nom })))
-                        void supprimerCv(cv.id);
-                    }}
-                  >
-                    {t('accueil.supprimer')}
-                  </button>
-                </div>
-              </details>
+                <Icone nom={nom} />
+              </span>
+              <div>
+                <h3 className="font-semibold">{t(`accueil.${nom}`)}</h3>
+                <p className="mt-1 text-sm leading-5 text-slate-600">{t(`accueil.${nom}Aide`)}</p>
+              </div>
             </li>
           ))}
-        </ul>
-      </section>
+        </ol>
+      )}
+      <p className="mt-7 flex items-center gap-2 text-sm text-slate-600 lg:hidden">
+        <Icone nom="securite" className="text-teal-700" taille={18} />
+        {t('app.local')}
+      </p>
     </div>
   );
 }
