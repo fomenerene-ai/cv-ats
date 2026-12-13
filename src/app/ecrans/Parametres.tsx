@@ -1,3 +1,4 @@
+import { Icone } from '../composants/Icone';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { changerLangue } from '../../i18n';
@@ -34,11 +35,12 @@ export function Parametres() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-      <h1 className="text-xl font-semibold">{t('app.parametres')}</h1>
+    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:py-10">
+      <h1 className="text-3xl font-bold">{t('app.parametres')}</h1>
 
-      <section className="rounded-lg bg-white p-4 shadow-sm">
-        <label htmlFor="langue-ui" className="mb-1 block font-medium">
+      <section className="surface p-4 sm:p-6">
+        <label htmlFor="langue-ui" className="titre-bloc mb-3">
+          <Icone nom="langue" />
           {t('parametres.langueInterface')}
         </label>
         <select
@@ -54,10 +56,7 @@ export function Parametres() {
 
       <SectionIa />
 
-      <section
-        aria-labelledby="titre-sauvegarde"
-        className="space-y-3 rounded-lg bg-white p-4 shadow-sm"
-      >
+      <section aria-labelledby="titre-sauvegarde" className="space-y-3 surface p-4 sm:p-6">
         <h2 id="titre-sauvegarde" className="font-medium">
           {t('parametres.sauvegarde')}
         </h2>
@@ -88,8 +87,11 @@ export function Parametres() {
         )}
       </section>
 
-      <section className="space-y-2 rounded-lg bg-white p-4 shadow-sm">
-        <h2 className="font-medium">{t('parametres.stockage')}</h2>
+      <section className="space-y-2 surface p-4 sm:p-6">
+        <h2 className="titre-bloc">
+          <Icone nom="stockage" />
+          {t('parametres.stockage')}
+        </h2>
         {persistant !== null && (
           <p className="text-sm text-slate-700">
             {persistant ? t('parametres.persistant') : t('parametres.nonPersistant')}

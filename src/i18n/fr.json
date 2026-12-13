@@ -486,6 +486,8 @@
       "inconnu": "Erreur inattendue. Réessayez."
     },
     "reglages": {
+      "exemple": "sk-ant-…",
+      "tarif": "Par million de tokens : {{entree}} en entrée et {{sortie}} en sortie.",
       "titre": "Intelligence artificielle (API Claude)",
       "aide": "Facultatif. Sans clé, toute l'app fonctionne ; seules les fonctions marquées ✦ sont grisées.",
       "cle": "Clé API Anthropic",

@@ -486,6 +486,8 @@
       "inconnu": "Unexpected error. Try again."
     },
     "reglages": {
+      "exemple": "sk-ant-…",
+      "tarif": "Per million tokens: {{entree}} input and {{sortie}} output.",
       "titre": "Artificial intelligence (Claude API)",
       "aide": "Optional. Without a key the whole app works; only features marked ✦ are disabled.",
       "cle": "Anthropic API key",

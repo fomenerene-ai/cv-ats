@@ -1,3 +1,4 @@
+import { Icone } from '../../app/composants/Icone';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { testerConnexion, ErreurIa } from '../../ai/client';
@@ -9,7 +10,8 @@ const NIVEAUX: Niveau[] = ['rapide', 'puissant'];
 
 /** Réglages IA : clé, modèles, test de connexion, compteur de tokens. */
 export function SectionIa() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const tarif = new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' });
   const { cle, modeles, usage, definirCle, definirModele, remettreUsage } = useIaStore();
   const [saisie, setSaisie] = useState('');
   const [test, setTest] = useState<
@@ -32,8 +34,9 @@ export function SectionIa() {
   };
 
   return (
-    <section aria-labelledby="titre-ia" className="space-y-4 rounded-lg bg-white p-4 shadow-sm">
-      <h2 id="titre-ia" className="font-medium">
+    <section aria-labelledby="titre-ia" className="surface space-y-4 p-4 sm:p-6">
+      <h2 id="titre-ia" className="titre-bloc">
+        <Icone nom="ia" className="text-violet-700" />
         {t('ia.reglages.titre')}
       </h2>
       <p className="text-sm text-slate-600">{t('ia.reglages.aide')}</p>
@@ -89,20 +92,20 @@ export function SectionIa() {
             className={champ}
             autoComplete="off"
             spellCheck={false}
-            placeholder="sk-ant-…"
+            placeholder={t('ia.reglages.exemple')}
             value={saisie}
             onChange={(e) => setSaisie(e.target.value)}
           />
-          <p className="text-xs text-slate-600">{t('ia.reglages.cleAide')}</p>
+          <p className="text-[13px] leading-5 text-slate-600">{t('ia.reglages.cleAide')}</p>
           <button type="submit" className={boutonPrincipal} disabled={!saisie.trim()}>
             {t('ia.reglages.enregistrer')}
           </button>
         </form>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 border-y border-slate-200 py-5 sm:grid-cols-2">
         {NIVEAUX.map((n) => (
-          <div key={n}>
+          <div className="min-w-0" key={n}>
             <label htmlFor={`modele-${n}`} className={etiquette}>
               {t(`ia.reglages.modele.${n}`)}
             </label>
@@ -110,19 +113,27 @@ export function SectionIa() {
               id={`modele-${n}`}
               className={champ}
               value={modeles[n]}
+              aria-describedby={`prix-${n}`}
               onChange={(e) => void definirModele(n, e.target.value as IdModele)}
             >
               {(Object.keys(MODELES) as IdModele[]).map((m) => (
                 <option key={m} value={m}>
-                  {t('ia.reglages.optionModele', {
-                    nom: MODELES[m].nom,
-                    entree: MODELES[m].entree,
-                    sortie: MODELES[m].sortie,
-                  })}
+                  {MODELES[m].nom}
                 </option>
               ))}
             </select>
-            <p className="mt-1 text-xs text-slate-600">{t(`ia.reglages.usage.${n}`)}</p>
+            <p
+              id={`prix-${n}`}
+              className="my-2 rounded-lg bg-slate-50 p-3 text-[13px] leading-5 text-slate-700"
+            >
+              {t('ia.reglages.tarif', {
+                entree: tarif.format(MODELES[modeles[n]].entree),
+                sortie: tarif.format(MODELES[modeles[n]].sortie),
+              })}
+            </p>
+            <p className="mt-1 text-[13px] leading-5 text-slate-600">
+              {t(`ia.reglages.usage.${n}`)}
+            </p>
           </div>
         ))}
       </div>
@@ -148,7 +159,7 @@ export function SectionIa() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-sm font-medium">
+            <p className="mt-2 rounded-xl bg-accent-light p-3 text-sm font-semibold text-accent">
               {t('ia.reglages.total', { cout: total.toFixed(4) })}
             </p>
             <button
@@ -160,7 +171,7 @@ export function SectionIa() {
             </button>
           </>
         )}
-        <p className="mt-2 text-xs text-slate-600">{t('ia.reglages.coutAide')}</p>
+        <p className="mt-2 text-[13px] leading-5 text-slate-600">{t('ia.reglages.coutAide')}</p>
       </div>
     </section>
   );
