@@ -1,6 +1,7 @@
 import { sauvegardeSchema, VERSION_SCHEMA, type Sauvegarde } from '../schema';
 import { db } from './db';
 import { depuisBase64, enBase64 } from './base64';
+import { chiffrer } from './chiffrement';
 
 /** Paramètres secrets (clé API) : jamais exportés, jamais remplacés par un import. */
 export const PREFIXE_SECRET = 'secret.';
@@ -100,4 +101,14 @@ export async function telechargerSauvegarde(): Promise<void> {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Fichier de transfert : la sauvegarde complète, chiffrée par le mot de passe. */
+export async function fichierChiffre(motDePasse: string, maintenant = new Date()): Promise<File> {
+  const enveloppe = await chiffrer(JSON.stringify(await exporterTout(maintenant)), motDePasse);
+  return new File(
+    [JSON.stringify(enveloppe)],
+    `cv-ats-transfert-${maintenant.toISOString().slice(0, 10)}.json`,
+    { type: 'application/json' },
+  );
 }
