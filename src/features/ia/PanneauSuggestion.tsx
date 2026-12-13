@@ -17,7 +17,15 @@ export interface Suggestion {
 
 const enListe = (v: string | string[]) => (Array.isArray(v) ? v : [v]);
 
-function Bloc({ titre, valeur, testid }: { titre: string; valeur: string[]; testid: string }) {
+export function Bloc({
+  titre,
+  valeur,
+  testid,
+}: {
+  titre: string;
+  valeur: string[];
+  testid: string;
+}) {
   return (
     <section className="min-w-0 flex-1 rounded-md border border-slate-200 p-3">
       <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">{titre}</h3>
