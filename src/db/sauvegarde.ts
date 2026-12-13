@@ -1,5 +1,6 @@
 import { sauvegardeSchema, VERSION_SCHEMA, type Sauvegarde } from '../schema';
 import { db } from './db';
+import { depuisBase64, enBase64 } from './base64';
 
 /** Paramètres secrets (clé API) : jamais exportés, jamais remplacés par un import. */
 export const PREFIXE_SECRET = 'secret.';
@@ -9,7 +10,7 @@ const estSecret = (cle: string) => cle.startsWith(PREFIXE_SECRET);
 export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde> {
   return db.transaction(
     'r',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
     async () =>
       sauvegardeSchema.parse({
         app: 'cv-ats',
@@ -23,6 +24,10 @@ export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde>
           parametres: (await db.parametres.orderBy('cle').toArray()).filter(
             (p) => !estSecret(p.cle),
           ),
+          pieces: (await db.pieces.orderBy('id').toArray()).map(({ octets, ...p }) => ({
+            ...p,
+            donnees: enBase64(octets),
+          })),
         },
       }),
   );
@@ -55,13 +60,14 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
   const { tables } = res.data;
   await db.transaction(
     'rw',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
     async () => {
       await Promise.all([
         db.cvs.clear(),
         db.versions.clear(),
         db.offres.clear(),
         db.candidatures.clear(),
+        db.pieces.clear(),
         // Les secrets de l'appareil restent : un fichier importé ne les remplace pas.
         db.parametres.filter((p) => !estSecret(p.cle)).delete(),
       ]);
@@ -70,6 +76,9 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
       await db.offres.bulkAdd(tables.offres);
       await db.candidatures.bulkAdd(tables.candidatures);
       await db.parametres.bulkAdd(tables.parametres.filter((p) => !estSecret(p.cle)));
+      await db.pieces.bulkAdd(
+        tables.pieces.map(({ donnees, ...p }) => ({ ...p, octets: depuisBase64(donnees) })),
+      );
     },
   );
   return res.data;

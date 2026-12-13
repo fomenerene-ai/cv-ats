@@ -42,6 +42,17 @@ export const STATUTS_CANDIDATURE = [
   'refus',
 ] as const;
 
+const jour = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const evenementStatutSchema = z.object({
+  statut: z.enum(STATUTS_CANDIDATURE),
+  le: z.iso.datetime(),
+});
+
+/**
+ * Candidature. Les champs ajoutés en Phase 5 ont une valeur par défaut :
+ * une sauvegarde ou une base antérieure reste lisible.
+ */
 export const candidatureSchema = z.object({
   id: z.string().min(1),
   entreprise: z.string().max(200),
@@ -49,8 +60,43 @@ export const candidatureSchema = z.object({
   statut: z.enum(STATUTS_CANDIDATURE),
   offreId: z.string().nullable(),
   cvId: z.string().nullable(),
+  url: z.string().max(2000).default(''),
+  contact: z
+    .object({
+      nom: z.string().max(200),
+      email: z.string().max(200),
+      tel: z.string().max(50),
+    })
+    .default({ nom: '', email: '', tel: '' }),
+  notes: z.string().max(20_000).default(''),
+  lettre: z.string().max(20_000).default(''),
+  /** Email d'accompagnement de la candidature. */
+  message: z.string().max(10_000).default(''),
+  envoyeeLe: z.iso.datetime().nullable().default(null),
+  /** Date de relance prévue (AAAA-MM-JJ). */
+  relanceLe: jour.nullable().default(null),
+  /** Copie figée du CV envoyé (table versions). */
+  versionId: z.string().nullable().default(null),
+  /** PDF exact envoyé (table pieces). */
+  pieceId: z.string().nullable().default(null),
+  historique: z.array(evenementStatutSchema).max(500).default([]),
   creeLe: z.iso.datetime(),
   majLe: z.iso.datetime(),
+});
+
+/** Fichier joint à une candidature, stocké tel quel (octets du PDF envoyé). */
+export const pieceSchema = z.object({
+  id: z.string().min(1),
+  candidatureId: z.string().min(1),
+  nomFichier: z.string().max(300),
+  type: z.literal('application/pdf'),
+  octets: z.instanceof(Uint8Array),
+  creeLe: z.iso.datetime(),
+});
+
+/** Même pièce dans une sauvegarde JSON : octets encodés en base64. */
+export const pieceSauvegardeSchema = pieceSchema.omit({ octets: true }).extend({
+  donnees: z.base64(),
 });
 
 export const parametreSchema = z.object({

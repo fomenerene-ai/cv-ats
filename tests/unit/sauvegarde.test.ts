@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/db/db';
 import { ErreurImport, exporterTout, importerTout } from '../../src/db/sauvegarde';
-import { creerCv, type Cv } from '../../src/schema';
+import { candidatureSchema, creerCv, type Cv } from '../../src/schema';
 
 const T = '2026-01-15T10:00:00.000Z';
 
@@ -48,16 +48,19 @@ async function remplir() {
     texte: 'Missions : reporting, clôtures, budget.',
     creeLe: T,
   });
-  await db.candidatures.add({
-    id: 'k1',
-    entreprise: 'Acme',
-    poste: 'Contrôleur de gestion',
-    statut: 'envoyee',
-    offreId: 'o1',
-    cvId: cv.id,
-    creeLe: T,
-    majLe: T,
-  });
+  // Forme d'une candidature d'avant la Phase 5 : les champs nouveaux prennent leur valeur par défaut.
+  await db.candidatures.add(
+    candidatureSchema.parse({
+      id: 'k1',
+      entreprise: 'Acme',
+      poste: 'Contrôleur de gestion',
+      statut: 'envoyee',
+      offreId: 'o1',
+      cvId: cv.id,
+      creeLe: T,
+      majLe: T,
+    }),
+  );
   await db.parametres.bulkAdd([
     { cle: 'langueInterface', valeur: 'fr' },
     { cle: 'divers', valeur: { a: [1, 2, { b: null }], c: true } },
