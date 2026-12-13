@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router';
 import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
 import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
+import { BandeauRelances } from '../features/candidatures/BandeauRelances';
 import { useEnLigne } from './composants/useEnLigne';
 
 const lien = ({ isActive }: { isActive: boolean }) =>
@@ -67,6 +68,7 @@ export function Layout() {
         </p>
       )}
       <BandeauMiseAJour />
+      <BandeauRelances />
       <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Outlet />
       </main>

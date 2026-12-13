@@ -37,6 +37,12 @@ const EcranCandidature = lazy(() =>
   })),
 );
 
+const EcranStatistiques = lazy(() =>
+  import('../features/candidatures/EcranStatistiques').then((m) => ({
+    default: m.EcranStatistiques,
+  })),
+);
+
 const attente = <p className="p-4 text-slate-600">…</p>;
 
 export function App() {
@@ -83,6 +89,14 @@ export function App() {
             element={
               <Suspense fallback={attente}>
                 <NouvelleCandidature />
+              </Suspense>
+            }
+          />
+          <Route
+            path="candidatures/statistiques"
+            element={
+              <Suspense fallback={attente}>
+                <EcranStatistiques />
               </Suspense>
             }
           />

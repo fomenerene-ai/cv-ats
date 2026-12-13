@@ -707,6 +707,31 @@
     },
     "lettrePdf": "Letter as PDF",
     "lettreDocx": "Letter as Word (.docx)",
-    "erreurExport": "The letter export failed. Try again."
+    "erreurExport": "The letter export failed. Try again.",
+    "rappel": {
+      "bandeau_zero": "No follow-ups due today.",
+      "bandeau_one": "{{count}} follow-up due",
+      "bandeau_other": "{{count}} follow-ups due",
+      "voir": "View",
+      "masquer": "Dismiss",
+      "agenda": "Add the follow-up to my calendar (.ics)",
+      "exporterTout_one": "Export the planned follow-up (.ics)",
+      "exporterTout_other": "Export the {{count}} planned follow-ups (.ics)"
+    },
+    "stats": {
+      "titre": "Statistics",
+      "aide": "Computed on this device from your sent applications.",
+      "envoyees": "Sent",
+      "tauxReponse": "Response rate",
+      "delaiMoyen": "Average response time",
+      "jours": "{{n}} d",
+      "parSemaine": "Applications sent per week",
+      "tableau": "Show as table",
+      "semaineDu": "Week of",
+      "parCv": "Interview rate by resume",
+      "entretiens": "Interviews",
+      "taux": "Rate",
+      "aucunEnvoi": "No applications sent yet."
+    }
   }
 }

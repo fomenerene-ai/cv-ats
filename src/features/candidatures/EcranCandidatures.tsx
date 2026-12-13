@@ -20,7 +20,10 @@ import type { Candidature, StatutCandidature } from '../../schema';
 import { champ } from '../editeur/champs/styles';
 import { changerStatut } from './changerStatut';
 import { STATUTS, TEINTE } from './statuts';
+import { fichierIcs } from './ics';
+import { aRelancer, relancesDues } from './rappels';
 import { filtrer, parStatut } from './tableau';
+import { telechargerFichier } from '../pdf/exporter';
 
 /**
  * Tableau de suivi. Grand écran : six colonnes, glisser-déposer (souris ou clavier).
@@ -49,11 +52,18 @@ export function EcranCandidatures() {
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-4 sm:py-6 lg:px-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t('cand.titre')}</h1>
-        <Link to="/candidatures/nouvelle" className="action">
-          <Icone nom="plus" taille={18} />
-          {t('cand.nouvelle')}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/candidatures/statistiques" className="secondaire">
+            <Icone nom="analyse" taille={18} />
+            {t('cand.stats.titre')}
+          </Link>
+          <Link to="/candidatures/nouvelle" className="action">
+            <Icone nom="plus" taille={18} />
+            {t('cand.nouvelle')}
+          </Link>
+        </div>
       </div>
+      {toutes && <Relances toutes={toutes} />}
       {toutes?.length === 0 ? (
         <p className="text-slate-600">{t('cand.vide')}</p>
       ) : (
@@ -243,7 +253,10 @@ function Carte({
       className={`surface space-y-2 p-3 ${isDragging ? 'relative z-10 shadow-lg' : ''}`}
     >
       <div className="flex items-start gap-1">
-        <Link to={`/candidatures/${c.id}`} className="min-w-0 flex-1">
+        <Link
+          to={`/candidatures/${c.id}`}
+          className="flex min-w-0 flex-1 flex-col items-start text-left"
+        >
           <span className="block font-semibold break-words">{titre}</span>
           <span className="block text-sm break-words text-slate-600">{c.entreprise}</span>
         </Link>
@@ -281,5 +294,45 @@ function Carte({
         ))}
       </select>
     </li>
+  );
+}
+
+/** Relances arrivées à échéance et export de toutes les relances vers l'agenda. */
+function Relances({ toutes }: { toutes: Candidature[] }) {
+  const { t, i18n } = useTranslation();
+  const dues = relancesDues(toutes);
+  const prevues = toutes.filter(aRelancer);
+  if (!prevues.length) return null;
+  const exporter = () =>
+    void telechargerFichier(
+      fichierIcs(prevues, i18n.language === 'en' ? 'en' : 'fr', 'cv-ats-relances.ics'),
+    );
+  return (
+    <section
+      className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3"
+      aria-labelledby="titre-relances"
+      data-testid="relances-dues"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="titre-relances" className="font-semibold text-amber-950">
+          {t('cand.rappel.bandeau', { count: dues.length })}
+        </h2>
+        <button type="button" className="secondaire" onClick={exporter}>
+          <Icone nom="telecharger" taille={18} />
+          {t('cand.rappel.exporterTout', { count: prevues.length })}
+        </button>
+      </div>
+      {dues.length > 0 && (
+        <ul className="grid gap-1">
+          {dues.map((c) => (
+            <li key={c.id}>
+              <Link to={`/candidatures/${c.id}`} className="text-amber-950 underline">
+                {[c.poste, c.entreprise].filter(Boolean).join(', ') || t('cand.sansTitre')}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

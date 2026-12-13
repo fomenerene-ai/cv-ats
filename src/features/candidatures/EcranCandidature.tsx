@@ -11,6 +11,8 @@ import { champ, etiquette } from '../editeur/champs/styles';
 import { telechargerFichier } from '../pdf/exporter';
 import { AssistantCandidature } from './AssistantCandidature';
 import { changerStatut } from './changerStatut';
+import { fichierIcs } from './ics';
+import { aRelancer } from './rappels';
 import { STATUTS } from './statuts';
 
 /** Fiche d'une candidature : chargement puis édition avec enregistrement automatique. */
@@ -150,6 +152,20 @@ function Fiche({ initiale }: { initiale: Candidature }) {
             />
           </div>
         </div>
+        {aRelancer(c) && (
+          <button
+            type="button"
+            className="secondaire"
+            onClick={() =>
+              void telechargerFichier(
+                fichierIcs([c], i18n.language === 'en' ? 'en' : 'fr', 'cv-ats-relance.ics'),
+              )
+            }
+          >
+            <Icone nom="telecharger" taille={18} />
+            {t('cand.rappel.agenda')}
+          </button>
+        )}
         {occupe && <p role="status">{t('cand.envoiEnCours')}</p>}
         {erreur && <p className="text-red-700">{erreur}</p>}
         {c.statut === 'a_postuler' && !occupe && (

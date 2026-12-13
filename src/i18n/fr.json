@@ -707,6 +707,31 @@
     },
     "lettrePdf": "Lettre en PDF",
     "lettreDocx": "Lettre en Word (.docx)",
-    "erreurExport": "L'export de la lettre a échoué. Réessayez."
+    "erreurExport": "L'export de la lettre a échoué. Réessayez.",
+    "rappel": {
+      "bandeau_zero": "Aucune relance à faire aujourd’hui.",
+      "bandeau_one": "{{count}} relance à faire",
+      "bandeau_other": "{{count}} relances à faire",
+      "voir": "Voir",
+      "masquer": "Masquer",
+      "agenda": "Ajouter la relance à mon agenda (.ics)",
+      "exporterTout_one": "Exporter la relance prévue (.ics)",
+      "exporterTout_other": "Exporter les {{count}} relances prévues (.ics)"
+    },
+    "stats": {
+      "titre": "Statistiques",
+      "aide": "Calculées sur cet appareil à partir de vos candidatures envoyées.",
+      "envoyees": "Envoyées",
+      "tauxReponse": "Taux de réponse",
+      "delaiMoyen": "Délai moyen de réponse",
+      "jours": "{{n}} j",
+      "parSemaine": "Candidatures envoyées par semaine",
+      "tableau": "Voir en tableau",
+      "semaineDu": "Semaine du",
+      "parCv": "Taux d'entretien par CV",
+      "entretiens": "Entretiens",
+      "taux": "Taux",
+      "aucunEnvoi": "Aucune candidature envoyée pour le moment."
+    }
   }
 }
