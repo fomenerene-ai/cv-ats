@@ -103,3 +103,12 @@ export const parametreSchema = z.object({
   cle: z.string().min(1).max(100),
   valeur: z.json(),
 });
+
+/** Banque de réalisations (Phase 7) : puces réutilisables, saisies par l'utilisateur. */
+export const realisationSchema = z.object({
+  id: z.string().min(1),
+  texte: z.string().trim().min(1).max(1000),
+  etiquettes: z.array(z.string().trim().min(1).max(40)).max(10).default([]),
+  creeLe: z.iso.datetime(),
+});
+export type Realisation = z.infer<typeof realisationSchema>;

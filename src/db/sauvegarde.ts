@@ -11,7 +11,7 @@ const estSecret = (cle: string) => cle.startsWith(PREFIXE_SECRET);
 export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde> {
   return db.transaction(
     'r',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces, db.realisations],
     async () =>
       sauvegardeSchema.parse({
         app: 'cv-ats',
@@ -29,6 +29,7 @@ export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde>
             ...p,
             donnees: enBase64(octets),
           })),
+          realisations: await db.realisations.orderBy('id').toArray(),
         },
       }),
   );
@@ -61,7 +62,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
   const { tables } = res.data;
   await db.transaction(
     'rw',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces, db.realisations],
     async () => {
       await Promise.all([
         db.cvs.clear(),
@@ -69,6 +70,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
         db.offres.clear(),
         db.candidatures.clear(),
         db.pieces.clear(),
+        db.realisations.clear(),
         // Les secrets de l'appareil restent : un fichier importé ne les remplace pas.
         db.parametres.filter((p) => !estSecret(p.cle)).delete(),
       ]);
@@ -80,6 +82,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
       await db.pieces.bulkAdd(
         tables.pieces.map(({ donnees, ...p }) => ({ ...p, octets: depuisBase64(donnees) })),
       );
+      await db.realisations.bulkAdd(tables.realisations);
     },
   );
   return res.data;

@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { candidatureSchema } from '../schema/autres';
-import type { Candidature, Cv, Offre, Parametre, Piece, VersionCv } from '../schema';
+import type { Candidature, Cv, Offre, Parametre, Piece, Realisation, VersionCv } from '../schema';
 
 export class BaseCv extends Dexie {
   cvs!: EntityTable<Cv, 'id'>;
@@ -9,6 +9,7 @@ export class BaseCv extends Dexie {
   candidatures!: EntityTable<Candidature, 'id'>;
   parametres!: EntityTable<Parametre, 'cle'>;
   pieces!: EntityTable<Piece, 'id'>;
+  realisations!: EntityTable<Realisation, 'id'>;
 
   constructor(nom = 'cv-ats') {
     super(nom);
@@ -49,6 +50,8 @@ export class BaseCv extends Dexie {
             if (res.success) Object.assign(c, res.data);
           });
       });
+    // v4 (Phase 7) : banque de réalisations, index multiple sur les étiquettes.
+    this.version(4).stores({ realisations: 'id, creeLe, *etiquettes' });
   }
 }
 
@@ -61,4 +64,5 @@ export const NOMS_TABLES = [
   'candidatures',
   'parametres',
   'pieces',
+  'realisations',
 ] as const;
