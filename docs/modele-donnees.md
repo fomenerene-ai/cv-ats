@@ -43,7 +43,7 @@ Chaque section porte aussi `id`, `titre`, `ordre`, `visible`.
 
 Marges 18 mm, interligne 1,15, corps 10,5 pt, accent `#1F3A5F`.
 
-## Tables Dexie (version 1)
+## Tables Dexie (version 2)
 
 | Table          | Clé   | Index                                | Contenu                              |
 | -------------- | ----- | ------------------------------------ | ------------------------------------ |

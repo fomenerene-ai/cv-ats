@@ -9,6 +9,12 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (Ind
 - Feuille de route : [docs/roadmap.md](docs/roadmap.md)
 - Modèle de données : [docs/modele-donnees.md](docs/modele-donnees.md)
 
+Fonctions : plusieurs CV nommés (FR, EN), éditeur guidé par section, glisser-déposer, aperçu PDF en temps réel,
+3 modèles une colonne conformes ATS, ajustement automatique sur une page, export `Prenom_Nom_CV_Poste.pdf`,
+sauvegarde et restauration JSON, fonctionnement hors ligne.
+
+Polices embarquées sous licence SIL Open Font License : Source Serif 4, Source Sans 3 (Adobe), Carlito (Google).
+
 ## Développement
 
 ```bash

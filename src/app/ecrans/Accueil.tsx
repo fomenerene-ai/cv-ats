@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { creerEtEnregistrerCv, supprimerCv } from '../../db/cvs';
+import { dupliquerCv } from '../../features/editeur/operations';
 import type { Langue } from '../../schema';
 
 const champ =
@@ -29,7 +30,7 @@ export function Accueil() {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8 px-4 py-6">
       <section aria-labelledby="titre-nouveau" className="rounded-lg bg-white p-4 shadow-sm">
         <h1 id="titre-nouveau" className="mb-4 text-xl font-semibold">
           {t('accueil.nouveau')}
@@ -94,16 +95,54 @@ export function Accueil() {
                   {t('accueil.majLe', { date: dateCourte.format(new Date(cv.majLe)) })}
                 </span>
               </Link>
-              <button
-                type="button"
-                className="rounded-md px-3 py-2 text-sm text-red-700 hover:bg-red-50"
-                onClick={() => {
-                  if (window.confirm(t('accueil.confirmerSuppression', { nom: cv.nom })))
-                    void supprimerCv(cv.id);
-                }}
-              >
-                {t('accueil.supprimer')}
-              </button>
+              <details className="relative">
+                <summary
+                  className="cursor-pointer list-none rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                  aria-label={t('accueil.actions', { nom: cv.nom })}
+                >
+                  {t('accueil.actionsCourt')}
+                </summary>
+                <div
+                  className="absolute right-0 z-10 mt-1 flex w-44 flex-col rounded-md bg-white p-1 shadow-lg ring-1 ring-slate-200"
+                  onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
+                >
+                  <button
+                    type="button"
+                    className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
+                    onClick={() => {
+                      const nom = window.prompt(t('accueil.nouveauNom'), cv.nom)?.trim();
+                      if (nom)
+                        void db.cvs.update(cv.id, {
+                          nom: nom.slice(0, 200),
+                          majLe: new Date().toISOString(),
+                        });
+                    }}
+                  >
+                    {t('accueil.renommer')}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
+                    onClick={() =>
+                      void db.cvs.add(
+                        dupliquerCv(cv, t('accueil.nomCopie', { nom: cv.nom }).slice(0, 200)),
+                      )
+                    }
+                  >
+                    {t('accueil.dupliquer')}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+                    onClick={() => {
+                      if (window.confirm(t('accueil.confirmerSuppression', { nom: cv.nom })))
+                        void supprimerCv(cv.id);
+                    }}
+                  >
+                    {t('accueil.supprimer')}
+                  </button>
+                </div>
+              </details>
             </li>
           ))}
         </ul>

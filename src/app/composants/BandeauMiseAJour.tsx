@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
@@ -10,12 +11,19 @@ export function BandeauMiseAJour() {
     updateServiceWorker,
   } = useRegisterSW();
 
+  // Simple information : disparaît seule après quelques secondes.
+  useEffect(() => {
+    if (!pretHorsLigne || majDispo) return;
+    const m = setTimeout(() => setPretHorsLigne(false), 6000);
+    return () => clearTimeout(m);
+  }, [pretHorsLigne, majDispo, setPretHorsLigne]);
+
   if (!majDispo && !pretHorsLigne) return null;
 
   return (
     <div
       role="status"
-      className="fixed inset-x-0 bottom-0 z-10 m-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-900 p-3 text-sm text-white shadow-lg"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 m-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/95 p-3 text-sm text-white shadow-lg [&_button]:pointer-events-auto"
     >
       <span className="flex-1">{majDispo ? t('maj.disponible') : t('maj.horsLignePret')}</span>
       {majDispo && (

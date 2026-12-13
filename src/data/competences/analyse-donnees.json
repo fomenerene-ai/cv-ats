@@ -1,0 +1,40 @@
+{
+  "id": "analyse-donnees",
+  "libelle": { "fr": "Analyse de données", "en": "Data analysis" },
+  "competences": {
+    "fr": [
+      "SQL",
+      "Python",
+      "pandas",
+      "Power BI",
+      "Tableau",
+      "Excel avancé",
+      "Power Query",
+      "Modélisation de données",
+      "Visualisation de données",
+      "Statistiques",
+      "Tests A/B",
+      "ETL",
+      "Data warehouse",
+      "Qualité des données",
+      "Gouvernance des données"
+    ],
+    "en": [
+      "SQL",
+      "Python",
+      "pandas",
+      "Power BI",
+      "Tableau",
+      "Advanced Excel",
+      "Power Query",
+      "Data modelling",
+      "Data visualisation",
+      "Statistics",
+      "A/B testing",
+      "ETL",
+      "Data warehouse",
+      "Data quality",
+      "Data governance"
+    ]
+  }
+}

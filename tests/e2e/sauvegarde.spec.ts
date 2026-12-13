@@ -17,7 +17,7 @@ test('export puis import redonne exactement le même état', async ({ page }) =>
   accepterDialogues(page);
   await page.goto('./');
   await creerCv(page, 'CV un');
-  await page.getByLabel(/Titre du poste/).fill('Contrôleur de gestion');
+  await page.getByLabel('Titre du poste visé').fill('Contrôleur de gestion');
   await expect(page.getByTestId('etat')).toHaveText('Enregistré');
   await page.goto('./');
   await creerCv(page, 'CV deux');
@@ -28,7 +28,10 @@ test('export puis import redonne exactement le même état', async ({ page }) =>
 
   // Tout supprimer
   await page.goto('./');
-  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Supprimer' }).first().click();
+  for (let i = 0; i < 2; i++) {
+    await page.getByTestId('cv-ligne').first().getByText('Actions').click();
+    await page.getByRole('button', { name: 'Supprimer' }).click();
+  }
   await expect(page.getByTestId('cv-ligne')).toHaveCount(0);
 
   // Réimporter

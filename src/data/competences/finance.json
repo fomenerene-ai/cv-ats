@@ -1,0 +1,40 @@
+{
+  "id": "finance",
+  "libelle": { "fr": "Finance d'entreprise", "en": "Corporate finance" },
+  "competences": {
+    "fr": [
+      "Analyse financière",
+      "Modélisation financière",
+      "Évaluation d'entreprise",
+      "Gestion de trésorerie",
+      "Prévisions de trésorerie",
+      "Financement",
+      "Relations bancaires",
+      "Fusions et acquisitions",
+      "Due diligence",
+      "Consolidation",
+      "Normes IFRS",
+      "Gestion des risques",
+      "Excel avancé",
+      "VBA",
+      "Bloomberg"
+    ],
+    "en": [
+      "Financial analysis",
+      "Financial modelling",
+      "Company valuation",
+      "Cash management",
+      "Cash forecasting",
+      "Financing",
+      "Banking relationships",
+      "Mergers and acquisitions",
+      "Due diligence",
+      "Consolidation",
+      "IFRS",
+      "Risk management",
+      "Advanced Excel",
+      "VBA",
+      "Bloomberg"
+    ]
+  }
+}

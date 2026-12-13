@@ -1,0 +1,42 @@
+{
+  "id": "comptabilite",
+  "libelle": { "fr": "Comptabilité", "en": "Accounting" },
+  "competences": {
+    "fr": [
+      "Comptabilité générale",
+      "Comptabilité fournisseurs",
+      "Comptabilité clients",
+      "Rapprochements bancaires",
+      "Clôtures mensuelles",
+      "Bilan annuel",
+      "Liasse fiscale",
+      "Déclarations de TVA",
+      "Immobilisations",
+      "Provisions",
+      "Consolidation",
+      "Normes françaises (PCG)",
+      "Normes IFRS",
+      "SAP FI",
+      "Sage",
+      "Cegid"
+    ],
+    "en": [
+      "General accounting",
+      "Accounts payable",
+      "Accounts receivable",
+      "Bank reconciliations",
+      "Month-end closing",
+      "Year-end closing",
+      "Tax returns",
+      "VAT returns",
+      "Fixed assets",
+      "Provisions",
+      "Consolidation",
+      "French GAAP",
+      "IFRS",
+      "SAP FI",
+      "Sage",
+      "Cegid"
+    ]
+  }
+}
