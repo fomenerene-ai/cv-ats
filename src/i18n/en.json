@@ -517,6 +517,28 @@
       "competences": "Skills by job",
       "motsCles": "Enriched keywords",
       "coach": "CV coach"
+    },
+    "assistant": "AI assistant",
+    "reessayer": "Retry",
+    "fermer": "Close",
+    "lancer": "Run",
+    "champVide": "Fill in this field first.",
+    "notes": "Raw notes",
+    "notesAide": "Jot down what you did. The AI will only keep these facts.",
+    "ton": "Tone",
+    "tons": {
+      "sobre": "Plain",
+      "dynamique": "Dynamic",
+      "executif": "Executive"
+    },
+    "proposer": "Suggest with AI",
+    "aide": {
+      "puces": "Writes bullets from your notes, appended to the list.",
+      "verbes": "Starts each bullet with an action verb.",
+      "chiffres": "Adds [X %] markers where a figure would strengthen the bullet.",
+      "profil": "Writes or improves the summary from the CV.",
+      "correction": "Fixes spelling, grammar and typography.",
+      "cliches": "Replaces buzzwords with concrete facts."
     }
   }
 }

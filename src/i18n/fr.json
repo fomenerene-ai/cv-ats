@@ -517,6 +517,28 @@
       "competences": "Compétences par métier",
       "motsCles": "Mots-clés enrichis",
       "coach": "Coach CV"
+    },
+    "assistant": "Assistant IA",
+    "reessayer": "Réessayer",
+    "fermer": "Fermer",
+    "lancer": "Lancer",
+    "champVide": "Remplissez d'abord ce champ.",
+    "notes": "Notes brutes",
+    "notesAide": "Écrivez en vrac ce que vous avez fait. L'IA ne gardera que ces faits.",
+    "ton": "Ton",
+    "tons": {
+      "sobre": "Sobre",
+      "dynamique": "Dynamique",
+      "executif": "Exécutif"
+    },
+    "proposer": "Proposer avec l'IA",
+    "aide": {
+      "puces": "Rédige des puces à partir de vos notes, ajoutées à la suite.",
+      "verbes": "Fait commencer chaque puce par un verbe d'action.",
+      "chiffres": "Ajoute des repères [X %] là où un chiffre renforcerait la puce.",
+      "profil": "Rédige ou améliore le résumé à partir du CV.",
+      "correction": "Corrige orthographe, grammaire et typographie.",
+      "cliches": "Remplace les formules creuses par du concret."
     }
   }
 }
