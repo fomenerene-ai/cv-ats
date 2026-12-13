@@ -26,6 +26,10 @@ describe('prompts IA', () => {
     expect(p.systeme).toContain(REGLE_VERITE);
   });
 
+  it('les prompts sont bien chargés', () => {
+    expect(prompts.length).toBeGreaterThanOrEqual(6);
+  });
+
   it('chaque prompt système contient la règle de vérité et le repère [X %]', () => {
     for (const p of prompts) {
       expect(p.systeme, p.id).toContain(REGLE_VERITE);
