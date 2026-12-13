@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cv } from '../../../schema';
+import { PropositionConstat } from '../../ia/PropositionConstat';
 import { boutonSecondaire, champ, etiquette } from '../../editeur/champs/styles';
 import type { Analyse } from '../analyser';
 import type { Categorie, Cible, Constat } from '../types';
@@ -266,6 +267,7 @@ function Rapport({
                       {t('ats.allerAuChamp')}
                     </span>
                   </button>
+                  <PropositionConstat cv={cv} constat={c} />
                 </li>
               );
             })}
