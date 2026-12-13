@@ -1,0 +1,202 @@
+{
+  "app": "cv-ats",
+  "schemaVersion": 3,
+  "exporteLe": "2026-12-13T12:00:00.000Z",
+  "tables": {
+    "cvs": [
+      {
+        "id": "cv_demo_lighthouse",
+        "nom": "CV démo Lighthouse",
+        "langue": "fr",
+        "format": {
+          "page": "A4",
+          "modele": "classique",
+          "convention": "fr",
+          "marges": 18,
+          "interligne": 1.15,
+          "taillePolice": 10.5,
+          "formatDate": "MM/AAAA",
+          "accent": "#1F3A5F",
+          "photo": false,
+          "unePage": true
+        },
+        "coordonnees": {
+          "nom": "Ménélik Éloïse Œuvré",
+          "titre": "Contrôleur de gestion senior",
+          "email": "menelik.exemple@exemple.fr",
+          "tel": "+33 6 12 34 56 78",
+          "ville": "Lyon, France",
+          "linkedin": "linkedin.com/in/menelik-exemple",
+          "site": "",
+          "photo": null
+        },
+        "sections": [
+          {
+            "id": "s_8420600e-a7ea-43ec-928f-677d93dcebf0",
+            "titre": "Profil",
+            "ordre": 0,
+            "visible": true,
+            "type": "profil",
+            "items": [
+              {
+                "id": "p1",
+                "texte": "Contrôleur de gestion avec 8 ans d'expérience en industrie et services. Fiabilisation des clôtures, pilotage budgétaire et « business partnering » auprès des opérationnels."
+              }
+            ]
+          },
+          {
+            "id": "s_086b1921-78f2-4784-98c4-7aa3117cdc78",
+            "titre": "Expérience professionnelle",
+            "ordre": 1,
+            "visible": true,
+            "type": "experience",
+            "items": [
+              {
+                "id": "e1",
+                "poste": "Contrôleur de gestion",
+                "employeur": "Société Générale Équipements",
+                "lieu": "Lyon",
+                "debut": "2021-09",
+                "fin": "",
+                "enCours": true,
+                "puces": [
+                  "Réduction des délais de clôture mensuelle de 8 à 5 jours (−37 %)",
+                  "Pilotage du budget annuel de 12 M€ et des prévisions trimestrielles",
+                  "Déploiement de tableaux de bord Power BI pour 4 directions"
+                ]
+              },
+              {
+                "id": "e2",
+                "poste": "Auditeur financier",
+                "employeur": "Cabinet Ançaïs & Associés",
+                "lieu": "Paris",
+                "debut": "2017-01",
+                "fin": "2021-08",
+                "enCours": false,
+                "puces": [
+                  "Audit légal de 15 PME et ETI, missions de 2 à 6 semaines",
+                  "Encadrement de 3 auditeurs juniors"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_723adba6-8ab1-4cf4-89e8-09c444bb3646",
+            "titre": "Formation",
+            "ordre": 2,
+            "visible": true,
+            "type": "formation",
+            "items": [
+              {
+                "id": "f1",
+                "diplome": "Master Comptabilité, Contrôle, Audit (CCA)",
+                "etablissement": "Université Jean Moulin Lyon 3",
+                "lieu": "Lyon",
+                "debut": "2015",
+                "fin": "2017",
+                "details": "Mémoire : pilotage de la performance en ETI."
+              }
+            ]
+          },
+          {
+            "id": "s_6a6a6a7b-9062-4549-b426-4c6a10e445d4",
+            "titre": "Compétences",
+            "ordre": 3,
+            "visible": true,
+            "type": "competences",
+            "items": [
+              {
+                "id": "c1",
+                "categorie": "Outils",
+                "competences": ["Excel", "SAP FI/CO", "Power BI", "SQL"]
+              },
+              {
+                "id": "c2",
+                "categorie": "Finance",
+                "competences": ["Clôtures mensuelles", "Budget et prévisions", "Consolidation IFRS"]
+              }
+            ]
+          },
+          {
+            "id": "s_47181b2a-dba5-4017-a709-d6f34063f676",
+            "titre": "Langues",
+            "ordre": 4,
+            "visible": true,
+            "type": "langues",
+            "items": [
+              {
+                "id": "l1",
+                "langue": "Français",
+                "niveau": "langue maternelle"
+              },
+              {
+                "id": "l2",
+                "langue": "Anglais",
+                "niveau": "C1 (TOEIC 945)"
+              }
+            ]
+          },
+          {
+            "id": "s_1c13ce07-35fe-46ba-b5f9-884fff637b9d",
+            "titre": "Certifications",
+            "ordre": 5,
+            "visible": true,
+            "type": "certifications",
+            "items": [
+              {
+                "id": "k1",
+                "nom": "DSCG",
+                "organisme": "Ministère de l’Enseignement supérieur",
+                "date": "2019-06"
+              }
+            ]
+          },
+          {
+            "id": "s_d0e480aa-826e-480e-bacf-a46d76233aa3",
+            "titre": "Projets",
+            "ordre": 6,
+            "visible": true,
+            "type": "projets",
+            "items": [
+              {
+                "id": "pr1",
+                "nom": "Refonte du reporting groupe",
+                "lien": "",
+                "debut": "2023-02",
+                "fin": "2023-11",
+                "description": "Projet transverse avec la DSI et la direction financière.",
+                "puces": ["Automatisation de 30 reportings mensuels"]
+              }
+            ]
+          },
+          {
+            "id": "s_9f7df92f-48a9-4251-8a8a-af6727e481c6",
+            "titre": "Centres d'intérêt",
+            "ordre": 7,
+            "visible": true,
+            "type": "interets",
+            "items": [
+              {
+                "id": "i1",
+                "libelle": "Course à pied"
+              },
+              {
+                "id": "i2",
+                "libelle": "Échecs"
+              }
+            ]
+          }
+        ],
+        "offreLiee": null,
+        "creeLe": "2026-01-15T10:00:00.000Z",
+        "majLe": "2026-01-15T10:00:00.000Z"
+      }
+    ],
+    "versions": [],
+    "offres": [],
+    "candidatures": [],
+    "parametres": [],
+    "pieces": [],
+    "realisations": []
+  }
+}
