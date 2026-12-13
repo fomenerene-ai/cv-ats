@@ -583,6 +583,15 @@
     "versLangue": {
       "fr": "français",
       "en": "anglais"
+    },
+    "linkedin": {
+      "titre": "Profil LinkedIn",
+      "titreChamp": "Titre du profil",
+      "infosChamp": "Section « Infos »",
+      "duCv": "Dans le CV",
+      "copier": "Copier",
+      "copie": "Copié",
+      "longueur": "{{n}} / {{max}} caractères"
     }
   },
   "import": {
@@ -690,6 +699,14 @@
       "survol": "Au-dessus de {{statut}}.",
       "depose": "Déposée dans {{statut}}.",
       "annule": "Déplacement annulé."
-    }
+    },
+    "ia": {
+      "lettre": "Rédiger la lettre",
+      "email": "Rédiger l'email",
+      "sansCv": "Liez un CV à cette candidature pour rédiger la lettre et l'email avec l'IA."
+    },
+    "lettrePdf": "Lettre en PDF",
+    "lettreDocx": "Lettre en Word (.docx)",
+    "erreurExport": "L'export de la lettre a échoué. Réessayez."
   }
 }

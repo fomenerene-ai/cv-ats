@@ -23,6 +23,7 @@ import { FormCoordonnees } from './formulaires/FormCoordonnees';
 import { PanneauFormat } from './PanneauFormat';
 import { PanneauSections } from './PanneauSections';
 import { TraductionCv } from '../ia/TraductionCv';
+import { ProfilLinkedin } from '../ia/ProfilLinkedin';
 import { Coach } from '../ia/Coach';
 import { AutresExports } from '../export/AutresExports';
 import { PartageCv } from '../partage/PartageCv';
@@ -166,6 +167,7 @@ export function EcranEditeur() {
           </button>
           <div className="flex flex-wrap items-center justify-center gap-2 lg:col-start-2 lg:row-start-1">
             <TraductionCv cv={cv} />
+            <ProfilLinkedin cv={cv} />
             <Coach cv={cv} />
             <AutresExports cv={cv} />
             <PartageCv cv={cv} />

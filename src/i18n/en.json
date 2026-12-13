@@ -583,6 +583,15 @@
     "versLangue": {
       "fr": "French",
       "en": "English"
+    },
+    "linkedin": {
+      "titre": "LinkedIn profile",
+      "titreChamp": "Headline",
+      "infosChamp": "About section",
+      "duCv": "In the resume",
+      "copier": "Copy",
+      "copie": "Copied",
+      "longueur": "{{n}} / {{max}} characters"
     }
   },
   "import": {
@@ -690,6 +699,14 @@
       "survol": "Over {{statut}}.",
       "depose": "Dropped in {{statut}}.",
       "annule": "Move cancelled."
-    }
+    },
+    "ia": {
+      "lettre": "Write the cover letter",
+      "email": "Write the email",
+      "sansCv": "Link a resume to this application to write the letter and email with AI."
+    },
+    "lettrePdf": "Letter as PDF",
+    "lettreDocx": "Letter as Word (.docx)",
+    "erreurExport": "The letter export failed. Try again."
   }
 }

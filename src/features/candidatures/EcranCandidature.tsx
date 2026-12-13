@@ -9,6 +9,7 @@ import type { Candidature, StatutCandidature } from '../../schema';
 import { ChampTexte } from '../editeur/champs/ChampTexte';
 import { champ, etiquette } from '../editeur/champs/styles';
 import { telechargerFichier } from '../pdf/exporter';
+import { AssistantCandidature } from './AssistantCandidature';
 import { changerStatut } from './changerStatut';
 import { STATUTS } from './statuts';
 
@@ -257,6 +258,7 @@ function Fiche({ initiale }: { initiale: Candidature }) {
       </section>
 
       <section className="surface grid gap-4 p-4 sm:p-6" aria-label={t('cand.documents')}>
+        <AssistantCandidature c={c} onMaj={maj} />
         <ChampTexte
           label={t('cand.lettre')}
           multiligne
