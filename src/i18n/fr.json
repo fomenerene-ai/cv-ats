@@ -1,5 +1,6 @@
 {
   "app": {
+    "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",
     "slogan": "Des CV lisibles par les logiciels de recrutement",
     "accueil": "Mes CV",

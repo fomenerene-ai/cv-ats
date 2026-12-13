@@ -1,5 +1,6 @@
 {
   "app": {
+    "local": "Resumes saved on this device",
     "nom": "CV ATS",
     "slogan": "Resumes that applicant tracking systems can read",
     "accueil": "My resumes",

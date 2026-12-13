@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #1f3a5f;
-  --color-accent-light: #e8eef5;
+  --color-accent: #2552ce;
+  --color-accent-light: #eaf0ff;
 }
 
 html {
@@ -10,9 +10,205 @@ html {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply antialiased;
 }
 
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-accent;
+}
+
+/* Interface uniquement. Les documents restent rendus par le moteur PDF. */
+@layer base {
+  html {
+    scroll-padding-block: 5rem 7rem;
+  }
+  body {
+    background: #f5f7fb;
+    color: #15213c;
+    font-family: system-ui, sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  button,
+  summary,
+  a,
+  pre {
+    overflow-wrap: anywhere;
+  }
+  button,
+  summary,
+  a,
+  label:has(input[type='file']) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  button:enabled,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  a:not(nav a),
+  label:has(input[type='file']) {
+    display: inline-flex;
+    align-items: center;
+  }
+  a:not(nav a) {
+    max-width: 100%;
+  }
+  fieldset,
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+}
+@layer utilities {
+  input.border:not([type='checkbox'], [type='radio'], [type='file'], [type='range']),
+  textarea.border,
+  select.border {
+    min-height: 48px;
+    border-radius: 10px;
+    border-color: #75859a;
+    color: #172544;
+    box-shadow: 0 1px 2px #12204c08;
+  }
+  :is(input, textarea, select).border:focus {
+    border-color: var(--color-accent);
+  }
+}
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+  label:has(input:is([type='checkbox'], [type='radio'])),
+  input[type='range'] {
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    flex-shrink: 0;
+    accent-color: var(--color-accent);
+  }
+  label:has(input[type='file']:focus-visible) {
+    outline: 2px solid #163885;
+    outline-offset: 3px;
+  }
+  :is(input, textarea, select):focus-visible {
+    box-shadow: 0 0 0 4px #dce7ff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    summary,
+    a,
+    input,
+    select,
+    textarea {
+      transition:
+        background-color 0.16s,
+        color 0.16s,
+        border-color 0.16s,
+        box-shadow 0.16s;
+    }
+    button:enabled:active {
+      translate: 0 1px;
+    }
+  }
+}
+@layer components {
+  .surface {
+    border: 1px solid #dfe5ef;
+    border-radius: 16px;
+    background: white;
+    box-shadow:
+      0 2px 4px #27396206,
+      0 6px 16px #27396204;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.35;
+    color: white;
+    border-radius: 10px;
+    background: var(--color-accent);
+    box-shadow:
+      0 2px 4px #204ac527,
+      inset 0 1px 0 #ffffff32;
+  }
+  .action:enabled:hover {
+    background: #153ea8;
+  }
+  .secondaire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #bac7dc;
+    color: #273d61;
+    background: white;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .secondaire:hover {
+    background: #f1f5ff;
+    border-color: #8296bf;
+  }
+  .action:disabled,
+  .secondaire:disabled {
+    opacity: 0.55;
+  }
+  .titre-bloc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 650;
+  }
+  .titre-bloc svg {
+    color: var(--color-accent);
+  }
+  .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @media (max-width: 480px) {
+    .navigation {
+      padding: 0 9px;
+      gap: 5px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 365px) {
+    .navigation svg {
+      display: none;
+    }
+  }
 }
