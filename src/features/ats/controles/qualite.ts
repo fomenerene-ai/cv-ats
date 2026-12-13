@@ -86,7 +86,12 @@ export function controlesQualite(cv: Cv): Constat[] {
   let pronom = false;
   let emoji = false;
   for (const c of champsTexte(cv)) {
-    if (!pronom && c.cible.type === 'section' && PRONOMS[cv.langue].test(c.texte)) {
+    if (
+      !pronom &&
+      c.cible.type === 'section' &&
+      c.cible.itemId &&
+      PRONOMS[cv.langue].test(c.texte)
+    ) {
       pronom = true;
       add('pronoms', 'qualite', 'mineur', c.cible);
     }

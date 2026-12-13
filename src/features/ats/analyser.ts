@@ -17,6 +17,7 @@ export interface Analyse {
   profils: ResultatProfil[];
   /** Texte brut extrait du PDF, tel qu'un ATS le lit. */
   texte: string;
+  extraction: Pick<ExtractionPdf, 'pages' | 'octets' | 'polices'>;
 }
 
 /**
@@ -80,6 +81,11 @@ export function analyser(cv: Cv, extraction: ExtractionPdf, offre = ''): Analyse
     correspondance,
     profils: evaluerProfils({ cv, extraction, constats: uniques }),
     texte: extraction.texte,
+    extraction: {
+      pages: extraction.pages,
+      octets: extraction.octets,
+      polices: extraction.polices,
+    },
   };
 }
 

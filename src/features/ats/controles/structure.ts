@@ -41,10 +41,12 @@ export function controlesStructure(cv: Cv, x: ExtractionPdf): Constat[] {
   if (x.remontees > 0) add('colonnes', 'structure', 'critique', modele, { n: x.remontees });
   if (x.formes > C.formesMax) add('tableaux', 'structure', 'majeur', modele, { n: x.formes });
 
-  const photoAttendue = cv.format.photo && cv.coordonnees.photo ? 1 : 0;
+  // Même règle que le rendu PDF : la photo n'est imprimée qu'en convention française.
+  const photoAttendue =
+    cv.format.photo && cv.format.convention === 'fr' && cv.coordonnees.photo ? 1 : 0;
   if (x.images > photoAttendue)
     add('images', 'structure', 'majeur', modele, { n: x.images - photoAttendue });
-  if (photoAttendue && (cv.langue === 'en' || cv.format.convention === 'en'))
+  if (photoAttendue && cv.langue === 'en')
     add('photo-cv-anglais', 'structure', 'mineur', { type: 'format', champ: 'photo' });
 
   if (x.lignesEnMarge.length || x.lignesRepetees.length)
