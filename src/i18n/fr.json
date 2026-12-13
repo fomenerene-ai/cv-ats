@@ -217,6 +217,7 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "detail": "Détail du score",
     "titre": "Analyse ATS",
     "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",
     "calcul": "Analyse en cours…",

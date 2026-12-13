@@ -217,6 +217,7 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "detail": "Score breakdown",
     "titre": "ATS analysis",
     "intro": "Analysis of the exported PDF, as recruiting software reads it. Computed locally, no AI.",
     "calcul": "Analysing…",

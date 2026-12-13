@@ -1,3 +1,4 @@
+import { Icone } from '../../../app/composants/Icone';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cv } from '../../../schema';
@@ -24,7 +25,7 @@ const CATEGORIES: Categorie[] = ['offre', 'structure', 'qualite', 'completude'];
 
 const couleur = (n: number) =>
   n >= 80 ? 'text-emerald-700' : n >= 60 ? 'text-amber-700' : 'text-red-700';
-const fond = (n: number) => (n >= 80 ? 'bg-emerald-600' : n >= 60 ? 'bg-amber-500' : 'bg-red-600');
+const fond = (n: number) => (n >= 80 ? 'bg-emerald-600' : n >= 60 ? 'bg-amber-700' : 'bg-red-600');
 const pastille = {
   critique: 'bg-red-100 text-red-800',
   majeur: 'bg-amber-100 text-amber-900',
@@ -35,19 +36,20 @@ export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, on
   const { t } = useTranslation();
   return (
     <div className="space-y-4" data-testid="panneau-analyse">
-      <p className="text-sm text-slate-600">{t('ats.intro')}</p>
       <p
         role="status"
         aria-live="polite"
-        className="text-sm text-slate-600"
+        className={`text-sm empty:hidden ${erreur ? 'rounded-xl bg-red-50 p-4 text-red-800' : 'text-slate-600'}`}
         data-testid="etat-analyse"
       >
         {erreur ? t('ats.erreur', { message: erreur }) : calcul || !analyse ? t('ats.calcul') : ''}
       </p>
       {analyse && <Score analyse={analyse} />}
       <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
-      {analyse?.correspondance && <MotsCles analyse={analyse} />}
+
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
+      {analyse?.correspondance && <MotsCles analyse={analyse} />}
+      {analyse && <DetailScore analyse={analyse} />}
       {analyse && <Profils analyse={analyse} />}
       {analyse && <LectureAts analyse={analyse} />}
     </div>
@@ -56,27 +58,84 @@ export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, on
 
 function Score({ analyse }: { analyse: Analyse }) {
   const { t } = useTranslation();
-  const { global, parCategorie, poids } = analyse.score;
+  const { global, parCategorie } = analyse.score;
   return (
-    <section aria-labelledby="titre-score" className="rounded-lg bg-white p-4 shadow-sm">
-      <h2 id="titre-score" className="sr-only">
-        {t('ats.score')}
+    <section className="surface p-4" aria-labelledby="titre-score">
+      <div className="flex items-center gap-4">
+        <div className={`relative grid size-24 shrink-0 place-items-center ${couleur(global)}`}>
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute inset-0 -rotate-90"
+            fill="none"
+            strokeWidth="8"
+            aria-hidden="true"
+          >
+            <circle cx="50" cy="50" r="44" stroke="#edf1f8" />
+            <circle
+              cx="50"
+              cy="50"
+              r="44"
+              stroke="currentColor"
+              strokeLinecap="round"
+              pathLength="100"
+              strokeDasharray={`${global} 100`}
+            />
+          </svg>
+          <div className="text-center">
+            <span
+              className="block text-[32px] leading-none font-bold tracking-tight"
+              data-testid="score-global"
+            >
+              {global}
+            </span>
+            <span className="text-xs text-slate-600">{t('ats.sur100')}</span>
+          </div>
+        </div>
+        <div className="min-w-0">
+          <h2 id="titre-score" className="text-xl font-bold">
+            {t('ats.score')}
+          </h2>
+          <button
+            type="button"
+            className="flex items-center gap-2 text-left text-sm font-semibold text-accent hover:underline"
+            onClick={() => {
+              const titre = document.getElementById('titre-rapport');
+              titre?.focus({ preventScroll: true });
+              titre?.scrollIntoView({ block: 'start' });
+            }}
+          >
+            {t('ats.rapport')}
+            <span className="rounded-lg bg-accent-light px-2 py-1">{analyse.constats.length}</span>
+            <Icone nom="bas" taille={16} />
+          </button>
+        </div>
+      </div>
+      <p className="mt-3 text-[13px] leading-5 text-slate-600">{t('ats.intro')}</p>
+      {parCategorie.offre === null && (
+        <p className="mt-3 rounded-xl bg-accent-light p-3 text-sm text-blue-950">
+          {t('ats.sansOffre')}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function DetailScore({ analyse }: { analyse: Analyse }) {
+  const { t } = useTranslation();
+  const { parCategorie, poids } = analyse.score;
+  return (
+    <section className="surface p-4" aria-labelledby="titre-detail">
+      <h2 id="titre-detail" className="titre-bloc">
+        <Icone nom="analyse" />
+        {t('ats.detail')}
       </h2>
-      <p className="flex items-baseline gap-2">
-        <span className={`text-4xl font-bold ${couleur(global)}`} data-testid="score-global">
-          {global}
-        </span>
-        <span className="text-sm text-slate-600">
-          {t('ats.sur100')} · {t('ats.score')}
-        </span>
-      </p>
       <ul className="mt-3 space-y-2">
         {CATEGORIES.map((c) => {
           const v = parCategorie[c];
           if (v === null) return null;
           return (
             <li key={c} data-testid={`score-${c}`}>
-              <div className="flex justify-between text-sm">
+              <div className="flex flex-wrap justify-between gap-x-2 text-sm">
                 <span>{t(`ats.categorie.${c}`)}</span>
                 <span className="text-slate-600">
                   {v}/100 · {t('ats.poids', { n: Math.round(poids[c] * 100) })}
@@ -89,9 +148,6 @@ function Score({ analyse }: { analyse: Analyse }) {
           );
         })}
       </ul>
-      {parCategorie.offre === null && (
-        <p className="mt-3 text-sm text-slate-600">{t('ats.sansOffre')}</p>
-      )}
     </section>
   );
 }
@@ -101,11 +157,7 @@ function PanneauOffre({ cv, offre, onOffre }: Pick<Props, 'cv' | 'offre' | 'onOf
   // Ouvert au départ si aucune offre ; ensuite, l'utilisateur décide (pas de fermeture en cours de saisie).
   const [ouvert, setOuvert] = useState(!offre.texte);
   return (
-    <details
-      className="rounded-lg bg-white shadow-sm"
-      open={ouvert}
-      onToggle={(e) => setOuvert(e.currentTarget.open)}
-    >
+    <details className="surface" open={ouvert} onToggle={(e) => setOuvert(e.currentTarget.open)}>
       <summary className="cursor-pointer px-4 py-3 font-semibold">{t('ats.offre.titre')}</summary>
       <div className="space-y-3 border-t border-slate-100 p-4">
         <p className="text-sm text-slate-600">{t('ats.offre.aide')}</p>
@@ -181,8 +233,8 @@ function MotsCles({ analyse }: { analyse: Analyse }) {
   const c = analyse.correspondance;
   if (!c) return null;
   return (
-    <section aria-labelledby="titre-mots" className="rounded-lg bg-white p-4 shadow-sm">
-      <h2 id="titre-mots" className="font-semibold">
+    <section aria-labelledby="titre-mots" className="surface p-4">
+      <h2 id="titre-mots" className="titre-bloc">
         {t('ats.offre.motsCles')}
       </h2>
       <p className="mt-1 text-sm text-slate-600">
@@ -195,7 +247,7 @@ function MotsCles({ analyse }: { analyse: Analyse }) {
         {c.manquants.map((m) => (
           <li
             key={m.cles.join(' ')}
-            className="rounded-full bg-red-50 px-3 py-1 text-sm text-red-900"
+            className="max-w-full rounded-xl bg-red-50 px-3 py-1 text-sm text-red-900"
           >
             {m.libelle}
             {m.partiel ? ` (${t('ats.offre.partiel')})` : ''}
@@ -209,7 +261,7 @@ function MotsCles({ analyse }: { analyse: Analyse }) {
         {c.trouves.map((m) => (
           <li
             key={m.cles.join(' ')}
-            className={`rounded-full px-3 py-1 text-sm ${
+            className={`max-w-full rounded-xl px-3 py-1 text-sm ${
               m.surOptimise ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-900'
             }`}
           >
@@ -240,8 +292,8 @@ function Rapport({
 }) {
   const { t } = useTranslation();
   return (
-    <section aria-labelledby="titre-rapport" className="rounded-lg bg-white p-4 shadow-sm">
-      <h2 id="titre-rapport" className="font-semibold">
+    <section aria-labelledby="titre-rapport" className="surface p-4">
+      <h2 id="titre-rapport" tabIndex={-1} className="titre-bloc">
         {t('ats.rapport')}
       </h2>
       {constats.length === 0 ? (
@@ -259,29 +311,30 @@ function Rapport({
                 <li key={c.id}>
                   <button
                     type="button"
-                    className="flex w-full items-start gap-3 py-3 text-left hover:bg-slate-50"
+                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-2 rounded-xl py-4 text-left hover:bg-slate-50"
                     data-testid="constat"
                     data-cible={idChamp(c.cible)}
                     onClick={() => onAller(c.cible)}
                   >
                     <span
-                      className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-medium ${pastille[c.gravite]}`}
+                      className={`col-span-full w-fit rounded-md px-2 py-1 text-xs font-semibold ${pastille[c.gravite]}`}
                     >
                       {t(`ats.gravite.${c.gravite}`)}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium">
+                    <span className="col-span-full min-w-0">
+                      <span className="block font-semibold">
                         {t(`ats.constat.${c.code}.titre`, params)}
                       </span>
                       <span className="block text-sm text-slate-700">
                         {t(`ats.constat.${c.code}.conseil`, params)}
                       </span>
-                      <span className="block text-xs text-slate-500">
+                      <span className="mt-1 block text-[13px] font-medium text-slate-600">
                         {t('ats.dans', { lieu: lieu(cv, c.cible, t) })}
                       </span>
                     </span>
-                    <span className="shrink-0 self-center text-sm text-accent underline">
+                    <span className="flex items-center gap-1 text-sm font-semibold text-accent group-hover:underline">
                       {t('ats.allerAuChamp')}
+                      <Icone nom="suite" taille={16} />
                     </span>
                   </button>
                   <PropositionConstat cv={cv} constat={c} />
@@ -300,7 +353,7 @@ function Profils({ analyse }: { analyse: Analyse }) {
   const etat = { ok: 'text-emerald-700', ko: 'text-red-700', info: 'text-slate-600' } as const;
   const symbole = { ok: '✓', ko: '✕', info: 'ℹ' } as const;
   return (
-    <section aria-labelledby="titre-profils" className="rounded-lg bg-white p-4 shadow-sm">
+    <section aria-labelledby="titre-profils" className="surface p-4">
       <h2 id="titre-profils" className="font-semibold">
         {t('ats.profils.titre')}
       </h2>
@@ -333,7 +386,7 @@ function Profils({ analyse }: { analyse: Analyse }) {
                       href={r.source.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="block truncate text-xs text-accent underline"
+                      className="flex items-center text-[13px] text-accent underline"
                     >
                       {t(`ats.profils.${r.source.nature}`)} : {r.source.titre}
                       {r.source.date ? ` (${r.source.date})` : ''}
@@ -355,7 +408,7 @@ function LectureAts({ analyse }: { analyse: Analyse }) {
   const mots = analyse.texte.split(/\s+/).filter(Boolean).length;
   const x = analyse.extraction;
   return (
-    <details className="rounded-lg bg-white shadow-sm" data-testid="lecture-ats">
+    <details className="surface" data-testid="lecture-ats">
       <summary className="cursor-pointer px-4 py-3 font-semibold">{t('ats.lecture.titre')}</summary>
       <div className="space-y-2 border-t border-slate-100 p-4">
         <p className="text-sm text-slate-600">{t('ats.lecture.aide')}</p>
