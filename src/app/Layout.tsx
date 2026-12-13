@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router';
 import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
 import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
+import { BandeauRelances } from '../features/candidatures/BandeauRelances';
 import { useEnLigne } from './composants/useEnLigne';
 
 const lien = ({ isActive }: { isActive: boolean }) =>
@@ -46,6 +47,10 @@ export function Layout() {
               <Icone nom="documents" taille={17} />
               {t('app.accueil')}
             </NavLink>
+            <NavLink to="/candidatures" className={lien}>
+              <Icone nom="offre" taille={17} />
+              {t('app.candidatures')}
+            </NavLink>
             <NavLink to="/parametres" className={lien}>
               <Icone nom="reglages" taille={17} />
               {t('app.parametres')}
@@ -63,6 +68,7 @@ export function Layout() {
         </p>
       )}
       <BandeauMiseAJour />
+      <BandeauRelances />
       <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Outlet />
       </main>

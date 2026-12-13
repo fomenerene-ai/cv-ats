@@ -6,7 +6,8 @@
     "accueil": "My resumes",
     "parametres": "Settings",
     "navigation": "Main navigation",
-    "horsLigne": "Offline: your data remains available."
+    "horsLigne": "Offline: your data remains available.",
+    "candidatures": "Applications"
   },
   "accueil": {
     "ouvrirCourt": "Open",
@@ -582,6 +583,15 @@
     "versLangue": {
       "fr": "French",
       "en": "English"
+    },
+    "linkedin": {
+      "titre": "LinkedIn profile",
+      "titreChamp": "Headline",
+      "infosChamp": "About section",
+      "duCv": "In the resume",
+      "copier": "Copy",
+      "copie": "Copied",
+      "longueur": "{{n}} / {{max}} characters"
     }
   },
   "import": {
@@ -631,5 +641,97 @@
     "versApp": "Open the CV ATS app",
     "lectureSeule": "Shared resume, read-only. Nothing is saved on this device.",
     "creeAvec": "Made with CV ATS"
+  },
+  "cand": {
+    "titre": "Applications",
+    "nouvelle": "New application",
+    "retour": "Back to applications",
+    "vide": "No applications yet. Paste a job ad to create one in seconds.",
+    "offre": "Job ad text",
+    "offreAide": "Paste the ad: job title, company and link are prefilled for you to check.",
+    "poste": "Job title",
+    "entreprise": "Company",
+    "url": "Job ad link",
+    "cv": "Resume used",
+    "aucunCv": "No resume",
+    "creer": "Create application",
+    "sansTitre": "Untitled application",
+    "introuvable": "Application not found.",
+    "suivi": "Tracking",
+    "statut": "Status",
+    "relance": "Follow up on",
+    "marquerEnvoyee": "Mark as sent",
+    "envoiEnCours": "Creating the sent PDF…",
+    "erreurEnvoi": "The PDF could not be created. Try again.",
+    "envoyeeLe": "Sent on {{date}}",
+    "pdfFige": "Sent PDF, frozen with resume “{{libelle}}” as it was that day.",
+    "telechargerPdf": "Download the sent PDF",
+    "confirmerEnvoi": "Resume “{{nom}}” will be frozen as is and its PDF kept with this application. Continue?",
+    "confirmerEnvoiSansCv": "No resume linked: the application will be marked sent without a PDF. Continue?",
+    "fiche": "Details",
+    "cvFige": "Resume frozen when sent: the kept copy no longer changes.",
+    "analyser": "Analyze this resume for this job",
+    "contact": "Contact",
+    "contactNom": "Contact name",
+    "notes": "Notes",
+    "documents": "Cover letter and email",
+    "lettre": "Cover letter",
+    "message": "Application email",
+    "historique": "History",
+    "supprimer": "Delete application",
+    "confirmerSuppression": "Delete this application, its sent PDF and its resume copy? This cannot be undone.",
+    "statuts": {
+      "a_postuler": "To apply",
+      "envoyee": "Sent",
+      "relance": "Follow-up",
+      "entretien": "Interview",
+      "offre": "Offer",
+      "refus": "Rejected"
+    },
+    "rechercher": "Search a job title or company",
+    "aucune": "No applications.",
+    "deplacer": "Move {{nom}}",
+    "changerStatut": "Status of {{nom}}",
+    "relanceCourt": "Follow up: {{date}}",
+    "dnd": {
+      "instructions": "Press Space to pick up the card, arrow keys to change column, Space to drop, Escape to cancel.",
+      "debut": "Card picked up.",
+      "survol": "Over {{statut}}.",
+      "depose": "Dropped in {{statut}}.",
+      "annule": "Move cancelled."
+    },
+    "ia": {
+      "lettre": "Write the cover letter",
+      "email": "Write the email",
+      "sansCv": "Link a resume to this application to write the letter and email with AI."
+    },
+    "lettrePdf": "Letter as PDF",
+    "lettreDocx": "Letter as Word (.docx)",
+    "erreurExport": "The letter export failed. Try again.",
+    "rappel": {
+      "bandeau_zero": "No follow-ups due today.",
+      "bandeau_one": "{{count}} follow-up due",
+      "bandeau_other": "{{count}} follow-ups due",
+      "voir": "View",
+      "masquer": "Dismiss",
+      "agenda": "Add the follow-up to my calendar (.ics)",
+      "exporterTout_one": "Export the planned follow-up (.ics)",
+      "exporterTout_other": "Export the {{count}} planned follow-ups (.ics)"
+    },
+    "stats": {
+      "titre": "Statistics",
+      "aide": "Computed on this device from your sent applications.",
+      "envoyees": "Sent",
+      "tauxReponse": "Response rate",
+      "delaiMoyen": "Average response time",
+      "jours": "{{n}} d",
+      "parSemaine": "Applications sent per week",
+      "tableau": "Show as table",
+      "semaineDu": "Week of",
+      "parCv": "Interview rate by resume",
+      "entretiens": "Interviews",
+      "taux": "Rate",
+      "aucunEnvoi": "No applications sent yet."
+    }
   }
 }

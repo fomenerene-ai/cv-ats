@@ -1,6 +1,6 @@
 import type { Cv } from '../../schema';
 
-function nettoyer(s: string): string {
+export function nettoyer(s: string): string {
   return s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')

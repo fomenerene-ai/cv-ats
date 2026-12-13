@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Candidature, Cv, Offre, Parametre, VersionCv } from '../schema';
+import { candidatureSchema } from '../schema/autres';
+import type { Candidature, Cv, Offre, Parametre, Piece, VersionCv } from '../schema';
 
 export class BaseCv extends Dexie {
   cvs!: EntityTable<Cv, 'id'>;
@@ -7,6 +8,7 @@ export class BaseCv extends Dexie {
   offres!: EntityTable<Offre, 'id'>;
   candidatures!: EntityTable<Candidature, 'id'>;
   parametres!: EntityTable<Parametre, 'cle'>;
+  pieces!: EntityTable<Piece, 'id'>;
 
   constructor(nom = 'cv-ats') {
     super(nom);
@@ -32,9 +34,31 @@ export class BaseCv extends Dexie {
           v.cv.format.unePage ??= true;
         });
     });
+    // v3 (Phase 5) : candidatures enrichies, index de relance, table des pièces jointes.
+    this.version(3)
+      .stores({
+        candidatures: 'id, statut, cvId, offreId, majLe, relanceLe',
+        pieces: 'id, candidatureId',
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table('candidatures')
+          .toCollection()
+          .modify((c: Record<string, unknown>) => {
+            const res = candidatureSchema.safeParse(c);
+            if (res.success) Object.assign(c, res.data);
+          });
+      });
   }
 }
 
 export const db = new BaseCv();
 
-export const NOMS_TABLES = ['cvs', 'versions', 'offres', 'candidatures', 'parametres'] as const;
+export const NOMS_TABLES = [
+  'cvs',
+  'versions',
+  'offres',
+  'candidatures',
+  'parametres',
+  'pieces',
+] as const;

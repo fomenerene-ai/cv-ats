@@ -43,24 +43,32 @@ Chaque section porte aussi `id`, `titre`, `ordre`, `visible`.
 
 Marges 18 mm, interligne 1,15, corps 10,5 pt, accent `#1F3A5F`.
 
-## Tables Dexie (version 2)
+## Tables Dexie (version 3)
 
-| Table          | Clé   | Index                                | Contenu                                                                                                                      |
-| -------------- | ----- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `cvs`          | `id`  | `majLe`                              | CV complets                                                                                                                  |
-| `versions`     | `id`  | `cvId`, `creeLe`                     | Instantanés nommés d'un CV                                                                                                   |
-| `offres`       | `id`  | `creeLe`                             | Offres collées, liées par `cv.offreLiee`. Phase 3 : `motsClesIa` et `utiliserIa` facultatifs                                 |
-| `candidatures` | `id`  | `statut`, `cvId`, `offreId`, `majLe` | Suivi (enrichi en Phase 5)                                                                                                   |
-| `parametres`   | `cle` |                                      | Valeurs JSON (langue d'interface, réglages IA...). Clés `secret.*` (clé API) jamais exportées, jamais écrasées par un import |
+| Table          | Clé   | Index                                             | Contenu                                                                                                                      |
+| -------------- | ----- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `cvs`          | `id`  | `majLe`                                           | CV complets                                                                                                                  |
+| `versions`     | `id`  | `cvId`, `creeLe`                                  | Instantanés nommés d'un CV                                                                                                   |
+| `offres`       | `id`  | `creeLe`                                          | Offres collées, liées par `cv.offreLiee`. Phase 3 : `motsClesIa` et `utiliserIa` facultatifs                                 |
+| `candidatures` | `id`  | `statut`, `cvId`, `offreId`, `majLe`, `relanceLe` | Suivi des candidatures (détail ci-dessous)                                                                                   |
+| `pieces`       | `id`  | `candidatureId`                                   | PDF exact envoyé (`octets` : Uint8Array), Phase 5                                                                            |
+| `parametres`   | `cle` |                                                   | Valeurs JSON (langue d'interface, réglages IA...). Clés `secret.*` (clé API) jamais exportées, jamais écrasées par un import |
 
 ## Fichier de sauvegarde
 
 ```json
 {
   "app": "cv-ats",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "exporteLe": "…",
-  "tables": { "cvs": [], "versions": [], "offres": [], "candidatures": [], "parametres": [] }
+  "tables": {
+    "cvs": [],
+    "versions": [],
+    "offres": [],
+    "candidatures": [],
+    "parametres": [],
+    "pieces": []
+  }
 }
 ```
 
@@ -80,3 +88,15 @@ et n'est jamais enregistré sur l'appareil qui l'ouvre.
 `src/data/modeles.ts` : aucun changement de schéma. Un modèle réordonne les sections et crée des groupes
 de compétences vides (seul `categorie` est rempli). Le métier proposé dans les suggestions se déduit
 de l'intitulé du groupe.
+
+## Candidatures (Phase 5)
+
+Champs : `entreprise`, `poste`, `statut` (`a_postuler`, `envoyee`, `relance`, `entretien`, `offre`, `refus`),
+`offreId`, `cvId`, `url`, `contact {nom, email, tel}`, `notes`, `lettre`, `message` (email),
+`envoyeeLe`, `relanceLe` (AAAA-MM-JJ), `versionId` (copie figée du CV, table `versions`),
+`pieceId` (PDF exact, table `pieces`), `historique [{statut, le}]`, `creeLe`, `majLe`.
+Les champs ajoutés en Phase 5 ont une valeur par défaut dans le schéma : la migration Dexie v3 et
+l'import d'une sauvegarde version 1 les complètent sans rien perdre.
+
+Premier passage à « Envoyée » : PDF généré, stocké tel quel, CV copié dans `versions`, relance à J+7.
+Dans la sauvegarde, une pièce porte ses octets en base64 (`donnees`).
