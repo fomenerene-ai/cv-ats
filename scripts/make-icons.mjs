@@ -26,9 +26,12 @@ const sorties = [
   ['public/icons/icon-512.png', svg(512)],
   ['public/icons/icon-maskable-512.png', svg(512, 0.12, false)],
   ['public/icons/apple-touch-icon.png', svg(180, 0.06, false)],
+  // Extension navigateur (Phase 6)
+  ...[16, 32, 48, 128].map((t) => [`extension/public/icons/${t}.png`, svg(t)]),
 ];
 
 await mkdir('public/icons', { recursive: true });
+await mkdir('extension/public/icons', { recursive: true });
 for (const [fichier, contenu] of sorties) {
   await sharp(Buffer.from(contenu)).png().toFile(fichier);
   console.log('écrit', fichier);

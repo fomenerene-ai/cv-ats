@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV ATS</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1 id="titre">CV ATS</h1>
+      <p id="etat" role="status">…</p>
+      <form id="formulaire" hidden>
+        <label>Poste <input id="f-titre" maxlength="200" /></label>
+        <label>Entreprise <input id="f-entreprise" maxlength="200" /></label>
+        <label>Lieu <input id="f-lieu" maxlength="200" /></label>
+        <label
+          >Description <textarea id="f-description" rows="7" maxlength="50000"></textarea>
+        </label>
+        <p id="source" class="aide"></p>
+        <button type="submit" id="envoyer">Envoyer à CV ATS</button>
+      </form>
+      <p class="aide" id="confidentialite">
+        Lecture de cet onglet seulement. Rien n'est stocké. L'offre est transmise uniquement à
+        l'application CV ATS, dans le lien qui s'ouvre.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
