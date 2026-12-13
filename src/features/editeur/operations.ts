@@ -51,9 +51,9 @@ export function majSection(cv: Cv, id: string, maj: (s: Section) => Section): Cv
   return { ...cv, sections: cv.sections.map((s) => (s.id === id ? maj(s) : s)) };
 }
 
-export function ajouterSectionPerso(cv: Cv, titre: string): Cv {
+export function ajouterSectionPerso(cv: Cv, titre: string, id = nouvelId('s')): Cv {
   const s: Section = {
-    id: nouvelId('s'),
+    id,
     type: 'custom',
     titre,
     ordre: cv.sections.length,

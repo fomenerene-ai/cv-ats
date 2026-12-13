@@ -10,24 +10,26 @@ export function Layout() {
   const { t } = useTranslation();
   const enLigne = useEnLigne();
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <p className="text-lg font-semibold text-accent">{t('app.nom')}</p>
-        <nav aria-label={t('app.navigation')} className="flex gap-1">
-          <NavLink to="/" end className={lien}>
-            {t('app.accueil')}
-          </NavLink>
-          <NavLink to="/parametres" className={lien}>
-            {t('app.parametres')}
-          </NavLink>
-        </nav>
+    <div className="flex min-h-dvh flex-col">
+      <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+          <p className="text-lg font-semibold text-accent">{t('app.nom')}</p>
+          <nav aria-label={t('app.navigation')} className="flex gap-1">
+            <NavLink to="/" end className={lien}>
+              {t('app.accueil')}
+            </NavLink>
+            <NavLink to="/parametres" className={lien}>
+              {t('app.parametres')}
+            </NavLink>
+          </nav>
+        </div>
       </header>
       {!enLigne && (
         <p role="status" className="bg-amber-100 px-4 py-2 text-sm text-amber-900">
           {t('app.horsLigne')}
         </p>
       )}
-      <main className="flex-1 px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Outlet />
       </main>
       <BandeauMiseAJour />

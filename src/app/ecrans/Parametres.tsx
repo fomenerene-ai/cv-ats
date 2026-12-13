@@ -31,7 +31,7 @@ export function Parametres() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
       <h1 className="text-xl font-semibold">{t('app.parametres')}</h1>
 
       <section className="rounded-lg bg-white p-4 shadow-sm">
