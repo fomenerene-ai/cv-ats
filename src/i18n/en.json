@@ -826,5 +826,13 @@
     "pdf": "Revision sheet as PDF",
     "titrePdf": "Interview preparation",
     "fichier": "Interview"
+  },
+  "diagnostic": {
+    "ecran": "Capture diagnostic",
+    "titre": "A field is wrong or empty? Capture diagnostic",
+    "aide": "This report describes the job ad page: where each field came from, which site markers were found, and at most 80 characters per field. It does not contain the full ad. Nothing is sent: copy it and pass it on if you wish, to fix capture on this site.",
+    "introuvable": "No job ad was found on the page. This report helps understand why.",
+    "copier": "Copy the diagnostic",
+    "copie": "Diagnostic copied"
   }
 }

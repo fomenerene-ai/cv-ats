@@ -41,6 +41,8 @@ test('l’extension se charge et sa fenêtre gère une page illisible', async ({
     await expect(page.getByRole('heading', { name: /CV ATS/ })).toBeVisible();
     await expect(page.locator('#etat')).toContainText(/ne peut pas être lue|Aucune offre/);
     await expect(page.locator('#confidentialite')).toBeVisible();
+    // Page illisible : pas de diagnostic à copier.
+    await expect(page.locator('#diagnostic')).toBeHidden();
     expect(sorties).toEqual([]);
   } finally {
     await contexte.close();

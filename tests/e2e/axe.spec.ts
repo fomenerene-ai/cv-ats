@@ -5,7 +5,18 @@ import { archive } from '../fixtures/linkedin';
 import { creerCv } from './outils';
 
 const OFFRE = lz.compressToEncodedURIComponent(
-  JSON.stringify([1, 'Contrôleur de gestion', 'Acme', 'Lyon', 'Budget, reporting, clôtures.', '']),
+  JSON.stringify([
+    1,
+    'Contrôleur de gestion',
+    'Acme',
+    'Lyon',
+    'Budget, reporting, clôtures.',
+    '',
+    'CV ATS diagnostic v1\nSite : exemple.fr/offre',
+  ]),
+);
+const DIAGNOSTIC = lz.compressToEncodedURIComponent(
+  JSON.stringify([1, 'CV ATS diagnostic v1\nSite : exemple.fr/offre\n\nRésultat :']),
 );
 
 /** Règles WCAG 2.1 A et AA. Échec sur toute violation grave ou critique. */
@@ -54,6 +65,7 @@ test('écrans principaux sans violation grave', async ({ page }) => {
     ['banque', './#/realisations'],
     ['offre reçue invalide', './#/import-offre/abime'],
     ['offre reçue', `./#/import-offre/${OFFRE}`],
+    ['diagnostic de capture', `./#/diagnostic-capture/${DIAGNOSTIC}`],
   ] as const) {
     await page.goto(route);
     await auditer(page, ecran);

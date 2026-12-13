@@ -826,5 +826,13 @@
     "pdf": "Fiche de révision en PDF",
     "titrePdf": "Préparation d'entretien",
     "fichier": "Entretien"
+  },
+  "diagnostic": {
+    "ecran": "Diagnostic de capture",
+    "titre": "Un champ est faux ou vide ? Diagnostic de capture",
+    "aide": "Ce rapport décrit la page de l'annonce : d'où vient chaque champ, quels repères du site ont été trouvés, et au plus 80 caractères par champ. Il ne contient pas l'offre complète. Rien n'est envoyé : copiez-le et transmettez-le si vous le souhaitez, pour corriger la capture de ce site.",
+    "introuvable": "Aucune offre n'a été trouvée sur la page. Ce rapport aide à comprendre pourquoi.",
+    "copier": "Copier le diagnostic",
+    "copie": "Diagnostic copié"
   }
 }

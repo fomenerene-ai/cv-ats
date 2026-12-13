@@ -1,4 +1,4 @@
-import type { OffreCapturee } from './extraire';
+import type { Diagnostic } from './diagnostic';
 import { lienApp } from './format';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -13,6 +13,7 @@ const TEXTES = {
     ? 'No job ad found. Select the ad text on the page, then click the icon again.'
     : "Aucune offre trouvée. Sélectionnez le texte de l'offre dans la page, puis cliquez à nouveau sur l'icône.",
   trouve: en ? 'Check the fields, then send.' : 'Vérifiez les champs, puis envoyez.',
+  copie: en ? 'Diagnostic copied.' : 'Diagnostic copié.',
   source: {
     jsonld: en
       ? 'Read from the page’s structured data.'
@@ -25,7 +26,7 @@ const TEXTES = {
   },
 };
 
-async function capturer(): Promise<OffreCapturee | null> {
+async function capturer(): Promise<Diagnostic | null> {
   const [onglet] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!onglet?.id) return null;
   await chrome.scripting.executeScript({ target: { tabId: onglet.id }, files: ['capture.js'] });
@@ -33,20 +34,33 @@ async function capturer(): Promise<OffreCapturee | null> {
     target: { tabId: onglet.id },
     func: () => (window as unknown as { __cvAtsOffre?: unknown }).__cvAtsOffre ?? null,
   });
-  return (r?.result as OffreCapturee | null | undefined) ?? null;
+  return (r?.result as Diagnostic | null | undefined) ?? null;
+}
+
+/** Bouton « Copier le diagnostic », pour signaler un champ faux ou vide. */
+function proposerDiagnostic(rapport: string) {
+  const bouton = $<HTMLButtonElement>('diagnostic');
+  bouton.hidden = false;
+  bouton.addEventListener('click', () => {
+    void navigator.clipboard.writeText(rapport).then(() => {
+      $('diagnostic-etat').textContent = TEXTES.copie;
+    });
+  });
 }
 
 async function demarrer() {
   const etat = $<HTMLParagraphElement>('etat');
   etat.textContent = TEXTES.lecture;
-  let offre: OffreCapturee | null;
+  let capture: Diagnostic | null;
   try {
-    offre = await capturer();
+    capture = await capturer();
   } catch {
     etat.textContent = TEXTES.interdit;
     etat.className = 'erreur';
     return;
   }
+  if (capture) proposerDiagnostic(capture.rapport);
+  const offre = capture?.offre;
   if (!offre?.description) {
     etat.textContent = TEXTES.vide;
     etat.className = 'erreur';
@@ -64,16 +78,21 @@ async function demarrer() {
   const form = $<HTMLFormElement>('formulaire');
   form.hidden = false;
   const url = offre.url;
+  const rapport = capture?.rapport ?? '';
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     void chrome.tabs.create({
-      url: lienApp({
-        titre: champs.titre.value,
-        entreprise: champs.entreprise.value,
-        lieu: champs.lieu.value,
-        description: champs.description.value,
-        url,
-      }),
+      url: lienApp(
+        {
+          titre: champs.titre.value,
+          entreprise: champs.entreprise.value,
+          lieu: champs.lieu.value,
+          description: champs.description.value,
+          url,
+        },
+        undefined,
+        rapport,
+      ),
     });
     window.close();
   });
@@ -82,6 +101,7 @@ async function demarrer() {
 if (en) {
   document.documentElement.lang = 'en';
   $('envoyer').textContent = 'Send to CV ATS';
+  $('diagnostic').textContent = 'Copy the capture diagnostic';
   $('confidentialite').textContent =
     'Reads this tab only. Nothing is stored. The ad is sent only to the CV ATS app, in the link that opens.';
   for (const [id, t] of [

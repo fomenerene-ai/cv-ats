@@ -10,6 +10,7 @@ import { useCvStore } from '../../store/cvStore';
 import { useIaStore } from '../../store/iaStore';
 import type { Prerempli } from '../candidatures/NouvelleCandidature';
 import { champ, etiquette } from '../editeur/champs/styles';
+import { BlocDiagnostic } from './BlocDiagnostic';
 import { decoderOffre, texteOffre } from './format';
 
 /**
@@ -139,6 +140,7 @@ export function EcranImportOffre() {
               : t('importOffre.adapterSansCle')}
         </p>
       </section>
+      {offre.diagnostic && <BlocDiagnostic rapport={offre.diagnostic} />}
     </div>
   );
 }

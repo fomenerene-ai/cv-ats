@@ -251,7 +251,18 @@ const MINIMUM: Record<Source, number> = {
   page: MIN_DESCRIPTION,
 };
 
+/** Source retenue pour chaque champ, pour le diagnostic. */
+export type Provenance = Record<keyof Champs, Source | null>;
+
 export function extraireOffre(doc: Document, url: string, selection = ''): OffreCapturee {
+  return extraireAvecProvenance(doc, url, selection).offre;
+}
+
+export function extraireAvecProvenance(
+  doc: Document,
+  url: string,
+  selection = '',
+): { offre: OffreCapturee; provenance: Provenance } {
   let hote = '';
   try {
     hote = new URL(url).hostname;
@@ -267,13 +278,20 @@ export function extraireOffre(doc: Document, url: string, selection = ''): Offre
   // Une sélection volontaire l'emporte sur toute description détectée.
   if (sel.length >= MIN_DESCRIPTION) etapes.unshift(['selection', { ...VIDE, description: sel }]);
   const r: Champs = { ...VIDE };
-  let source: Source | null = null;
+  const provenance: Provenance = { titre: null, entreprise: null, lieu: null, description: null };
   for (const [nom, c] of etapes) {
-    for (const k of ['titre', 'entreprise', 'lieu'] as const) r[k] ||= c[k];
+    for (const k of ['titre', 'entreprise', 'lieu'] as const)
+      if (!r[k] && c[k]) {
+        r[k] = c[k];
+        provenance[k] = nom;
+      }
     if (!r.description && c.description.length >= MINIMUM[nom]) {
       r.description = c.description;
-      source = nom;
+      provenance.description = nom;
     }
   }
-  return { ...limiter(r), url: url.slice(0, 2000), source };
+  return {
+    offre: { ...limiter(r), url: url.slice(0, 2000), source: provenance.description },
+    provenance,
+  };
 }

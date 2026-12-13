@@ -49,6 +49,11 @@ const EcranImportOffre = lazy(() =>
     default: m.EcranImportOffre,
   })),
 );
+const EcranDiagnostic = lazy(() =>
+  import('../features/importOffre/EcranDiagnostic').then((m) => ({
+    default: m.EcranDiagnostic,
+  })),
+);
 
 // Banque de réalisations.
 const EcranRealisations = lazy(() =>
@@ -127,6 +132,14 @@ export function App() {
             element={
               <Suspense fallback={attente}>
                 <EcranImportOffre />
+              </Suspense>
+            }
+          />
+          <Route
+            path="diagnostic-capture/:donnees"
+            element={
+              <Suspense fallback={attente}>
+                <EcranDiagnostic />
               </Suspense>
             }
           />

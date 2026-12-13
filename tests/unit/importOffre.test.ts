@@ -32,7 +32,11 @@ describe('import d’offre', () => {
     expect(decoderOffre(forger([1, 'T', 'E', 'L', 'D', 'javascript:alert(1)']))).toBeNull();
     expect(decoderOffre(forger([1, 'T', 'E', 'L', 'D', 'https://']))).toBeNull();
     expect(decoderOffre(forger([1, 3, 'E', 'L', 'D', '']))).toBeNull();
-    expect(decoderOffre(forger([...valide, 'en trop']))).toBeNull();
+    // 7e élément facultatif : le diagnostic, texte borné.
+    expect(decoderOffre(forger([...valide, 'diagnostic']))?.diagnostic).toBe('diagnostic');
+    expect(decoderOffre(forger([...valide, 3]))).toBeNull();
+    expect(decoderOffre(forger([...valide, 'x'.repeat(8001)]))).toBeNull();
+    expect(decoderOffre(forger([...valide, 'diagnostic', 'en trop']))).toBeNull();
   });
 
   it('place le lieu en tête du texte enregistré', () => {
