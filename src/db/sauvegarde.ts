@@ -1,6 +1,10 @@
 import { sauvegardeSchema, VERSION_SCHEMA, type Sauvegarde } from '../schema';
 import { db } from './db';
 
+/** Paramètres secrets (clé API) : jamais exportés, jamais remplacés par un import. */
+export const PREFIXE_SECRET = 'secret.';
+const estSecret = (cle: string) => cle.startsWith(PREFIXE_SECRET);
+
 /** Lit toutes les tables et produit une sauvegarde complète, validée par Zod. */
 export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde> {
   return db.transaction(
@@ -16,7 +20,9 @@ export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde>
           versions: await db.versions.orderBy('id').toArray(),
           offres: await db.offres.orderBy('id').toArray(),
           candidatures: await db.candidatures.orderBy('id').toArray(),
-          parametres: await db.parametres.orderBy('cle').toArray(),
+          parametres: (await db.parametres.orderBy('cle').toArray()).filter(
+            (p) => !estSecret(p.cle),
+          ),
         },
       }),
   );
@@ -56,13 +62,14 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
         db.versions.clear(),
         db.offres.clear(),
         db.candidatures.clear(),
-        db.parametres.clear(),
+        // Les secrets de l'appareil restent : un fichier importé ne les remplace pas.
+        db.parametres.filter((p) => !estSecret(p.cle)).delete(),
       ]);
       await db.cvs.bulkAdd(tables.cvs);
       await db.versions.bulkAdd(tables.versions);
       await db.offres.bulkAdd(tables.offres);
       await db.candidatures.bulkAdd(tables.candidatures);
-      await db.parametres.bulkAdd(tables.parametres);
+      await db.parametres.bulkAdd(tables.parametres.filter((p) => !estSecret(p.cle)));
     },
   );
   return res.data;
