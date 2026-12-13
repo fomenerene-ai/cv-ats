@@ -32,3 +32,11 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+      # Extension non empaquetée (construite par npm run build pendant les tests E2E) :
+      # zip à télécharger depuis la page du run, à décompresser puis charger en mode développeur.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cv-ats-extension
+          path: extension/dist
+          if-no-files-found: error
+          retention-days: 90
