@@ -29,6 +29,7 @@ export function FormSection({ section }: { section: Section }) {
       modifier((cv: Cv) => majItem<T>(cv, sid, id, patch));
 
   const commun = {
+    idSection: sid,
     onAjouter: () => modifier((cv) => ajouterItem(cv, sid)),
     onSupprimer: (id: string) => modifier((cv) => supprimerItem(cv, sid, id)),
     onDupliquer: (id: string) => modifier((cv) => dupliquerItem(cv, sid, id)),
@@ -42,8 +43,14 @@ export function FormSection({ section }: { section: Section }) {
   ) => (
     <div className="space-y-2">
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-        <ChampMois label={t('ed.debut')} value={it.debut} onChange={(debut) => set({ debut })} />
         <ChampMois
+          nom="debut"
+          label={t('ed.debut')}
+          value={it.debut}
+          onChange={(debut) => set({ debut })}
+        />
+        <ChampMois
+          nom="fin"
           label={t('ed.fin')}
           value={it.fin}
           desactive={enCours?.valeur}
@@ -75,6 +82,7 @@ export function FormSection({ section }: { section: Section }) {
           resume={() => ''}
           rendu={(it) => (
             <ChampTexte
+              nom="texte"
               label={t('ed.profil')}
               aide={t('ed.profilAide')}
               multiligne
@@ -99,16 +107,19 @@ export function FormSection({ section }: { section: Section }) {
               <>
                 <div className={grille}>
                   <ChampTexte
+                    nom="poste"
                     label={t('ed.poste')}
                     value={it.poste}
                     onChange={(poste) => m({ poste })}
                   />
                   <ChampTexte
+                    nom="employeur"
                     label={t('ed.employeur')}
                     value={it.employeur}
                     onChange={(employeur) => m({ employeur })}
                   />
                   <ChampTexte
+                    nom="lieu"
                     label={t('ed.lieu')}
                     value={it.lieu}
                     onChange={(lieu) => m({ lieu })}
@@ -116,6 +127,7 @@ export function FormSection({ section }: { section: Section }) {
                 </div>
                 {periode(it, m, { valeur: it.enCours, set: (enCours) => m({ enCours, fin: '' }) })}
                 <ChampPuces
+                  nom="puces"
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
@@ -138,16 +150,19 @@ export function FormSection({ section }: { section: Section }) {
               <>
                 <div className={grille}>
                   <ChampTexte
+                    nom="diplome"
                     label={t('ed.diplome')}
                     value={it.diplome}
                     onChange={(diplome) => m({ diplome })}
                   />
                   <ChampTexte
+                    nom="etablissement"
                     label={t('ed.etablissement')}
                     value={it.etablissement}
                     onChange={(etablissement) => m({ etablissement })}
                   />
                   <ChampTexte
+                    nom="lieu"
                     label={t('ed.lieu')}
                     value={it.lieu}
                     onChange={(lieu) => m({ lieu })}
@@ -155,6 +170,7 @@ export function FormSection({ section }: { section: Section }) {
                 </div>
                 {periode(it, m)}
                 <ChampTexte
+                  nom="details"
                   label={t('ed.details')}
                   multiligne
                   maxLength={2000}
@@ -178,12 +194,14 @@ export function FormSection({ section }: { section: Section }) {
             return (
               <>
                 <ChampTexte
+                  nom="categorie"
                   label={t('ed.categorie')}
                   aide={t('ed.categorieAide')}
                   value={it.categorie}
                   onChange={(categorie) => m({ categorie })}
                 />
                 <ChampMots
+                  nom="competences"
                   label={t('ed.competences')}
                   value={it.competences}
                   onChange={(competences) => m({ competences })}
@@ -209,11 +227,13 @@ export function FormSection({ section }: { section: Section }) {
             return (
               <div className={grille}>
                 <ChampTexte
+                  nom="langue"
                   label={t('ed.langue')}
                   value={it.langue}
                   onChange={(langue) => m({ langue })}
                 />
                 <ChampTexte
+                  nom="niveau"
                   label={t('ed.niveau')}
                   aide={t('ed.niveauAide')}
                   value={it.niveau}
@@ -236,16 +256,23 @@ export function FormSection({ section }: { section: Section }) {
             return (
               <div className={grille}>
                 <ChampTexte
+                  nom="nom"
                   label={t('ed.nomCertification')}
                   value={it.nom}
                   onChange={(nom) => m({ nom })}
                 />
                 <ChampTexte
+                  nom="organisme"
                   label={t('ed.organisme')}
                   value={it.organisme}
                   onChange={(organisme) => m({ organisme })}
                 />
-                <ChampMois label={t('ed.date')} value={it.date} onChange={(date) => m({ date })} />
+                <ChampMois
+                  nom="date"
+                  label={t('ed.date')}
+                  value={it.date}
+                  onChange={(date) => m({ date })}
+                />
               </div>
             );
           }}
@@ -264,11 +291,13 @@ export function FormSection({ section }: { section: Section }) {
               <>
                 <div className={grille}>
                   <ChampTexte
+                    nom="nom"
                     label={t('ed.nomProjet')}
                     value={it.nom}
                     onChange={(nom) => m({ nom })}
                   />
                   <ChampTexte
+                    nom="lien"
                     label={t('ed.lien')}
                     type="url"
                     value={it.lien}
@@ -277,6 +306,7 @@ export function FormSection({ section }: { section: Section }) {
                 </div>
                 {periode(it, m)}
                 <ChampTexte
+                  nom="description"
                   label={t('ed.description')}
                   multiligne
                   maxLength={2000}
@@ -284,6 +314,7 @@ export function FormSection({ section }: { section: Section }) {
                   onChange={(description) => m({ description })}
                 />
                 <ChampPuces
+                  nom="puces"
                   label={t('ed.realisations')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}
@@ -302,6 +333,7 @@ export function FormSection({ section }: { section: Section }) {
           resume={(it) => it.libelle}
           rendu={(it) => (
             <ChampTexte
+              nom="libelle"
               label={t('ed.interet')}
               value={it.libelle}
               onChange={(libelle) => maj<'interets'>(it.id)({ libelle })}
@@ -322,11 +354,13 @@ export function FormSection({ section }: { section: Section }) {
               <>
                 <div className={grille}>
                   <ChampTexte
+                    nom="titre"
                     label={t('ed.intitule')}
                     value={it.titre}
                     onChange={(titre) => m({ titre })}
                   />
                   <ChampTexte
+                    nom="sousTitre"
                     label={t('ed.sousTitre')}
                     value={it.sousTitre}
                     onChange={(sousTitre) => m({ sousTitre })}
@@ -334,6 +368,7 @@ export function FormSection({ section }: { section: Section }) {
                 </div>
                 {periode(it, m)}
                 <ChampTexte
+                  nom="description"
                   label={t('ed.description')}
                   multiligne
                   maxLength={2000}
@@ -341,6 +376,7 @@ export function FormSection({ section }: { section: Section }) {
                   onChange={(description) => m({ description })}
                 />
                 <ChampPuces
+                  nom="puces"
                   label={t('ed.puces')}
                   value={it.puces}
                   onChange={(puces) => m({ puces })}

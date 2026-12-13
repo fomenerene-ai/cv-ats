@@ -1,8 +1,10 @@
-import { useId } from 'react';
+import { useIdChamp } from './contexte';
 import { champ, etiquette } from './styles';
 
 interface Props {
   label: string;
+  /** Nom du champ dans le CV : fixe l'identifiant stable. */
+  nom?: string;
   value: string;
   onChange: (v: string) => void;
   multiligne?: boolean;
@@ -16,6 +18,7 @@ interface Props {
 
 export function ChampTexte({
   label,
+  nom,
   value,
   onChange,
   multiligne,
@@ -26,7 +29,7 @@ export function ChampTexte({
   autoComplete,
   maxLength = 200,
 }: Props) {
-  const id = useId();
+  const id = useIdChamp(nom);
   const idAide = aide ? `${id}-aide` : undefined;
   return (
     <div>

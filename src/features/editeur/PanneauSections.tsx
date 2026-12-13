@@ -19,6 +19,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { nouvelId, type Cv, type Section } from '../../schema';
 import { useCvStore } from '../../store/cvStore';
+import { useNavigationStore } from '../../store/navigationStore';
 import { boutonIcone, boutonSecondaire, champ, etiquette } from './champs/styles';
 import { FormSection } from './formulaires/FormSection';
 import {
@@ -34,7 +35,18 @@ export function PanneauSections({ cv }: { cv: Cv }) {
   const { t } = useTranslation();
   const modifier = useCvStore((s) => s.modifier);
   const sections = sectionsTriees(cv);
-  const [ouvertes, setOuvertes] = useState<Set<string>>(new Set());
+  // Le rapport d'analyse demande un champ : sa section s'ouvre, au montage (mobile : l'onglet
+  // Contenu vient d'apparaître) ou pendant le rendu quand une nouvelle demande arrive.
+  const { cible, jeton } = useNavigationStore();
+  const [ouvertes, setOuvertes] = useState<Set<string>>(
+    () => new Set(cible?.type === 'section' ? [cible.sectionId] : []),
+  );
+  const [jetonVu, setJetonVu] = useState(jeton);
+  if (jeton !== jetonVu) {
+    setJetonVu(jeton);
+    if (cible?.type === 'section' && !ouvertes.has(cible.sectionId))
+      setOuvertes((o) => new Set(o).add(cible.sectionId));
+  }
   const capteurs = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
@@ -190,6 +202,7 @@ function CarteSection({ cv, section, index, total, ouverte, onBasculer }: CarteP
         </button>
         <label className="flex items-center gap-1 px-1 text-sm">
           <input
+            id={`champ-${section.id}-section-visible`}
             type="checkbox"
             className="h-5 w-5 accent-accent"
             checked={section.visible}
@@ -206,11 +219,11 @@ function CarteSection({ cv, section, index, total, ouverte, onBasculer }: CarteP
       {ouverte && (
         <div id={idCorps} className="space-y-4 border-t border-slate-100 p-3">
           <div>
-            <label htmlFor={`titre-${section.id}`} className={etiquette}>
+            <label htmlFor={`champ-${section.id}-section-titre`} className={etiquette}>
               {t('ed.titreSection')}
             </label>
             <input
-              id={`titre-${section.id}`}
+              id={`champ-${section.id}-section-titre`}
               className={champ}
               value={section.titre}
               maxLength={100}

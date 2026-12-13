@@ -15,19 +15,22 @@ const ACCENTS = [
 ] as const;
 
 function Choix<T extends string>({
+  nom,
   label,
   value,
   options,
   onChange,
   aide,
 }: {
+  nom?: keyof FormatCv;
   label: string;
   value: T;
   options: { valeur: T; libelle: string }[];
   onChange: (v: T) => void;
   aide?: ReactNode;
 }) {
-  const id = useId();
+  const auto = useId();
+  const id = nom ? `champ-format-${nom}` : auto;
   return (
     <div>
       <label htmlFor={id} className={etiquette}>
@@ -51,6 +54,7 @@ function Choix<T extends string>({
 }
 
 function Curseur({
+  nom,
   label,
   value,
   min,
@@ -59,6 +63,7 @@ function Curseur({
   unite,
   onChange,
 }: {
+  nom: keyof FormatCv;
   label: string;
   value: number;
   min: number;
@@ -67,7 +72,7 @@ function Curseur({
   unite: string;
   onChange: (v: number) => void;
 }) {
-  const id = useId();
+  const id = `champ-format-${nom}`;
   return (
     <div>
       <label htmlFor={id} className={`${etiquette} flex justify-between`}>
@@ -111,6 +116,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           onChange={(l) => modifier((x) => changerLangueCv(x, l))}
         />
         <Choix<FormatCv['modele']>
+          nom="modele"
           label={t('fmt.modele')}
           value={f.modele}
           options={(['classique', 'moderne', 'compact'] as const).map((v) => ({
@@ -120,6 +126,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           onChange={(modele) => m({ modele })}
         />
         <Choix<FormatCv['convention']>
+          nom="convention"
           label={t('fmt.convention')}
           value={f.convention}
           options={[
@@ -136,6 +143,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           }
         />
         <Choix<FormatCv['page']>
+          nom="page"
           label={t('fmt.page')}
           value={f.page}
           options={[
@@ -145,6 +153,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           onChange={(page) => m({ page })}
         />
         <Choix<FormatCv['formatDate']>
+          nom="formatDate"
           label={t('fmt.formatDate')}
           value={f.formatDate}
           options={[
@@ -158,6 +167,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
       </div>
 
       <Curseur
+        nom="taillePolice"
         label={t('fmt.taille')}
         value={f.taillePolice}
         min={10}
@@ -167,6 +177,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
         onChange={(taillePolice) => m({ taillePolice })}
       />
       <Curseur
+        nom="marges"
         label={t('fmt.marges')}
         value={f.marges}
         min={10}
@@ -176,6 +187,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
         onChange={(marges) => m({ marges })}
       />
       <Curseur
+        nom="interligne"
         label={t('fmt.interligne')}
         value={f.interligne}
         min={1}
@@ -185,7 +197,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
         onChange={(interligne) => m({ interligne })}
       />
 
-      <fieldset>
+      <fieldset id="champ-format-accent" tabIndex={-1}>
         <legend className={etiquette}>{t('fmt.accent')}</legend>
         <div className="flex flex-wrap gap-3">
           {ACCENTS.map((a) => (
@@ -213,6 +225,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           <input
             type="checkbox"
             className="mt-0.5 h-5 w-5 accent-accent"
+            id="champ-format-unePage"
             checked={f.unePage}
             onChange={(e) => m({ unePage: e.target.checked })}
           />
@@ -225,6 +238,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
           <input
             type="checkbox"
             className="mt-0.5 h-5 w-5 accent-accent"
+            id="champ-format-photo"
             checked={f.photo}
             disabled={f.convention === 'en'}
             onChange={(e) => m({ photo: e.target.checked })}
