@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cv } from '../../../schema';
 import { PropositionConstat } from '../../ia/PropositionConstat';
+import { AdaptationOffre } from '../../ia/AdaptationOffre';
+import { MotsClesIa } from '../../ia/MotsClesIa';
+import type { ChampsOffre } from '../useOffre';
 import { boutonSecondaire, champ, etiquette } from '../../editeur/champs/styles';
 import type { Analyse } from '../analyser';
 import type { Categorie, Cible, Constat } from '../types';
@@ -12,7 +15,7 @@ interface Props {
   analyse: Analyse | null;
   calcul: boolean;
   erreur: string | null;
-  offre: { titre: string; entreprise: string; texte: string };
+  offre: ChampsOffre;
   onOffre: (patch: Partial<Props['offre']>) => void;
   onAller: (cible: Cible) => void;
 }
@@ -42,7 +45,7 @@ export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, on
         {erreur ? t('ats.erreur', { message: erreur }) : calcul || !analyse ? t('ats.calcul') : ''}
       </p>
       {analyse && <Score analyse={analyse} />}
-      <PanneauOffre offre={offre} onOffre={onOffre} />
+      <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
       {analyse?.correspondance && <MotsCles analyse={analyse} />}
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
       {analyse && <Profils analyse={analyse} />}
@@ -93,7 +96,7 @@ function Score({ analyse }: { analyse: Analyse }) {
   );
 }
 
-function PanneauOffre({ offre, onOffre }: Pick<Props, 'offre' | 'onOffre'>) {
+function PanneauOffre({ cv, offre, onOffre }: Pick<Props, 'cv' | 'offre' | 'onOffre'>) {
   const { t } = useTranslation();
   // Ouvert au départ si aucune offre ; ensuite, l'utilisateur décide (pas de fermeture en cours de saisie).
   const [ouvert, setOuvert] = useState(!offre.texte);
@@ -146,10 +149,24 @@ function PanneauOffre({ offre, onOffre }: Pick<Props, 'offre' | 'onOffre'>) {
           />
         </div>
         {offre.texte && (
+          <div className="flex flex-col items-start gap-3 border-t border-slate-100 pt-3">
+            <AdaptationOffre cv={cv} offre={offre.texte} intitule={offre.titre} />
+            <MotsClesIa offre={offre} onOffre={onOffre} langue={cv.langue} />
+          </div>
+        )}
+        {offre.texte && (
           <button
             type="button"
             className={boutonSecondaire}
-            onClick={() => onOffre({ titre: '', entreprise: '', texte: '' })}
+            onClick={() =>
+              onOffre({
+                titre: '',
+                entreprise: '',
+                texte: '',
+                motsClesIa: undefined,
+                utiliserIa: false,
+              })
+            }
           >
             {t('ats.offre.effacer')}
           </button>
