@@ -32,6 +32,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run build
+      - run: npm run lighthouse
+      # Extension de la version publiée : zip à charger en mode développeur.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cv-ats-extension
+          path: extension/dist
+          if-no-files-found: error
+          retention-days: 90
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
