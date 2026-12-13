@@ -678,6 +678,18 @@
       "entretien": "Entretien",
       "offre": "Offre",
       "refus": "Refus"
+    },
+    "rechercher": "Rechercher un poste ou une entreprise",
+    "aucune": "Aucune candidature.",
+    "deplacer": "Déplacer {{nom}}",
+    "changerStatut": "Statut de {{nom}}",
+    "relanceCourt": "Relance : {{date}}",
+    "dnd": {
+      "instructions": "Espace pour saisir la carte, flèches pour changer de colonne, Espace pour déposer, Échap pour annuler.",
+      "debut": "Carte saisie.",
+      "survol": "Au-dessus de {{statut}}.",
+      "depose": "Déposée dans {{statut}}.",
+      "annule": "Déplacement annulé."
     }
   }
 }

@@ -678,6 +678,18 @@
       "entretien": "Interview",
       "offre": "Offer",
       "refus": "Rejected"
+    },
+    "rechercher": "Search a job title or company",
+    "aucune": "No applications.",
+    "deplacer": "Move {{nom}}",
+    "changerStatut": "Status of {{nom}}",
+    "relanceCourt": "Follow up: {{date}}",
+    "dnd": {
+      "instructions": "Press Space to pick up the card, arrow keys to change column, Space to drop, Escape to cancel.",
+      "debut": "Card picked up.",
+      "survol": "Over {{statut}}.",
+      "depose": "Dropped in {{statut}}.",
+      "annule": "Move cancelled."
     }
   }
 }
