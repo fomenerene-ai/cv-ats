@@ -38,7 +38,7 @@ describe('candidatures', () => {
     expect(c.statut).toBe('a_postuler');
     expect(c.entreprise).toBe('Acme');
     expect(c.historique).toEqual([{ statut: 'a_postuler', le: T.toISOString() }]);
-    expect((await db.offres.get(c.offreId ?? ""))?.texte).toBe('Missions…');
+    expect((await db.offres.get(c.offreId ?? ''))?.texte).toBe('Missions…');
   });
 
   it('envoi : PDF stocké à l’octet près, CV figé, relance à J+7', async () => {
@@ -57,9 +57,9 @@ describe('candidatures', () => {
 
     // Le CV change ensuite : la copie figée et le PDF restent ceux de l'envoi.
     await db.cvs.update(cv.id, { coordonnees: { ...cv.coordonnees, nom: 'Autre' } });
-    const piece = await db.pieces.get(e.pieceId ?? "");
+    const piece = await db.pieces.get(e.pieceId ?? '');
     expect(identiques(piece?.octets, octets)).toBe(true);
-    expect((await db.versions.get(e.versionId ?? ""))?.cv.coordonnees.nom).toBe('Camille');
+    expect((await db.versions.get(e.versionId ?? ''))?.cv.coordonnees.nom).toBe('Camille');
 
     // Un second passage à Envoyée ne remplace pas le PDF d'origine.
     const r = avecStatut(e, 'relance', T);
@@ -87,7 +87,7 @@ describe('candidatures', () => {
     await db.delete();
     await db.open();
     await importerTout(texte);
-    expect(identiques((await db.pieces.get(e.pieceId ?? ""))?.octets, octets)).toBe(true);
+    expect(identiques((await db.pieces.get(e.pieceId ?? ''))?.octets, octets)).toBe(true);
   });
 
   it('une sauvegarde version 1 (sans pièces) reste importable', async () => {
