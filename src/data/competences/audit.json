@@ -1,0 +1,42 @@
+{
+  "id": "audit",
+  "libelle": { "fr": "Audit", "en": "Audit" },
+  "competences": {
+    "fr": [
+      "Audit légal",
+      "Audit interne",
+      "Commissariat aux comptes",
+      "Contrôle interne",
+      "Cartographie des risques",
+      "Revue analytique",
+      "Tests de procédures",
+      "Normes ISA",
+      "Normes IFRS",
+      "Normes françaises (PCG)",
+      "Conformité",
+      "SOX",
+      "Rédaction de rapports d'audit",
+      "Data analytics",
+      "ACL",
+      "Excel avancé"
+    ],
+    "en": [
+      "Statutory audit",
+      "Internal audit",
+      "External audit",
+      "Internal control",
+      "Risk mapping",
+      "Analytical review",
+      "Controls testing",
+      "ISA standards",
+      "IFRS",
+      "French GAAP",
+      "Compliance",
+      "SOX",
+      "Audit reporting",
+      "Data analytics",
+      "ACL",
+      "Advanced Excel"
+    ]
+  }
+}

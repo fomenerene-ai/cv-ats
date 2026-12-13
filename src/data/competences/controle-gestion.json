@@ -1,0 +1,42 @@
+{
+  "id": "controle-gestion",
+  "libelle": { "fr": "Contrôle de gestion", "en": "Management control" },
+  "competences": {
+    "fr": [
+      "Contrôle budgétaire",
+      "Élaboration du budget",
+      "Prévisions (forecast)",
+      "Reporting mensuel",
+      "Clôtures mensuelles",
+      "Analyse des écarts",
+      "Calcul des coûts de revient",
+      "Comptabilité analytique",
+      "Tableaux de bord",
+      "Indicateurs de performance (KPI)",
+      "Business plan",
+      "Business partnering",
+      "Contrôle de gestion industriel",
+      "Excel avancé",
+      "Power BI",
+      "SAP CO"
+    ],
+    "en": [
+      "Budget control",
+      "Budgeting",
+      "Forecasting",
+      "Monthly reporting",
+      "Month-end closing",
+      "Variance analysis",
+      "Cost accounting",
+      "Management accounting",
+      "Dashboards",
+      "KPIs",
+      "Business plan",
+      "Business partnering",
+      "Industrial controlling",
+      "Advanced Excel",
+      "Power BI",
+      "SAP CO"
+    ]
+  }
+}
