@@ -24,6 +24,12 @@ test('écrans sans débordement horizontal à 390 px', async ({ page }) => {
   expect(await deborde(), 'éditeur contenu').toBe(false);
   await page.getByRole('tab', { name: 'Mise en forme' }).click();
   expect(await deborde(), 'éditeur mise en forme').toBe(false);
+  await page.getByRole('tab', { name: 'Analyse' }).click();
+  await expect(page.getByTestId('score-global')).toBeVisible();
+  await page.getByLabel("Texte de l'offre").fill('Contrôleur de gestion. Excel, SAP, Power BI.');
+  for (const s of await page.getByTestId('panneau-analyse').locator('details').all())
+    await s.evaluate((d) => ((d as HTMLDetailsElement).open = true));
+  expect(await deborde(), 'éditeur analyse').toBe(false);
 });
 
 test('navigation clavier jusqu’au bouton Créer', async ({ page }) => {
