@@ -1,0 +1,57 @@
+{
+  "app": {
+    "nom": "CV ATS",
+    "slogan": "Resumes that applicant tracking systems can read",
+    "accueil": "My resumes",
+    "parametres": "Settings",
+    "navigation": "Main navigation",
+    "horsLigne": "Offline: your data remains available."
+  },
+  "accueil": {
+    "nouveau": "New resume",
+    "nomCv": "Resume name",
+    "nomParDefaut": "My resume",
+    "langueCv": "Resume language",
+    "creer": "Create",
+    "vide": "No resume yet. Create the first one above.",
+    "liste": "Resume list",
+    "majLe": "Updated {{date}}",
+    "ouvrir": "Open {{nom}}",
+    "supprimer": "Delete",
+    "confirmerSuppression": "Delete \"{{nom}}\"? This cannot be undone."
+  },
+  "fiche": {
+    "titre": "Resume settings",
+    "retour": "Back to my resumes",
+    "introuvable": "This resume does not exist or was deleted.",
+    "nomCandidat": "Full name",
+    "titrePoste": "Target job title",
+    "phase1": "The full editor (sections, preview, PDF export) arrives in Phase 1.",
+    "etat": {
+      "enregistre": "Saved",
+      "en_attente": "Saving…",
+      "erreur": "Save failed: {{message}}"
+    }
+  },
+  "langues": { "fr": "French", "en": "English" },
+  "parametres": {
+    "langueInterface": "Interface language",
+    "sauvegarde": "Backup",
+    "sauvegardeAide": "Export your data regularly. The file contains all your resumes, job offers, applications and settings.",
+    "exporter": "Export as JSON",
+    "importer": "Import a JSON file",
+    "confirmerImport": "Importing replaces all current data. Continue?",
+    "importOk": "Import complete: {{cvs}} resume(s) restored.",
+    "importErreur": "File rejected: {{message}}",
+    "stockage": "Storage",
+    "persistant": "Persistent storage granted: the browser will not clear your data.",
+    "nonPersistant": "Storage not guaranteed. Install the app on your home screen and export your data regularly.",
+    "version": "Version {{version}}"
+  },
+  "maj": {
+    "disponible": "A new version is available.",
+    "installer": "Update",
+    "plusTard": "Later",
+    "horsLignePret": "The app now works offline."
+  }
+}

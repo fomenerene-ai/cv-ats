@@ -1,0 +1,57 @@
+{
+  "app": {
+    "nom": "CV ATS",
+    "slogan": "Des CV lisibles par les logiciels de recrutement",
+    "accueil": "Mes CV",
+    "parametres": "Paramètres",
+    "navigation": "Navigation principale",
+    "horsLigne": "Hors ligne : vos données restent disponibles."
+  },
+  "accueil": {
+    "nouveau": "Nouveau CV",
+    "nomCv": "Nom du CV",
+    "nomParDefaut": "Mon CV",
+    "langueCv": "Langue du CV",
+    "creer": "Créer",
+    "vide": "Aucun CV pour l'instant. Créez le premier ci-dessus.",
+    "liste": "Liste des CV",
+    "majLe": "Modifié le {{date}}",
+    "ouvrir": "Ouvrir {{nom}}",
+    "supprimer": "Supprimer",
+    "confirmerSuppression": "Supprimer « {{nom}} » ? Cette action est définitive."
+  },
+  "fiche": {
+    "titre": "Réglages du CV",
+    "retour": "Retour à mes CV",
+    "introuvable": "Ce CV n'existe pas ou a été supprimé.",
+    "nomCandidat": "Nom complet",
+    "titrePoste": "Titre du poste visé",
+    "phase1": "L'éditeur complet (sections, aperçu, export PDF) arrive en Phase 1.",
+    "etat": {
+      "enregistre": "Enregistré",
+      "en_attente": "Enregistrement…",
+      "erreur": "Erreur d'enregistrement : {{message}}"
+    }
+  },
+  "langues": { "fr": "Français", "en": "Anglais" },
+  "parametres": {
+    "langueInterface": "Langue de l'interface",
+    "sauvegarde": "Sauvegarde",
+    "sauvegardeAide": "Exportez régulièrement vos données. Le fichier contient tous vos CV, offres, candidatures et réglages.",
+    "exporter": "Exporter en JSON",
+    "importer": "Importer un fichier JSON",
+    "confirmerImport": "L'import remplace toutes les données actuelles. Continuer ?",
+    "importOk": "Import réussi : {{cvs}} CV restauré(s).",
+    "importErreur": "Fichier refusé : {{message}}",
+    "stockage": "Stockage",
+    "persistant": "Stockage persistant accordé : le navigateur ne purgera pas vos données.",
+    "nonPersistant": "Stockage non garanti. Installez l'app sur l'écran d'accueil et exportez vos données régulièrement.",
+    "version": "Version {{version}}"
+  },
+  "maj": {
+    "disponible": "Nouvelle version disponible.",
+    "installer": "Mettre à jour",
+    "plusTard": "Plus tard",
+    "horsLignePret": "L'application fonctionne maintenant hors ligne."
+  }
+}
