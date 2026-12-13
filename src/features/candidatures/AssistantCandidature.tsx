@@ -129,7 +129,7 @@ export function AssistantCandidature({
       ) : (
         <>
           <div className="flex flex-wrap items-end gap-3">
-            <div>
+            <div className="w-full sm:w-auto">
               <label htmlFor="cand-ton" className={etiquette}>
                 {t('ia.ton')}
               </label>
@@ -162,7 +162,7 @@ export function AssistantCandidature({
             />
           </div>
           <AideIa id="aide-ia-cand" />
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"
               className="secondaire"
