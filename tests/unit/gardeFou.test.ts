@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absentesDe, nombresDe, protegerNombres } from '../../src/ai/gardeFou';
+import { absentesDe, nombresDe, protegerNombres, valeurs } from '../../src/ai/gardeFou';
 
 const SOURCE =
   'Réduction des délais de clôture de 8 à 5 jours. Budget de 1 200 000 € (1,2 M€). ' +
@@ -39,5 +39,41 @@ describe('garde-fou des nombres', () => {
     expect(
       absentesDe(['Excel', 'SAP', 'Power BI', 'C++'], 'Maîtrise d’excel et de SAP S/4.'),
     ).toEqual(['Power BI', 'C++']);
+  });
+});
+
+describe('propriété : aucune sortie protégée ne contient un nombre absent de la source', () => {
+  // Générateur pseudo-aléatoire déterministe : le test est reproductible.
+  let graine = 42;
+  const alea = () => (graine = (graine * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
+  const formes = [
+    (n: number) => `${n}`,
+    (n: number) => `${n} %`,
+    (n: number) => `${n},${Math.floor(alea() * 10)}`,
+    (n: number) => `${n}.5`,
+    (n: number) => `${n} 000 €`,
+    (n: number) => `${n}\u202f000`,
+    (n: number) => `0${n % 10}`,
+    (n: number) => `[X ${n} %]`,
+  ];
+  const nombre = () => Math.floor(alea() * 2000);
+  const phrase = () =>
+    Array.from({ length: 1 + Math.floor(alea() * 4) }, () => {
+      const f = formes[Math.floor(alea() * formes.length)] ?? formes[0];
+      return `mot ${f?.(nombre())} texte`;
+    }).join(', ');
+
+  it('sur 500 couples source/suggestion générés', () => {
+    for (let i = 0; i < 500; i++) {
+      const source = phrase();
+      const { texte } = protegerNombres(phrase(), source);
+      const horsRepere = texte.replace(/\[\s*X[^\]]*\]/gi, '');
+      const connus = nombresDe(source);
+      for (const n of horsRepere.match(/\d+(?:[ \u00a0\u202f.,]\d{3})*(?:[.,]\d+)?/g) ?? [])
+        expect(
+          valeurs(n).some((v) => connus.has(v)),
+          `« ${n} » absent de « ${source} »`,
+        ).toBe(true);
+    }
   });
 });
