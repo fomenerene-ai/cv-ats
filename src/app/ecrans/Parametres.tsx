@@ -6,6 +6,7 @@ import { importerTout, telechargerSauvegarde } from '../../db/sauvegarde';
 import { demanderStockagePersistant } from '../../db/persistance';
 import type { Langue } from '../../schema';
 import { SectionIa } from '../../features/ia/SectionIa';
+import { SectionFavori } from '../../features/importOffre/SectionFavori';
 import { useIaStore } from '../../store/iaStore';
 
 export function Parametres() {
@@ -98,6 +99,8 @@ export function Parametres() {
           </p>
         )}
       </section>
+
+      <SectionFavori />
 
       <section className="space-y-2 surface p-4 sm:p-6">
         <h2 className="titre-bloc">

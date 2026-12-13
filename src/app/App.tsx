@@ -43,6 +43,13 @@ const EcranStatistiques = lazy(() =>
   })),
 );
 
+// Arrivée d'une offre capturée par l'extension ou le favori.
+const EcranImportOffre = lazy(() =>
+  import('../features/importOffre/EcranImportOffre').then((m) => ({
+    default: m.EcranImportOffre,
+  })),
+);
+
 const attente = <p className="p-4 text-slate-600">…</p>;
 
 export function App() {
@@ -105,6 +112,14 @@ export function App() {
             element={
               <Suspense fallback={attente}>
                 <EcranCandidature />
+              </Suspense>
+            }
+          />
+          <Route
+            path="import-offre/:donnees"
+            element={
+              <Suspense fallback={attente}>
+                <EcranImportOffre />
               </Suspense>
             }
           />

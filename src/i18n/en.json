@@ -733,5 +733,34 @@
       "taux": "Rate",
       "aucunEnvoi": "No applications sent yet."
     }
+  },
+  "importOffre": {
+    "titre": "Job offer received",
+    "aide": "Offer read from the job page. Nothing is saved until you choose an action.",
+    "invalide": "Unreadable or altered offer link. Capture it again from the job page.",
+    "accueil": "Back to my CVs",
+    "sansTitre": "Untitled offer",
+    "source": "Source:",
+    "description": "Description ({{n}} characters)",
+    "cv": "CV to use",
+    "creer": "Create the application",
+    "analyser": "Analyse this CV for this offer",
+    "sansCv": "Create a CV first to run the analysis.",
+    "adapterAvecCle": "The analysis opens with this offer. The “Tailor resume to this job” button then suggests changes for you to approve.",
+    "adapterSansCle": "The analysis opens with this offer. AI tailoring needs an API key, set in Settings."
+  },
+  "favori": {
+    "titre": "Capture a job offer from your phone",
+    "aide": "The “Send to CV ATS” bookmark reads the open job ad (LinkedIn, Indeed, Welcome to the Jungle, APEC or other) and opens it here.",
+    "erreur": "Bookmark code not found. Reload the page; a connection is needed the first time.",
+    "ordinateur": "On a computer, drag this button to the bookmarks bar:",
+    "nom": "Send to CV ATS",
+    "etape1": "Copy the code with the button below.",
+    "etape2": "Bookmark this page in your browser.",
+    "etape3": "Edit that bookmark: name it “Send to CV ATS” and paste the code in place of the address.",
+    "etape4": "On a job ad, open your bookmarks and tap “Send to CV ATS”. In Chrome on Android, type its name in the address bar.",
+    "copier": "Copy the bookmark code",
+    "copie": "Code copied",
+    "confidentialite": "The bookmark sends nothing elsewhere: the offer travels in the app's address, on your device."
   }
 }

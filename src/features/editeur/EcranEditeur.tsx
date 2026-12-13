@@ -3,7 +3,7 @@ import { AideIa } from '../ia/AideIa';
 import { Icone } from '../../app/composants/Icone';
 import type { KeyboardEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useCvStore } from '../../store/cvStore';
 import { useNavigationStore } from '../../store/navigationStore';
@@ -54,7 +54,9 @@ export function EcranEditeur() {
   const { t } = useTranslation();
   const { cv, etat, erreur, charger, fermer } = useCvStore();
   const [trouve, setTrouve] = useState<boolean | null>(null);
-  const [onglet, setOnglet] = useState<Onglet>('contenu');
+  // Une offre capturée ouvre directement l'analyse.
+  const ongletDemande = (useLocation().state as { onglet?: Onglet } | null)?.onglet;
+  const [onglet, setOnglet] = useState<Onglet>(ongletDemande ?? 'contenu');
   const large = useMediaQuery('(min-width: 1024px)');
   const [export_, setExport] = useState<'repos' | 'encours' | 'erreur'>('repos');
   const pdf = usePdf(cv && cv.id === id ? cv : null);
@@ -65,7 +67,7 @@ export function EcranEditeur() {
     [utiliserIa, motsClesIa],
   );
   const ats = useAnalyse(pdf.pour, pdf.resultat, offre.champs.texte, enrichis);
-  const [volet, setVolet] = useState<Volet>('apercu');
+  const [volet, setVolet] = useState<Volet>(ongletDemande === 'analyse' ? 'analyse' : 'apercu');
   // Mobile : après un clic dans le rapport, un bouton ramène à l'analyse.
   const [retour, setRetour] = useState(false);
   const aller = useNavigationStore((e) => e.aller);
