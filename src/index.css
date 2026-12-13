@@ -212,3 +212,20 @@ body {
     }
   }
 }
+.onglets {
+  box-shadow: 0 3px 14px #13275b09;
+}
+@media (width <64rem) {
+  .onglets [role='tab'] {
+    min-height: 59px;
+  }
+  .editeur[data-retour='true'] {
+    padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+  }
+  html:has(.editeur) {
+    scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+  }
+  .onglets {
+    box-shadow: 0 -4px 16px #13275b0c;
+  }
+}

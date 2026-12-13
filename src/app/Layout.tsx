@@ -62,10 +62,10 @@ export function Layout() {
           {t('app.horsLigne')}
         </p>
       )}
+      <BandeauMiseAJour />
       <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Outlet />
       </main>
-      <BandeauMiseAJour />
     </div>
   );
 }
