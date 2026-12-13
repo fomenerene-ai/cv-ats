@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { cvComplet } from '../fixtures/cvs';
+import { creerCv } from './outils';
 
 /** Importe un CV de test volontairement imparfait, puis l'ouvre. */
 async function importerCv(page: Page) {
@@ -134,4 +135,12 @@ test('l’offre reste liée au CV après rechargement', async ({ page }) => {
   await expect(page.getByLabel("Texte de l'offre")).toHaveValue(
     'Auditeur financier. IFRS, consolidation.',
   );
+});
+
+test('l’adresse ?onglet=analyse ouvre directement l’analyse', async ({ page }) => {
+  await page.goto('./');
+  await creerCv(page, 'Lien direct');
+  const id = /#\/cv\/([^?]+)/.exec(page.url())?.[1] ?? '';
+  await page.goto(`./#/cv/${id}?onglet=analyse`);
+  await expect(page.getByTestId('score-global')).toBeVisible();
 });
