@@ -1,4 +1,5 @@
 import { extraireOctets } from '../ats/navigateur';
+import { lignesDocx } from './docxTexte';
 
 export type ErreurLecture = 'format' | 'taille' | 'vide' | 'illisible';
 
@@ -22,10 +23,7 @@ export async function lireFichier(f: File): Promise<string[]> {
     if (nom.endsWith('.pdf') || f.type === 'application/pdf') {
       lignes = (await extraireOctets(octets)).lignes.map((l) => l.texte);
     } else if (nom.endsWith('.docx')) {
-      // Chargé à la demande : inutile tant qu'on n'importe pas de Word.
-      const mammoth = await import('mammoth');
-      const r = await mammoth.extractRawText({ arrayBuffer: octets.buffer });
-      lignes = r.value.split('\n');
+      lignes = await lignesDocx(octets.buffer);
     } else throw new ErreurImport('format');
   } catch (e) {
     throw e instanceof ErreurImport ? e : new ErreurImport('illisible');
