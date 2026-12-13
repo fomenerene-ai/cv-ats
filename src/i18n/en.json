@@ -458,7 +458,7 @@
     "rappelVerite": "Review before applying: the AI rewrites, it does not know your career better than you.",
     "allerParametres": "Add a key",
     "indispo": {
-      "sansCle": "AI feature disabled: no API key saved.",
+      "sansCle": "AI disabled: API key required.",
       "horsLigne": "AI feature unavailable offline."
     },
     "consentement": {

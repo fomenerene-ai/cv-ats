@@ -458,7 +458,7 @@
     "rappelVerite": "Relisez avant d'appliquer : l'IA reformule, elle ne connaît pas votre parcours mieux que vous.",
     "allerParametres": "Ajouter une clé",
     "indispo": {
-      "sansCle": "Fonction IA désactivée : aucune clé API enregistrée.",
+      "sansCle": "IA désactivée : clé API requise.",
       "horsLigne": "Fonction IA indisponible hors ligne."
     },
     "consentement": {

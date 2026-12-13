@@ -1,3 +1,4 @@
+import { AideIa } from '../ia/AideIa';
 import { Icone } from '../../app/composants/Icone';
 import type { KeyboardEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
@@ -131,24 +132,43 @@ export function EcranEditeur() {
       data-retour={retourVisible}
       className="editeur mx-auto max-w-7xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-7 lg:pb-6"
     >
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Link to="/" className="text-sm text-accent underline">
-          {t('fiche.retour')}
-        </Link>
-        <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{cv.nom}</h1>
-        <p role="status" aria-live="polite" className="text-sm text-slate-600" data-testid="etat">
-          {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
-        </p>
-        <TraductionCv cv={cv} />
-        <Coach cv={cv} />
-        <button
-          type="button"
-          className={boutonPrincipal}
-          disabled={export_ === 'encours'}
-          onClick={() => void exporter()}
-        >
-          {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
-        </button>
+      <div className="mb-4 pt-2 lg:mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
+          <Link to="/" className="gap-2 text-sm font-medium text-slate-600 hover:text-accent">
+            <Icone nom="retour" taille={16} />
+            {t('fiche.retour')}
+          </Link>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`flex items-center gap-1.5 text-[13px] font-medium ${etat === 'erreur' ? 'text-red-700' : etat === 'enregistre' ? 'text-teal-800' : 'text-accent'}`}
+            data-testid="etat"
+          >
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-current" />
+            {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
+          </p>
+        </div>
+        <div className="grid items-center gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
+          <h1 className="min-w-0 text-[23px] leading-tight font-bold tracking-tight lg:text-[28px]">
+            {cv.nom}
+          </h1>
+          <button
+            type="button"
+            className={`${boutonPrincipal} lg:col-start-3 lg:row-start-1`}
+            disabled={export_ === 'encours'}
+            onClick={() => void exporter()}
+          >
+            <Icone nom="telecharger" taille={18} />
+            {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
+          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2 lg:col-start-2 lg:row-start-1">
+            <TraductionCv cv={cv} />
+            <Coach cv={cv} />
+          </div>
+        </div>
+        <div className="flex justify-center lg:justify-end">
+          <AideIa id="aide-ia-editeur" />
+        </div>
         {export_ === 'erreur' && (
           <p className="w-full text-sm text-red-700">{t('ed.exportErreur')}</p>
         )}
@@ -179,7 +199,9 @@ export function EcranEditeur() {
                 }}
               >
                 <Icone nom={o} />
-                <span className="flex min-h-[2.5em] items-center lg:min-h-0">{t(`ed.onglet.${o}`)}</span>
+                <span className="flex min-h-[2.5em] items-center lg:min-h-0">
+                  {t(`ed.onglet.${o}`)}
+                </span>
               </button>
             ))}
           </div>
@@ -190,17 +212,19 @@ export function EcranEditeur() {
               aria-labelledby="onglet-contenu"
               className="space-y-4"
             >
-              <section
-                aria-labelledby="titre-coordonnees"
-                className="rounded-lg bg-white p-4 shadow-sm"
-              >
-                <h2 id="titre-coordonnees" className="mb-3 font-semibold">
+              <section aria-labelledby="titre-coordonnees" className="surface p-4 lg:p-6">
+                <h2
+                  id="titre-coordonnees"
+                  className="titre-bloc mb-5 border-b border-slate-100 pb-4"
+                >
+                  <Icone nom="profil" />
                   {t('ed.coordonnees')}
                 </h2>
                 <FormCoordonnees cv={cv} />
               </section>
               <section aria-labelledby="titre-sections">
-                <h2 id="titre-sections" className="mb-1 font-semibold">
+                <h2 id="titre-sections" className="titre-bloc mt-6 mb-1">
+                  <Icone nom="sections" />
                   {t('ed.sections')}
                 </h2>
                 <p className="mb-3 text-sm text-slate-600">{t('ed.sectionsAide')}</p>

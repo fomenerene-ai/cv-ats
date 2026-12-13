@@ -35,8 +35,10 @@ export function TraductionCv({ cv }: { cv: Cv }) {
   return (
     <>
       <BoutonIa
-        libelle={titre}
         expliquer={false}
+        aideCommune="aide-ia-editeur"
+        libelle={titre}
+
         encours={tache.etat.etat === 'encours'}
         onLancer={lancer}
       />

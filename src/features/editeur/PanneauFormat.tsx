@@ -103,7 +103,7 @@ export function PanneauFormat({ cv }: { cv: Cv }) {
     modifier((x) => ({ ...x, format: { ...x.format, ...patch } }));
 
   return (
-    <div className="space-y-5 rounded-lg bg-white p-4 shadow-sm">
+    <div className="surface space-y-5 p-4 lg:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <Choix<Langue>
           label={t('fmt.langue')}
