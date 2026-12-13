@@ -1,3 +1,4 @@
+import { Icone } from '../../app/composants/Icone';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -154,12 +155,12 @@ function CarteSection({ cv, section, index, total, ouverte, onBasculer }: CarteP
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`rounded-lg bg-white shadow-sm ${isDragging ? 'relative z-10 shadow-lg' : ''} ${
-        section.visible ? '' : 'opacity-70'
+      className={`surface ${ouverte ? 'ring-2 ring-blue-200' : ''} ${isDragging ? 'relative z-10 shadow-lg' : ''} ${
+        section.visible ? '' : 'border-dashed bg-slate-50'
       }`}
       data-testid="section"
     >
-      <div className="flex items-center gap-1 p-2">
+      <div className="flex flex-wrap items-center gap-1 p-2">
         <button
           type="button"
           ref={setActivatorNodeRef}
@@ -172,52 +173,55 @@ function CarteSection({ cv, section, index, total, ouverte, onBasculer }: CarteP
         </button>
         <button
           type="button"
-          className="min-w-0 flex-1 truncate rounded-md px-2 py-2 text-left font-medium hover:bg-slate-50"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg py-2 pr-2 text-left font-semibold hover:bg-slate-50"
           aria-expanded={ouverte}
           aria-controls={idCorps}
           onClick={onBasculer}
         >
-          {section.titre || t('ed.sansTitre')}
-          <span className="ml-2 text-sm font-normal text-slate-500">
+          <span className="min-w-0 flex-1">{section.titre || t('ed.sansTitre')}</span>
+          <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">
             {section.visible ? `(${nbItems})` : t('ed.masquee')}
           </span>
+          <Icone nom="bas" className={ouverte ? 'rotate-180 text-accent' : 'text-slate-600'} />
         </button>
-        <button
-          type="button"
-          className={boutonIcone}
-          disabled={index === 0}
-          aria-label={t('ed.monter', { nom: section.titre })}
-          onClick={() => modifier((x) => deplacerSection(x, index, index - 1))}
-        >
-          ↑
-        </button>
-        <button
-          type="button"
-          className={boutonIcone}
-          disabled={index === total - 1}
-          aria-label={t('ed.descendre', { nom: section.titre })}
-          onClick={() => modifier((x) => deplacerSection(x, index, index + 1))}
-        >
-          ↓
-        </button>
-        <label className="flex items-center gap-1 px-1 text-sm">
-          <input
-            id={`champ-${section.id}-section-visible`}
-            type="checkbox"
-            className="h-5 w-5 accent-accent"
-            checked={section.visible}
-            aria-label={t('ed.afficherSection', { titre: section.titre })}
-            onChange={(e) =>
-              modifier((x) =>
-                majSection(x, section.id, (s) => ({ ...s, visible: e.target.checked })),
-              )
-            }
-          />
-          <span className="sr-only sm:not-sr-only">{t('ed.afficher')}</span>
-        </label>
+        <div className="flex w-full items-center gap-1 border-t border-slate-100 pt-1 sm:w-auto sm:border-none sm:pt-0">
+          <button
+            type="button"
+            className={boutonIcone}
+            disabled={index === 0}
+            aria-label={t('ed.monter', { nom: section.titre })}
+            onClick={() => modifier((x) => deplacerSection(x, index, index - 1))}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className={boutonIcone}
+            disabled={index === total - 1}
+            aria-label={t('ed.descendre', { nom: section.titre })}
+            onClick={() => modifier((x) => deplacerSection(x, index, index + 1))}
+          >
+            ↓
+          </button>
+          <label className="ml-auto flex items-center justify-center gap-2 px-2 text-sm font-medium text-slate-700">
+            <input
+              id={`champ-${section.id}-section-visible`}
+              type="checkbox"
+              className="h-5 w-5 accent-accent"
+              checked={section.visible}
+              aria-label={t('ed.afficherSection', { titre: section.titre })}
+              onChange={(e) =>
+                modifier((x) =>
+                  majSection(x, section.id, (s) => ({ ...s, visible: e.target.checked })),
+                )
+              }
+            />
+            <span>{t('ed.afficher')}</span>
+          </label>
+        </div>
       </div>
       {ouverte && (
-        <div id={idCorps} className="space-y-4 border-t border-slate-100 p-3">
+        <div id={idCorps} className="space-y-4 border-t border-slate-200 p-4">
           <div>
             <label htmlFor={`champ-${section.id}-section-titre`} className={etiquette}>
               {t('ed.titreSection')}
@@ -237,7 +241,7 @@ function CarteSection({ cv, section, index, total, ouverte, onBasculer }: CarteP
                 {t('ed.titreNonStandard', { standard })}{' '}
                 <button
                   type="button"
-                  className="underline"
+                  className="font-semibold underline"
                   onClick={() =>
                     modifier((x) => majSection(x, section.id, (s) => ({ ...s, titre: standard })))
                   }

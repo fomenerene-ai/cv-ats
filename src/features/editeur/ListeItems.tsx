@@ -1,3 +1,4 @@
+import { Icone } from '../../app/composants/Icone';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContexteChamp } from './champs/contexte';
@@ -56,7 +57,8 @@ export function ListeItems<T extends { id: string }>({
         return (
           <Repliable key={it.id} ouvertAuDepart={!resume(it)}>
             <summary className="flex cursor-pointer items-center gap-2 px-3 py-2">
-              <span className="min-w-0 flex-1 truncate font-medium">{titre}</span>
+              <span className="min-w-0 flex-1 font-medium">{titre}</span>
+              <Icone nom="bas" taille={17} className="group-open:rotate-180" />
             </summary>
             <div className="space-y-3 border-t border-slate-200 p-3">
               <ContexteChamp.Provider value={`champ-${idSection}-${it.id}`}>
@@ -119,7 +121,7 @@ function Repliable({ ouvertAuDepart, children }: { ouvertAuDepart: boolean; chil
     <details
       open={ouvert}
       onToggle={(e) => setOuvert(e.currentTarget.open)}
-      className="rounded-md border border-slate-200 bg-slate-50 open:bg-white"
+      className="group rounded-xl border border-slate-200 bg-slate-50 open:bg-white"
     >
       {children}
     </details>
