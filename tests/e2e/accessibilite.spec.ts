@@ -2,7 +2,14 @@ import { expect, test } from '@playwright/test';
 
 test('écrans sans débordement horizontal à 390 px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ['./', './#/parametres']) {
+  for (const route of [
+    './',
+    './#/parametres',
+    './#/candidatures',
+    './#/candidatures/nouvelle',
+    './#/candidatures/statistiques',
+    './#/import-offre/abime',
+  ]) {
     await page.goto(route);
     await page.waitForLoadState('networkidle');
     const deborde = await page.evaluate(
