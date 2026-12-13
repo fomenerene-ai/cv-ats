@@ -9,12 +9,14 @@ const ACCENT = '#1F3A5F';
 export default defineConfig({
   base: '/cv-ats/',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  worker: { format: 'es' },
+  build: { chunkSizeWarningLimit: 1500 },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png', 'fonts/*.ttf'],
       manifest: {
         id: '/cv-ats/',
         name: 'CV ATS',
@@ -41,7 +43,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ttf,json}'],
+        // Moteur PDF et lecteur pdfjs : nécessaires hors ligne, plus gros que la limite par défaut.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },
