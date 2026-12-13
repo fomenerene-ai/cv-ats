@@ -235,6 +235,7 @@ export function FormSection({ section }: { section: Section }) {
                 />
                 <SuggestionsCompetences
                   presentes={it.competences}
+                  categorie={it.categorie}
                   onAjouter={(c) => m({ competences: [...it.competences, c] })}
                 />
                 <AssistantCompetences

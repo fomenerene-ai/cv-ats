@@ -32,7 +32,10 @@
     "renommer": "Rename",
     "dupliquer": "Duplicate",
     "nouveauNom": "New resume name",
-    "nomCopie": "{{nom}} (copy)"
+    "nomCopie": "{{nom}} (copy)",
+    "modele": "Template",
+    "modeleAide": "Section order and skill groups suited to the field. Nothing is filled in for you.",
+    "pistes": "Tips for this field"
   },
   "fiche": {
     "retour": "Back to my resumes",

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { creerEtEnregistrerCv, supprimerCv } from '../../db/cvs';
+import { MODELES, modele } from '../../data/modeles';
 import { dupliquerCv } from '../../features/editeur/operations';
 import type { Langue } from '../../schema';
 
@@ -18,10 +19,17 @@ export function Accueil() {
   const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
   const [nom, setNom] = useState('');
   const [langue, setLangue] = useState<Langue>(i18n.language === 'en' ? 'en' : 'fr');
+  const [idModele, setIdModele] = useState('generaliste');
+  const langueUi: Langue = i18n.language === 'en' ? 'en' : 'fr';
+  const pistes = modele(idModele).pistes[langueUi];
 
   async function creer(e: FormEvent) {
     e.preventDefault();
-    const cv = await creerEtEnregistrerCv(nom.trim() || t('accueil.nomParDefaut'), langue);
+    const cv = await creerEtEnregistrerCv(
+      nom.trim() || t('accueil.nomParDefaut'),
+      langue,
+      idModele,
+    );
     setNom('');
     await navigate(`/cv/${cv.id}`);
   }
@@ -189,6 +197,37 @@ export function Accueil() {
                   <option value="en">{t('langues.en')}</option>
                 </select>
               </div>
+              <div>
+                <label htmlFor="modele-cv" className="mb-1.5 block text-sm font-medium">
+                  {t('accueil.modele')}
+                </label>
+                <select
+                  id="modele-cv"
+                  className={champ}
+                  value={idModele}
+                  aria-describedby="modele-aide"
+                  onChange={(e) => setIdModele(e.target.value)}
+                >
+                  {MODELES.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.libelle[langueUi]}
+                    </option>
+                  ))}
+                </select>
+                <p id="modele-aide" className="mt-1.5 text-sm text-slate-600">
+                  {t('accueil.modeleAide')}
+                </p>
+              </div>
+              {pistes.length > 0 && (
+                <div className="rounded-md bg-slate-50 p-3 text-sm" data-testid="pistes-modele">
+                  <p className="mb-1 font-medium">{t('accueil.pistes')}</p>
+                  <ul className="list-disc space-y-1 pl-5 text-slate-700">
+                    {pistes.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <button type="submit" className="action w-full">
                 {t('accueil.creer')}
                 <Icone nom="suite" taille={18} />

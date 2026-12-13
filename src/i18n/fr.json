@@ -32,7 +32,10 @@
     "renommer": "Renommer",
     "dupliquer": "Dupliquer",
     "nouveauNom": "Nouveau nom du CV",
-    "nomCopie": "{{nom}} (copie)"
+    "nomCopie": "{{nom}} (copie)",
+    "modele": "Modèle",
+    "modeleAide": "Ordre des sections et groupes de compétences adaptés au secteur. Rien n’est rempli à votre place.",
+    "pistes": "Pistes pour ce secteur"
   },
   "fiche": {
     "retour": "Retour à mes CV",
