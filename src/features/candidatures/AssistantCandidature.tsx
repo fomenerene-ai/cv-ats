@@ -5,7 +5,7 @@ import { promptEmail, promptLettre, type EntreeCandidature } from '../../ai/prom
 import { TONS, type Ton } from '../../ai/prompts/commun';
 import { cvEnTexte } from '../../ai/texteCv';
 import { db } from '../../db/db';
-import type { Candidature, Cv } from '../../schema';
+import type { Candidature } from '../../schema';
 import { champ, etiquette } from '../editeur/champs/styles';
 import { AideIa } from '../ia/AideIa';
 import { AttenteErreur } from '../ia/AttenteErreur';
@@ -16,17 +16,9 @@ import { useTache } from '../ia/useTache';
 import { contenuLettre, nomFichierLettre } from '../export/lettre';
 import { dossierPolices } from '../pdf/client';
 import { telechargerFichier } from '../pdf/exporter';
+import { cvDe } from './cvDe';
 
 type Cible = 'lettre' | 'message';
-
-/** CV de référence : la copie figée à l'envoi si elle existe, sinon le CV lié actuel. */
-async function cvDe(c: Candidature): Promise<Cv | null> {
-  if (c.versionId) {
-    const v = await db.versions.get(c.versionId);
-    if (v) return v.cv;
-  }
-  return c.cvId ? ((await db.cvs.get(c.cvId)) ?? null) : null;
-}
 
 /** Lettre et email par l'IA (avant et après, rien d'appliqué sans validation), exports de la lettre. */
 export function AssistantCandidature({

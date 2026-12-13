@@ -811,5 +811,14 @@
     "complet": "This entry already has 30 bullets.",
     "resultats": "{{n}} achievement(s)",
     "insererVide": "Insert"
+  },
+  "entretien": {
+    "titre": "Interview preparation",
+    "aide": "Likely questions drawn from the job ad and your background. Answer outlines only use facts from your resume and notes: complete them yourself.",
+    "preparer": "Prepare the interview",
+    "fiche": "Preparation sheet",
+    "pdf": "Revision sheet as PDF",
+    "titrePdf": "Interview preparation",
+    "fichier": "Interview"
   }
 }

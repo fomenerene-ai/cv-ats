@@ -107,7 +107,9 @@ test('sans clé : fonctions IA grisées, lettre saisissable à la main', async (
   await page.getByLabel('Poste').fill('Analyste');
   await page.getByRole('button', { name: 'Créer la candidature' }).click();
   await expect(page.getByRole('button', { name: 'Rédiger la lettre' })).toBeDisabled();
-  await expect(page.getByTestId('ia-indisponible')).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Lettre et email' }).getByTestId('ia-indisponible'),
+  ).toBeVisible();
   await page.getByLabel('Lettre de motivation').fill('Madame, Monsieur,');
   await expect(page.getByRole('button', { name: 'Lettre en PDF' })).toBeEnabled();
   expect(appels).toEqual([]);

@@ -10,6 +10,7 @@ import { ChampTexte } from '../editeur/champs/ChampTexte';
 import { champ, etiquette } from '../editeur/champs/styles';
 import { telechargerFichier } from '../pdf/exporter';
 import { AssistantCandidature } from './AssistantCandidature';
+import { PreparationEntretien } from './PreparationEntretien';
 import { changerStatut } from './changerStatut';
 import { fichierIcs } from './ics';
 import { aRelancer } from './rappels';
@@ -292,6 +293,8 @@ function Fiche({ initiale }: { initiale: Candidature }) {
           onChange={(message) => maj({ message })}
         />
       </section>
+
+      <PreparationEntretien c={c} onMaj={maj} />
 
       {offre && (
         <details className="surface">

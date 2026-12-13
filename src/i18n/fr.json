@@ -811,5 +811,14 @@
     "complet": "Cet élément a déjà 30 puces.",
     "resultats": "{{n}} réalisation(s)",
     "insererVide": "Insérer"
+  },
+  "entretien": {
+    "titre": "Préparation d'entretien",
+    "aide": "Questions probables tirées de l'offre et de votre parcours. Les pistes de réponse ne reprennent que des faits de votre CV et de vos notes : à vous de les compléter.",
+    "preparer": "Préparer l'entretien",
+    "fiche": "Fiche de préparation",
+    "pdf": "Fiche de révision en PDF",
+    "titrePdf": "Préparation d'entretien",
+    "fichier": "Entretien"
   }
 }
