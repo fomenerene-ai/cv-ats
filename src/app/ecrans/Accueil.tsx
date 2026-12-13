@@ -51,16 +51,22 @@ export function Accueil() {
             </span>
           )}
         </h1>
-        {!vide && (
-          <button
-            className="action lg:hidden"
-            type="button"
-            onClick={() => document.getElementById('nom-cv')?.focus()}
-          >
-            <Icone nom="plus" taille={18} />
-            {t('accueil.nouveau')}
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <Link to="/realisations" className="secondaire">
+            <Icone nom="banque" taille={18} />
+            {t('banque.titre')}
+          </Link>
+          {!vide && (
+            <button
+              className="action lg:hidden"
+              type="button"
+              onClick={() => document.getElementById('nom-cv')?.focus()}
+            >
+              <Icone nom="plus" taille={18} />
+              {t('accueil.nouveau')}
+            </button>
+          )}
+        </div>
       </div>
       <div className={vide ? '' : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'}>
         {!vide && (
@@ -78,7 +84,6 @@ export function Accueil() {
                   <Link
                     to={`/cv/${cv.id}`}
                     className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg sm:gap-4"
-                    aria-label={t('accueil.ouvrir', { nom: cv.nom })}
                   >
                     <span className="grid h-14 w-11 shrink-0 place-items-center rounded-lg border border-blue-100 bg-accent-light text-accent sm:h-16 sm:w-14">
                       <Icone nom="documents" taille={25} />

@@ -1,6 +1,7 @@
 import { sauvegardeSchema, VERSION_SCHEMA, type Sauvegarde } from '../schema';
 import { db } from './db';
 import { depuisBase64, enBase64 } from './base64';
+import { chiffrer } from './chiffrement';
 
 /** Paramètres secrets (clé API) : jamais exportés, jamais remplacés par un import. */
 export const PREFIXE_SECRET = 'secret.';
@@ -10,7 +11,7 @@ const estSecret = (cle: string) => cle.startsWith(PREFIXE_SECRET);
 export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde> {
   return db.transaction(
     'r',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces, db.realisations],
     async () =>
       sauvegardeSchema.parse({
         app: 'cv-ats',
@@ -28,6 +29,7 @@ export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde>
             ...p,
             donnees: enBase64(octets),
           })),
+          realisations: await db.realisations.orderBy('id').toArray(),
         },
       }),
   );
@@ -60,7 +62,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
   const { tables } = res.data;
   await db.transaction(
     'rw',
-    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces],
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres, db.pieces, db.realisations],
     async () => {
       await Promise.all([
         db.cvs.clear(),
@@ -68,6 +70,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
         db.offres.clear(),
         db.candidatures.clear(),
         db.pieces.clear(),
+        db.realisations.clear(),
         // Les secrets de l'appareil restent : un fichier importé ne les remplace pas.
         db.parametres.filter((p) => !estSecret(p.cle)).delete(),
       ]);
@@ -79,6 +82,7 @@ export async function importerTout(source: string | unknown): Promise<Sauvegarde
       await db.pieces.bulkAdd(
         tables.pieces.map(({ donnees, ...p }) => ({ ...p, octets: depuisBase64(donnees) })),
       );
+      await db.realisations.bulkAdd(tables.realisations);
     },
   );
   return res.data;
@@ -100,4 +104,14 @@ export async function telechargerSauvegarde(): Promise<void> {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Fichier de transfert : la sauvegarde complète, chiffrée par le mot de passe. */
+export async function fichierChiffre(motDePasse: string, maintenant = new Date()): Promise<File> {
+  const enveloppe = await chiffrer(JSON.stringify(await exporterTout(maintenant)), motDePasse);
+  return new File(
+    [JSON.stringify(enveloppe)],
+    `cv-ats-transfert-${maintenant.toISOString().slice(0, 10)}.json`,
+    { type: 'application/json' },
+  );
 }

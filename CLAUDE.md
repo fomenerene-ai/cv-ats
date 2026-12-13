@@ -28,7 +28,8 @@ extension/           Manifest V3 (Chrome, Edge) : src/extraire.ts (JSON-LD, sél
                      (bookmarklet → public/favori.js) ; public/ (manifest, popup) ; dist/ construit, ignoré
 docs/                roadmap, modèle de données, vérifications manuelles par phase
 public/              favicon, icons/, fonts/ (TTF libres réduits aux alphabets latins + licences OFL)
-scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices), build-extension.mjs
+scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices), build-extension.mjs,
+                     lighthouse.mjs + lighthouse-seuils.json (npm run lighthouse, après un build)
 src/
   main.tsx           initialise i18n puis monte l'app
   app/               App (HashRouter, éditeur chargé à la demande), Layout, ecrans/, composants/
@@ -50,6 +51,8 @@ src/
                      AssistantCandidature (lettre, email), rappels, ics, statistiques, BandeauRelances
     partage/         lien.ts (lz-string, #/view/<données>, revalidé par Zod), PartageCv, CodeQr
                      (uqr, seuil QR_MAX), EcranPartage (page publique, hors Layout, rien enregistré)
+    realisations/    EcranRealisations (banque), InsertionBanque (fenêtre de l'éditeur, filtres)
+    transfert/       ExportChiffre (fichier de transfert chiffré, partage sur téléphone)
     importOffre/     format.ts (décodeur Zod du lien d'offre), EcranImportOffre (rien enregistré avant
                      une action), SectionFavori (paramètres)
     ats/             analyse sans IA : extraction.ts (lecture du PDF), offre.ts (mots-clés),
@@ -61,7 +64,8 @@ src/
   data/modeles.ts    modèles par secteur : ordre, groupes vides, pistes
   schema/            schémas Zod et types inférés : source de vérité
   db/                Dexie (db.ts, v3), cvs, parametres, sauvegarde (export/import, base64), persistance,
-                     candidatures (création, envoi, suppression)
+                     candidatures (création, envoi, suppression), chiffrement.ts (AES-GCM, PBKDF2),
+                     realisations.ts (banque : ajout sans doublon, filtres)
   store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms), navigationStore
                      (champ demandé par le rapport ATS)
   ai/                client.ts (SDK navigateur, erreurs typées, flux), gardeFou.ts ([X] pour tout
@@ -91,16 +95,17 @@ tests/
 
 ## Commandes
 
-| But                    | Commande                         |
-| ---------------------- | -------------------------------- |
-| Développement          | `npm run dev`                    |
-| Tests unitaires        | `npm test`                       |
-| Tests E2E              | `npm run test:e2e`               |
-| Lint et format         | `npm run lint`, `npm run format` |
-| Build                  | `npm run build`                  |
-| Extension seule        | `npm run build:extension`        |
-| Prévisualiser le build | `npm run preview`                |
-| Déployer               | push sur `main` (GitHub Actions) |
+| But                    | Commande                              |
+| ---------------------- | ------------------------------------- |
+| Développement          | `npm run dev`                         |
+| Tests unitaires        | `npm test`                            |
+| Tests E2E              | `npm run test:e2e`                    |
+| Lint et format         | `npm run lint`, `npm run format`      |
+| Build                  | `npm run build`                       |
+| Extension seule        | `npm run build:extension`             |
+| Lighthouse mobile      | `npm run build && npm run lighthouse` |
+| Prévisualiser le build | `npm run preview`                     |
+| Déployer               | push sur `main` (GitHub Actions)      |
 
 ## Principes produit non négociables
 
@@ -137,7 +142,18 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 - Phases 2 et 3 : fusionnées, déployées.
 - Phase 4 : fusionnée, déployée.
 - Phase 5 : fusionnée, déployée.
-- Phase 6 : livrée sur `phase-6-extension`, en attente de validation.
+- Phase 6 : fusionnée, déployée.
+- Phase 7 : livrée sur `phase-7-finition`, en attente de validation.
+
+Conventions Phase 7 :
+
+- Tout nouvel écran entre dans `tests/e2e/axe.spec.ts` et `tests/e2e/accessibilite.spec.ts`.
+  Lighthouse : ne jamais baisser un seuil pour passer la CI ; corriger la cause.
+- Le fichier de transfert chiffré n'est jamais déchiffré sans mot de passe ; le mot de passe n'est jamais stocké.
+  Changer l'algorithme impose un nouveau `chiffre` dans l'enveloppe et garde l'ancien lisible.
+- La banque ne réécrit jamais un texte : insertion à l'identique.
+- Préparation d'entretien : garde-fou appliqué aux pistes et conseils (source = CV + notes) ;
+  questions et attentes peuvent citer l'offre.
 
 Conventions Phase 6 :
 

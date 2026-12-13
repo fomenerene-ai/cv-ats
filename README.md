@@ -48,6 +48,7 @@ Déploiement : chaque push sur `main` publie sur GitHub Pages après les tests.
 - **iPhone** : ouvrir l'adresse dans Safari, Partager, « Sur l'écran d'accueil ».
 
 Pensez à exporter vos données (Paramètres, « Exporter en JSON ») de temps en temps.
+Pour passer du téléphone à l'ordinateur : Paramètres, « Transférer vers un autre appareil » (fichier chiffré par mot de passe).
 
 ## Capturer une offre
 

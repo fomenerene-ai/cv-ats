@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icone } from '../../../app/composants/Icone';
+import { ajouterRealisation } from '../../../db/realisations';
+import { InsertionBanque } from '../../realisations/InsertionBanque';
 import { deplacer } from '../operations';
 import { useIdChamp } from './contexte';
 import { boutonIcone, boutonSecondaire, champ, etiquette } from './styles';
@@ -9,10 +13,20 @@ interface Props {
   nom?: string;
   value: string[];
   onChange: (v: string[]) => void;
+  /** Liens avec la banque de réalisations : ajouter une puce, insérer depuis la banque. */
+  banque?: boolean;
 }
 
-export function ChampPuces({ label, nom, value, onChange }: Props) {
+const MAX_PUCES = 30;
+
+export function ChampPuces({ label, nom, value, onChange, banque = false }: Props) {
   const { t } = useTranslation();
+  const [insertion, setInsertion] = useState(false);
+  const [annonce, setAnnonce] = useState('');
+  const versBanque = async (texte: string) => {
+    const { nouvelle } = await ajouterRealisation(texte);
+    setAnnonce(nouvelle ? t('banque.ajoutee') : t('banque.dejaLa'));
+  };
   const id = useIdChamp(nom);
   const maj = (i: number, texte: string) => onChange(value.map((p, j) => (j === i ? texte : p)));
   return (
@@ -36,6 +50,18 @@ export function ChampPuces({ label, nom, value, onChange }: Props) {
               onChange={(e) => maj(i, e.target.value)}
             />
             <div className="flex flex-col">
+              {banque && (
+                <button
+                  type="button"
+                  className={boutonIcone}
+                  disabled={!p.trim()}
+                  aria-label={t('banque.ajouterPuce', { n: i + 1 })}
+                  title={t('banque.ajouterPuce', { n: i + 1 })}
+                  onClick={() => void versBanque(p)}
+                >
+                  <Icone nom="banque" taille={16} />
+                </button>
+              )}
               <button
                 type="button"
                 className={boutonIcone}
@@ -66,15 +92,47 @@ export function ChampPuces({ label, nom, value, onChange }: Props) {
           </li>
         ))}
       </ol>
-      <button
-        id={id}
-        type="button"
-        className={`${boutonSecondaire} mt-2`}
-        disabled={value.length >= 30}
-        onClick={() => onChange([...value, ''])}
-      >
-        {t('ed.ajouterPuce')}
-      </button>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button
+          id={id}
+          type="button"
+          className={boutonSecondaire}
+          disabled={value.length >= MAX_PUCES}
+          onClick={() => onChange([...value, ''])}
+        >
+          {t('ed.ajouterPuce')}
+        </button>
+        {banque && (
+          <button
+            type="button"
+            className={boutonSecondaire}
+            disabled={value.length >= MAX_PUCES}
+            onClick={() => setInsertion(true)}
+          >
+            <Icone nom="banque" taille={16} />
+            {t('banque.inserer')}
+          </button>
+        )}
+      </div>
+      {banque && (
+        <>
+          <p role="status" className="mt-1 text-sm text-slate-600">
+            {annonce}
+          </p>
+          {insertion && (
+            <InsertionBanque
+              places={MAX_PUCES - value.filter((p) => p.trim()).length}
+              onFermer={() => setInsertion(false)}
+              onInserer={(textes) => {
+                // Les puces vides restées en fin de liste laissent place aux réalisations.
+                onChange([...value.filter((p) => p.trim()), ...textes].slice(0, MAX_PUCES));
+                setAnnonce(t('banque.inserees', { count: textes.length }));
+                setInsertion(false);
+              }}
+            />
+          )}
+        </>
+      )}
     </fieldset>
   );
 }
