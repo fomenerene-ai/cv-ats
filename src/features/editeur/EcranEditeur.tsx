@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useCvStore } from '../../store/cvStore';
+import { useNavigationStore } from '../../store/navigationStore';
+import type { Cible } from '../ats/types';
+import { PanneauAnalyse } from '../ats/ui/PanneauAnalyse';
+import { useAllerAuChamp } from '../ats/useAllerAuChamp';
+import { useAnalyse } from '../ats/useAnalyse';
+import { useOffre } from '../ats/useOffre';
 import { useMediaQuery } from '../../app/composants/useMediaQuery';
 import { Apercu } from '../apercu/Apercu';
 import { usePdf } from '../apercu/usePdf';
@@ -12,7 +18,8 @@ import { FormCoordonnees } from './formulaires/FormCoordonnees';
 import { PanneauFormat } from './PanneauFormat';
 import { PanneauSections } from './PanneauSections';
 
-type Onglet = 'contenu' | 'format' | 'apercu';
+type Onglet = 'contenu' | 'format' | 'apercu' | 'analyse';
+type Volet = 'apercu' | 'analyse';
 
 export function EcranEditeur() {
   const { id = '' } = useParams();
@@ -23,6 +30,13 @@ export function EcranEditeur() {
   const large = useMediaQuery('(min-width: 1024px)');
   const [export_, setExport] = useState<'repos' | 'encours' | 'erreur'>('repos');
   const pdf = usePdf(cv && cv.id === id ? cv : null);
+  const offre = useOffre(cv && cv.id === id ? cv : null);
+  const ats = useAnalyse(pdf.pour, pdf.resultat, offre.champs.texte);
+  const [volet, setVolet] = useState<Volet>('apercu');
+  // Mobile : après un clic dans le rapport, un bouton ramène à l'analyse.
+  const [retour, setRetour] = useState(false);
+  const aller = useNavigationStore((e) => e.aller);
+  useAllerAuChamp(onglet);
 
   useEffect(() => {
     let actif = true;
@@ -58,9 +72,29 @@ export function EcranEditeur() {
     }
   };
 
-  // Sur grand écran, l'aperçu est à droite en permanence : pas d'onglet dédié.
-  const ONGLETS: Onglet[] = large ? ['contenu', 'format'] : ['contenu', 'format', 'apercu'];
-  const ongletActif: Onglet = large && onglet === 'apercu' ? 'contenu' : onglet;
+  // Sur grand écran, aperçu et analyse sont à droite en permanence : pas d'onglet dédié.
+  const ONGLETS: Onglet[] = large
+    ? ['contenu', 'format']
+    : ['contenu', 'format', 'apercu', 'analyse'];
+  const ongletActif: Onglet =
+    large && (onglet === 'apercu' || onglet === 'analyse') ? 'contenu' : onglet;
+
+  const allerAuChamp = (c: Cible) => {
+    setOnglet(c.type === 'format' ? 'format' : 'contenu');
+    if (!large) setRetour(true);
+    aller(c);
+  };
+  const analyse = (
+    <PanneauAnalyse
+      cv={cv}
+      analyse={ats.analyse}
+      calcul={ats.calcul || pdf.etat === 'calcul'}
+      erreur={ats.erreur ?? pdf.erreur}
+      offre={offre.champs}
+      onOffre={offre.maj}
+      onAller={allerAuChamp}
+    />
+  );
   const classeOnglet = (o: Onglet) =>
     `flex-1 border-b-2 px-3 py-2 text-sm font-medium ${
       ongletActif === o ? 'border-accent text-accent' : 'border-transparent text-slate-600'
@@ -101,7 +135,10 @@ export function EcranEditeur() {
                 aria-selected={ongletActif === o}
                 aria-controls={`panneau-${o}`}
                 className={classeOnglet(o)}
-                onClick={() => setOnglet(o)}
+                onClick={() => {
+                  setOnglet(o);
+                  setRetour(false);
+                }}
               >
                 {t(`ed.onglet.${o}`)}
               </button>
@@ -147,11 +184,51 @@ export function EcranEditeur() {
               <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
             </div>
           )}
+          {onglet === 'analyse' && !large && (
+            <div role="tabpanel" id="panneau-analyse" aria-labelledby="onglet-analyse">
+              {analyse}
+            </div>
+          )}
+          {retour && !large && ongletActif !== 'analyse' && (
+            <button
+              type="button"
+              className={`${boutonPrincipal} fixed right-4 bottom-4 z-20 shadow-lg`}
+              onClick={() => {
+                setOnglet('analyse');
+                setRetour(false);
+              }}
+            >
+              {t('ats.retourRapport')}
+            </button>
+          )}
         </div>
         {large && (
-          <aside aria-label={t('ed.onglet.apercu')}>
-            <div className="sticky top-4">
-              <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+          <aside aria-label={t(`ed.onglet.${volet}`)}>
+            <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
+              <div role="tablist" aria-label={t('ed.onglets')} className="mb-3 flex bg-white">
+                {(['apercu', 'analyse'] as const).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    role="tab"
+                    id={`onglet-${v}`}
+                    aria-selected={volet === v}
+                    className={`flex-1 border-b-2 px-3 py-2 text-sm font-medium ${
+                      volet === v
+                        ? 'border-accent text-accent'
+                        : 'border-transparent text-slate-600'
+                    }`}
+                    onClick={() => setVolet(v)}
+                  >
+                    {t(`ed.onglet.${v}`)}
+                  </button>
+                ))}
+              </div>
+              {volet === 'apercu' ? (
+                <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+              ) : (
+                analyse
+              )}
             </div>
           </aside>
         )}

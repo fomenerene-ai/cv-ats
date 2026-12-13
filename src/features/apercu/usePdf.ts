@@ -15,7 +15,7 @@ interface Etat {
  * PDF du CV, recalculé après DELAI ms sans modification.
  * L'état « calcul » se déduit : le dernier résultat ne correspond pas au CV affiché.
  */
-export function usePdf(cv: Cv | null, delai = 400) {
+export function usePdf(cv: Cv | null, delai = 300) {
   const [e, setE] = useState<Etat>({ pour: null, resultat: null, erreur: null });
 
   useEffect(() => {
@@ -40,5 +40,5 @@ export function usePdf(cv: Cv | null, delai = 400) {
   }, [cv, delai]);
 
   const etat: EtatPdf = e.pour !== cv ? 'calcul' : e.erreur ? 'erreur' : 'pret';
-  return { resultat: e.resultat, etat, erreur: e.erreur };
+  return { resultat: e.resultat, pour: e.pour, etat, erreur: e.erreur };
 }

@@ -65,7 +65,8 @@
     "onglet": {
       "contenu": "Contenu",
       "format": "Mise en forme",
-      "apercu": "Aperçu"
+      "apercu": "Aperçu",
+      "analyse": "Analyse"
     },
     "coordonnees": "Coordonnées",
     "sections": "Sections",
@@ -213,5 +214,232 @@
     "ajuste": "resserré pour tenir sur une page (texte {{taille}} pt au lieu de {{demandee}} pt)",
     "depasse": "Le CV dépasse une page même au réglage minimal (10 pt). Coupez environ {{lignes}} lignes.",
     "page": "Aperçu, page {{n}}"
+  },
+  "ats": {
+    "titre": "Analyse ATS",
+    "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",
+    "calcul": "Analyse en cours…",
+    "erreur": "Analyse impossible : {{message}}",
+    "score": "Score ATS",
+    "sur100": "sur 100",
+    "sansOffre": "Sans offre, le score porte sur la structure, la qualité et la complétude. Collez une offre pour mesurer la correspondance.",
+    "categorie": {
+      "offre": "Correspondance à l'offre",
+      "structure": "Lisibilité ATS",
+      "qualite": "Qualité de rédaction",
+      "completude": "Complétude"
+    },
+    "poids": "{{n}} % du score",
+    "gravite": {
+      "critique": "Critique",
+      "majeur": "Important",
+      "mineur": "Conseil"
+    },
+    "rapport": "Points à corriger",
+    "rapportVide": "Aucun point à corriger. Beau travail.",
+    "rapportAide": "Touchez un point pour aller au champ concerné.",
+    "allerAuChamp": "Corriger",
+    "retourRapport": "Retour au rapport",
+    "dans": "Dans : {{lieu}}",
+    "lieu": {
+      "coordonnees": "Coordonnées",
+      "format": "Mise en forme"
+    },
+    "offre": {
+      "titre": "Offre d'emploi",
+      "aide": "Collez le texte de l'offre. Il reste sur cet appareil.",
+      "intitule": "Intitulé du poste (facultatif)",
+      "entreprise": "Entreprise (facultatif)",
+      "texte": "Texte de l'offre",
+      "effacer": "Effacer l'offre",
+      "motsCles": "Mots-clés de l'offre",
+      "trouves": "Présents dans le CV ({{n}})",
+      "manquants": "Absents du CV ({{n}})",
+      "partiel": "partiel",
+      "surOptimise": "répété {{n}} fois",
+      "taux": "{{n}} % des mots-clés pondérés trouvés",
+      "rappel": "N'ajoutez un mot-clé que s'il décrit une compétence ou une expérience réelle."
+    },
+    "lecture": {
+      "titre": "Ce que lit l'ATS",
+      "aide": "Texte brut extrait du PDF, dans l'ordre de lecture. Vérifiez que rien ne manque et que l'ordre est logique.",
+      "pages": "{{n}} page(s)",
+      "mots": "{{n}} mots",
+      "polices": "Polices : {{liste}}",
+      "poids": "Fichier : {{n}} Ko",
+      "copier": "Copier le texte",
+      "copie": "Texte copié"
+    },
+    "profils": {
+      "titre": "Profils ATS",
+      "estimation": "Estimation. Aucun ATS réel n'est interrogé : chaque règle vient d'une documentation publique, citée ci-dessous. Les éditeurs ne publient pas leurs algorithmes.",
+      "conformite": "{{n}} % des règles respectées",
+      "ok": "Respecté",
+      "ko": "Non respecté",
+      "info": "À savoir",
+      "officielle": "Source officielle",
+      "tierce": "Source tierce, non officielle",
+      "source": "Source",
+      "regles": {
+        "sans-images": "Pas d'image ni de style à base d'images.",
+        "texte-lisible": "Texte sélectionnable, sans caractère illisible.",
+        "workday-competences-langues": "Workday ne remplit pas automatiquement les compétences et les langues : prévoyez de les ressaisir dans le formulaire.",
+        "une-colonne": "Une seule colonne, ordre de lecture linéaire.",
+        "sans-tableaux": "Pas de tableau.",
+        "sans-entete-pied": "Rien dans l'en-tête ni le pied de page, coordonnées comprises.",
+        "poids-fichier": "Fichier de moins de 2,5 Mo.",
+        "intitules-complets": "Intitulés de poste complets.",
+        "titres-standards": "Titres de sections standards, chacun sur sa ligne.",
+        "taille-police": "Police entre 10 et 12 pt.",
+        "dates-mois-annee": "Dates au format « mois AAAA ».",
+        "taleo-docx": "Selon cette source, Taleo lit mieux un DOCX qu'un PDF. L'export DOCX arrive en Phase 4."
+      }
+    },
+    "champs": {
+      "nom": "nom",
+      "email": "e-mail",
+      "tel": "téléphone",
+      "titre": "titre du CV",
+      "ville": "ville",
+      "linkedin": "LinkedIn",
+      "poste": "poste",
+      "employeur": "employeur",
+      "diplome": "diplôme",
+      "etablissement": "établissement"
+    },
+    "constat": {
+      "pdf-sans-texte": {
+        "titre": "Aucun texte lisible dans le PDF",
+        "conseil": "Un ATS ne lira rien. Vérifiez que le CV contient du texte."
+      },
+      "caracteres-illisibles": {
+        "titre": "{{n}} caractère(s) illisible(s)",
+        "conseil": "Retirez les symboles spéciaux ou icônes : l'ATS les remplace par des caractères vides."
+      },
+      "colonnes": {
+        "titre": "Mise en page en colonnes détectée",
+        "conseil": "L'ordre de lecture remonte {{n}} fois. Passez à une seule colonne."
+      },
+      "tableaux": {
+        "titre": "Tableaux ou cadres détectés",
+        "conseil": "{{n}} tracés graphiques. Les ATS lisent mal les tableaux : gardez un modèle simple."
+      },
+      "images": {
+        "titre": "{{n}} image(s) dans le PDF",
+        "conseil": "Les images ne sont pas lues. Aucune information ne doit en dépendre."
+      },
+      "photo-cv-anglais": {
+        "titre": "Photo sur un CV anglo-saxon",
+        "conseil": "Dans les pays anglo-saxons, la photo est déconseillée. Désactivez-la."
+      },
+      "entete-pied": {
+        "titre": "Texte en en-tête ou pied de page",
+        "conseil": "« {{exemple}} » : beaucoup d'ATS ignorent ces zones. Augmentez la marge ou déplacez ce texte."
+      },
+      "dates-heterogenes": {
+        "titre": "Plusieurs formats de date",
+        "conseil": "Formats trouvés : {{formats}}. Gardez un seul format, y compris dans les textes libres."
+      },
+      "pages-trop": {
+        "titre": "CV de {{n}} pages",
+        "conseil": "Visez une page, deux au maximum. Activez « Tenir sur une page » ou raccourcissez."
+      },
+      "pages-deux": {
+        "titre": "CV de 2 pages",
+        "conseil": "Acceptable avec beaucoup d'expérience. Sinon, visez une page."
+      },
+      "polices-multiples": {
+        "titre": "{{n}} familles de polices",
+        "conseil": "Une ou deux familles suffisent."
+      },
+      "police-petite": {
+        "titre": "Texte en {{taille}} pt",
+        "conseil": "Jamais moins de 10 pt : augmentez la taille du texte."
+      },
+      "cv-court": {
+        "titre": "CV court : {{n}} mots",
+        "conseil": "Moins de {{min}} mots laisse peu de matière à l'ATS. Détaillez vos expériences avec des faits réels."
+      },
+      "cv-long": {
+        "titre": "CV long : {{n}} mots",
+        "conseil": "Au-delà de {{max}} mots, le recruteur survole. Gardez l'essentiel."
+      },
+      "titre-non-standard": {
+        "titre": "Titre non standard : « {{titre}} »",
+        "conseil": "Les ATS reconnaissent « {{standard}} »."
+      },
+      "section-masquee": {
+        "titre": "Section « {{titre}} » masquée",
+        "conseil": "Cette section clé n'apparaît pas dans le PDF."
+      },
+      "section-vide": {
+        "titre": "Section « {{titre}} » vide",
+        "conseil": "Ajoutez au moins un élément ou masquez la section."
+      },
+      "puce-sans-verbe": {
+        "titre": "Puce sans verbe d'action",
+        "conseil": "« {{debut}}… » : commencez par un verbe d'action (piloter, réduire, créer…)."
+      },
+      "puce-longue": {
+        "titre": "Puce de {{n}} caractères",
+        "conseil": "Au-delà de {{max}} caractères, coupez en deux puces."
+      },
+      "puces-peu-chiffrees": {
+        "titre": "{{part}} % de puces chiffrées",
+        "conseil": "Visez au moins {{min}} %. Ajoutez des résultats réels ; à défaut, notez [X %] et complétez plus tard."
+      },
+      "verbe-repete": {
+        "titre": "« {{verbe}} » répété {{n}} fois",
+        "conseil": "Variez les verbes d'action."
+      },
+      "profil-court": {
+        "titre": "Profil court : {{n}} caractères",
+        "conseil": "Deux ou trois phrases ({{min}} caractères minimum) : métier, expérience, points forts."
+      },
+      "pronoms": {
+        "titre": "Pronoms personnels",
+        "conseil": "Un CV s'écrit sans « je » : commencez directement par le verbe."
+      },
+      "symboles": {
+        "titre": "Émoji ou symbole décoratif",
+        "conseil": "Les ATS les lisent mal. Remplacez-les par du texte."
+      },
+      "coordonnee-manquante": {
+        "titre": "Coordonnée manquante : {{libelle}}",
+        "conseil": "Indispensable pour qu'un recruteur vous contacte."
+      },
+      "email-invalide": {
+        "titre": "E-mail invalide",
+        "conseil": "Vérifiez l'adresse : format attendu nom@domaine.fr."
+      },
+      "tel-invalide": {
+        "titre": "Téléphone à vérifier",
+        "conseil": "Chiffres uniquement, avec l'indicatif si besoin (+33 6 …)."
+      },
+      "champ-vide": {
+        "titre": "Champ vide : {{libelle}}",
+        "conseil": "L'ATS a besoin de cette information pour classer l'élément."
+      },
+      "date-manquante": {
+        "titre": "Date manquante",
+        "conseil": "Indiquez début et fin, ou cochez « En cours »."
+      },
+      "experience-sans-puce": {
+        "titre": "Expérience sans réalisation",
+        "conseil": "Ajoutez deux à quatre puces : missions et résultats réels."
+      },
+      "competences-peu": {
+        "titre": "{{n}} compétence(s) seulement",
+        "conseil": "Listez au moins {{min}} compétences que vous maîtrisez réellement."
+      },
+      "mots-cles-manquants": {
+        "titre": "{{n}} mot(s)-clé(s) de l'offre absents",
+        "conseil": "Absents : {{liste}}. Ajoutez seulement ceux qui décrivent votre expérience réelle."
+      },
+      "sur-optimisation": {
+        "titre": "« {{mot}} » répété {{n}} fois",
+        "conseil": "Densité de {{densite}} % : la répétition paraît artificielle. Allégez."
+      }
+    }
   }
 }
