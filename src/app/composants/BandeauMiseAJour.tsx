@@ -35,7 +35,7 @@ export function BandeauMiseAJour() {
           setPretHorsLigne(false);
         }}
       >
-        {t('maj.plusTard')}
+        {majDispo ? t('maj.plusTard') : t('maj.fermer')}
       </button>
     </div>
   );

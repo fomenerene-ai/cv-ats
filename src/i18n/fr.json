@@ -33,7 +33,10 @@
       "erreur": "Erreur d'enregistrement : {{message}}"
     }
   },
-  "langues": { "fr": "Français", "en": "Anglais" },
+  "langues": {
+    "fr": "Français",
+    "en": "Anglais"
+  },
   "parametres": {
     "langueInterface": "Langue de l'interface",
     "sauvegarde": "Sauvegarde",
@@ -52,6 +55,7 @@
     "disponible": "Nouvelle version disponible.",
     "installer": "Mettre à jour",
     "plusTard": "Plus tard",
-    "horsLignePret": "L'application fonctionne maintenant hors ligne."
+    "horsLignePret": "L'application fonctionne maintenant hors ligne.",
+    "fermer": "Fermer"
   }
 }
