@@ -8,8 +8,6 @@ import type { Langue } from '../../schema';
 import { SectionIa } from '../../features/ia/SectionIa';
 import { useIaStore } from '../../store/iaStore';
 
-const bouton = 'rounded-md bg-accent px-4 py-2 font-medium text-white hover:opacity-90';
-
 export function Parametres() {
   const { t, i18n } = useTranslation();
   const fichier = useRef<HTMLInputElement>(null);
@@ -57,15 +55,22 @@ export function Parametres() {
       <SectionIa />
 
       <section aria-labelledby="titre-sauvegarde" className="space-y-3 surface p-4 sm:p-6">
-        <h2 id="titre-sauvegarde" className="font-medium">
+        <h2 id="titre-sauvegarde" className="titre-bloc">
+          <Icone nom="securite" />
           {t('parametres.sauvegarde')}
         </h2>
         <p className="text-sm text-slate-600">{t('parametres.sauvegardeAide')}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={bouton} onClick={() => void telechargerSauvegarde()}>
+          <button
+            type="button"
+            className="action max-sm:w-full"
+            onClick={() => void telechargerSauvegarde()}
+          >
+            <Icone nom="telecharger" taille={18} />
             {t('parametres.exporter')}
           </button>
-          <label className={`${bouton} cursor-pointer`}>
+          <label className="secondaire cursor-pointer focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 max-sm:w-full">
+            <Icone nom="importer" taille={18} />
             {t('parametres.importer')}
             <input
               ref={fichier}
@@ -81,7 +86,14 @@ export function Parametres() {
           </label>
         </div>
         {message && (
-          <p role="status" className={message.ok ? 'text-green-800' : 'text-red-700'}>
+          <p
+            role="status"
+            className={
+              message.ok
+                ? 'rounded-xl bg-green-50 p-3 text-green-800'
+                : 'rounded-xl bg-red-50 p-3 text-red-700'
+            }
+          >
             {message.texte}
           </p>
         )}
