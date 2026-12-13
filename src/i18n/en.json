@@ -32,7 +32,10 @@
     "renommer": "Rename",
     "dupliquer": "Duplicate",
     "nouveauNom": "New resume name",
-    "nomCopie": "{{nom}} (copy)"
+    "nomCopie": "{{nom}} (copy)",
+    "modele": "Template",
+    "modeleAide": "Section order and skill groups suited to the field. Nothing is filled in for you.",
+    "pistes": "Tips for this field"
   },
   "fiche": {
     "retour": "Back to my resumes",
@@ -580,5 +583,53 @@
       "fr": "French",
       "en": "English"
     }
+  },
+  "import": {
+    "titre": "Import a resume",
+    "lien": "Import a resume (PDF or Word)",
+    "aide": "Choose a resume in PDF or Word (.docx) format. The file is read on this device: nothing is sent unless you ask the AI to structure it.",
+    "choisir": "Choose a file",
+    "lecture": "Reading…",
+    "erreur": {
+      "format": "Unsupported format: choose a PDF or a Word file (.docx).",
+      "taille": "File too large (10 MB max).",
+      "vide": "No readable text: this PDF is probably a scanned image. An ATS could not read it either.",
+      "illisible": "Unreadable or protected file."
+    },
+    "methode": {
+      "local": "Automatic split, no AI. Check each section before creating the resume.",
+      "ia": "Structured by AI: every value was looked up in your file."
+    },
+    "structurerIa": "Structure with AI",
+    "signales": "Values missing from your file, removed:",
+    "texteLu": "Text read from the file",
+    "elements": "{{n}} item(s)",
+    "aucuneSection": "No section recognized. The resume will be created with contact details only; you can complete it in the editor.",
+    "langueDetectee": "Detected language: {{langue}}.",
+    "creer": "Create resume",
+    "nomParDefaut": "Imported resume"
+  },
+  "export": {
+    "autres": "Other formats",
+    "docx": "Word (.docx)",
+    "txt": "Plain text (.txt)"
+  },
+  "partage": {
+    "bouton": "Share",
+    "titre": "Share this resume",
+    "avertissement": "Anyone with this link can read the resume. The resume is stored in the link itself: nothing is uploaded to a server.",
+    "inclure": "Contact details to include",
+    "photo": "The photo is never included.",
+    "lien": "Link ({{n}} characters)",
+    "copier": "Copy link",
+    "copie": "Link copied",
+    "partager": "Share…",
+    "ouvrir": "Open",
+    "qr": "QR code of the link",
+    "qrTropLong": "This resume is too long for a readable QR code. Share the link instead; unchecking contact details shortens it a little.",
+    "invalide": "Invalid or incomplete link",
+    "versApp": "Open the CV ATS app",
+    "lectureSeule": "Shared resume, read-only. Nothing is saved on this device.",
+    "creeAvec": "Made with CV ATS"
   }
 }

@@ -66,3 +66,17 @@ Marges 18 mm, interligne 1,15, corps 10,5 pt, accent `#1F3A5F`.
 
 Import : validation Zod complète, puis remplacement de toutes les tables dans une seule transaction.
 Un fichier invalide est refusé sans rien modifier. `schemaVersion` permettra de migrer les anciennes sauvegardes.
+
+## Lien de partage
+
+Route `#/view/<données>`. `<données>` = tableau compact compressé par lz-string
+(`compressToEncodedURIComponent`) : `[version, langue, nom, format, coordonnées, sections]`.
+Les coordonnées ne gardent que celles cochées ; la photo n'est jamais incluse ; les sections masquées
+sont retirées ; les identifiants sont recréés à l'ouverture. Le CV décodé est revalidé par `cvSchema`
+et n'est jamais enregistré sur l'appareil qui l'ouvre.
+
+## Modèles par secteur
+
+`src/data/modeles.ts` : aucun changement de schéma. Un modèle réordonne les sections et crée des groupes
+de compétences vides (seul `categorie` est rempli). Le métier proposé dans les suggestions se déduit
+de l'intitulé du groupe.

@@ -12,9 +12,11 @@ function nettoyer(s: string): string {
     .replace(/^_+|_+$/g, '');
 }
 
-/** Prenom_Nom_CV_Poste.pdf, sans accents ni espaces. */
-export function nomFichierPdf(cv: Cv): string {
+/** Prenom_Nom_CV_Poste.ext, sans accents ni espaces. */
+export function nomFichier(cv: Cv, extension: 'pdf' | 'docx' | 'txt'): string {
   const nom = nettoyer(cv.coordonnees.nom) || nettoyer(cv.nom) || 'CV';
   const poste = nettoyer(cv.coordonnees.titre);
-  return [nom, 'CV', poste].filter(Boolean).join('_').slice(0, 120) + '.pdf';
+  return `${[nom, 'CV', poste].filter(Boolean).join('_').slice(0, 120)}.${extension}`;
 }
+
+export const nomFichierPdf = (cv: Cv) => nomFichier(cv, 'pdf');

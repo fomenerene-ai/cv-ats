@@ -24,6 +24,8 @@ import { PanneauFormat } from './PanneauFormat';
 import { PanneauSections } from './PanneauSections';
 import { TraductionCv } from '../ia/TraductionCv';
 import { Coach } from '../ia/Coach';
+import { AutresExports } from '../export/AutresExports';
+import { PartageCv } from '../partage/PartageCv';
 
 type Onglet = 'contenu' | 'format' | 'apercu' | 'analyse';
 type Volet = 'apercu' | 'analyse';
@@ -165,6 +167,8 @@ export function EcranEditeur() {
           <div className="flex flex-wrap items-center justify-center gap-2 lg:col-start-2 lg:row-start-1">
             <TraductionCv cv={cv} />
             <Coach cv={cv} />
+            <AutresExports cv={cv} />
+            <PartageCv cv={cv} />
           </div>
         </div>
         <div className="flex justify-center lg:justify-end">

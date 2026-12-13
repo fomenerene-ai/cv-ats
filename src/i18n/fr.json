@@ -32,7 +32,10 @@
     "renommer": "Renommer",
     "dupliquer": "Dupliquer",
     "nouveauNom": "Nouveau nom du CV",
-    "nomCopie": "{{nom}} (copie)"
+    "nomCopie": "{{nom}} (copie)",
+    "modele": "Modèle",
+    "modeleAide": "Ordre des sections et groupes de compétences adaptés au secteur. Rien n’est rempli à votre place.",
+    "pistes": "Pistes pour ce secteur"
   },
   "fiche": {
     "retour": "Retour à mes CV",
@@ -580,5 +583,53 @@
       "fr": "français",
       "en": "anglais"
     }
+  },
+  "import": {
+    "titre": "Importer un CV",
+    "lien": "Importer un CV (PDF ou Word)",
+    "aide": "Choisissez un CV au format PDF ou Word (.docx). Le fichier est lu sur cet appareil : rien n'est envoyé, sauf si vous demandez la structuration par l'IA.",
+    "choisir": "Choisir un fichier",
+    "lecture": "Lecture…",
+    "erreur": {
+      "format": "Format non pris en charge : choisissez un PDF ou un Word (.docx).",
+      "taille": "Fichier trop lourd (10 Mo au plus).",
+      "vide": "Aucun texte lisible : ce PDF est sans doute une image scannée. Un ATS ne pourrait pas le lire non plus.",
+      "illisible": "Fichier illisible ou protégé."
+    },
+    "methode": {
+      "local": "Découpage automatique, sans IA. Vérifiez chaque section avant de créer le CV.",
+      "ia": "Structuré par l'IA : chaque valeur a été recherchée dans votre fichier."
+    },
+    "structurerIa": "Structurer avec l'IA",
+    "signales": "Valeurs absentes de votre fichier, retirées :",
+    "texteLu": "Texte lu dans le fichier",
+    "elements": "{{n}} élément(s)",
+    "aucuneSection": "Aucune section reconnue. Le CV sera créé avec les coordonnées seules ; vous pourrez tout compléter dans l'éditeur.",
+    "langueDetectee": "Langue détectée : {{langue}}.",
+    "creer": "Créer le CV",
+    "nomParDefaut": "CV importé"
+  },
+  "export": {
+    "autres": "Autres formats",
+    "docx": "Word (.docx)",
+    "txt": "Texte brut (.txt)"
+  },
+  "partage": {
+    "bouton": "Partager",
+    "titre": "Partager ce CV",
+    "avertissement": "Toute personne qui a ce lien peut lire le CV. Le CV est contenu dans le lien lui-même : rien n'est déposé sur un serveur.",
+    "inclure": "Coordonnées à inclure",
+    "photo": "La photo n’est jamais incluse.",
+    "lien": "Lien ({{n}} caractères)",
+    "copier": "Copier le lien",
+    "copie": "Lien copié",
+    "partager": "Partager…",
+    "ouvrir": "Ouvrir",
+    "qr": "QR code du lien",
+    "qrTropLong": "Ce CV est trop long pour un QR code lisible. Partagez plutôt le lien ; décocher des coordonnées le raccourcit un peu.",
+    "invalide": "Lien invalide ou incomplet",
+    "versApp": "Ouvrir l'application CV ATS",
+    "lectureSeule": "CV partagé, en lecture seule. Rien n'est enregistré sur cet appareil.",
+    "creeAvec": "Créé avec CV ATS"
   }
 }

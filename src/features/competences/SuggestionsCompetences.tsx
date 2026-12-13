@@ -3,19 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { METIERS } from '../../data/competences';
 import { useCvStore } from '../../store/cvStore';
 import { champ, etiquette } from '../editeur/champs/styles';
+import { metierDuGroupe } from '../../data/modeles';
 import { suggestions } from './suggestions';
 
 interface Props {
   presentes: string[];
+  /** Intitulé du groupe : préselectionne le métier si le groupe vient d'un modèle. */
+  categorie?: string;
   onAjouter: (c: string) => void;
 }
 
 /** Suggestions de compétences par métier, ajoutées d'un appui. */
-export function SuggestionsCompetences({ presentes, onAjouter }: Props) {
+export function SuggestionsCompetences({ presentes, categorie = '', onAjouter }: Props) {
   const { t } = useTranslation();
   const id = useId();
   const langue = useCvStore((s) => s.cv?.langue ?? 'fr');
-  const [metier, setMetier] = useState('');
+  const [metier, setMetier] = useState(() => metierDuGroupe(categorie, langue));
   const liste = suggestions(metier, langue, presentes);
   return (
     <div className="rounded-md bg-slate-50 p-3">
