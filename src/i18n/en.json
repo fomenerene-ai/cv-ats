@@ -1,5 +1,6 @@
 {
   "app": {
+    "local": "Resumes saved on this device",
     "nom": "CV ATS",
     "slogan": "Resumes that applicant tracking systems can read",
     "accueil": "My resumes",
@@ -8,12 +9,19 @@
     "horsLigne": "Offline: your data remains available."
   },
   "accueil": {
+    "ouvrirCourt": "Open",
+    "contenu": "Write your resume",
+    "contenuAide": "Fill in each section at your own pace. Changes are saved automatically.",
+    "analyse": "Compare with a job posting",
+    "analyseAide": "Paste a job posting to find missing keywords and areas to improve.",
+    "telecharger": "Export as PDF",
+    "telechargerAide": "Check your layout and the text that recruiting software reads.",
     "nouveau": "New resume",
     "nomCv": "Resume name",
     "nomParDefaut": "My resume",
     "langueCv": "Resume language",
     "creer": "Create",
-    "vide": "No resume yet. Create the first one above.",
+    "vide": "Name your first resume and choose its language. You can customize it in the editor.",
     "liste": "Resume list",
     "majLe": "Updated {{date}}",
     "ouvrir": "Open {{nom}}",
@@ -61,11 +69,16 @@
     "fermer": "Close"
   },
   "ed": {
+    "reduire": "Zoom out",
+    "agrandir": "Zoom in",
+    "reinitialiser": "Zoom {{zoom}}%. Fit to panel",
+    "zoom": "{{zoom}}%",
     "onglets": "Editor sections",
     "onglet": {
       "contenu": "Content",
       "format": "Layout",
-      "apercu": "Preview"
+      "apercu": "Preview",
+      "analyse": "Analysis"
     },
     "coordonnees": "Contact details",
     "sections": "Sections",
@@ -213,5 +226,359 @@
     "ajuste": "tightened to fit one page (text {{taille}} pt instead of {{demandee}} pt)",
     "depasse": "The resume exceeds one page even at the minimum setting (10 pt). Cut about {{lignes}} lines.",
     "page": "Preview, page {{n}}"
+  },
+  "ats": {
+    "detail": "Score breakdown",
+    "titre": "ATS analysis",
+    "intro": "Analysis of the exported PDF, as recruiting software reads it. Computed locally, no AI.",
+    "calcul": "Analysing…",
+    "erreur": "Analysis failed: {{message}}",
+    "score": "ATS score",
+    "sur100": "out of 100",
+    "sansOffre": "Without a job offer, the score covers structure, quality and completeness. Paste an offer to measure the match.",
+    "categorie": {
+      "offre": "Job offer match",
+      "structure": "ATS readability",
+      "qualite": "Writing quality",
+      "completude": "Completeness"
+    },
+    "poids": "{{n}}% of the score",
+    "gravite": {
+      "critique": "Critical",
+      "majeur": "Important",
+      "mineur": "Tip"
+    },
+    "rapport": "Issues to fix",
+    "rapportVide": "Nothing to fix. Well done.",
+    "rapportAide": "Tap an issue to jump to the field.",
+    "allerAuChamp": "Fix",
+    "retourRapport": "Back to report",
+    "dans": "In: {{lieu}}",
+    "lieu": {
+      "coordonnees": "Contact details",
+      "format": "Layout"
+    },
+    "offre": {
+      "titre": "Job offer",
+      "aide": "Paste the job offer text. It stays on this device.",
+      "intitule": "Job title (optional)",
+      "entreprise": "Company (optional)",
+      "texte": "Job offer text",
+      "effacer": "Clear the offer",
+      "motsCles": "Job offer keywords",
+      "trouves": "In the CV ({{n}})",
+      "manquants": "Missing from the CV ({{n}})",
+      "partiel": "partial",
+      "surOptimise": "repeated {{n}} times",
+      "taux": "{{n}}% of weighted keywords found",
+      "rappel": "Only add a keyword if it describes a real skill or experience."
+    },
+    "lecture": {
+      "titre": "What the ATS reads",
+      "aide": "Raw text extracted from the PDF, in reading order. Check that nothing is missing and the order makes sense.",
+      "pages": "{{n}} page(s)",
+      "mots": "{{n}} words",
+      "polices": "Fonts: {{liste}}",
+      "poids": "File: {{n}} KB",
+      "copier": "Copy text",
+      "copie": "Text copied"
+    },
+    "profils": {
+      "titre": "ATS profiles",
+      "estimation": "Estimate. No real ATS is queried: each rule comes from public documentation, cited below. Vendors do not publish their algorithms.",
+      "conformite": "{{n}}% of rules met",
+      "ok": "Met",
+      "ko": "Not met",
+      "info": "Good to know",
+      "officielle": "Official source",
+      "tierce": "Third-party source, unofficial",
+      "source": "Source",
+      "regles": {
+        "sans-images": "No images or image-based styles.",
+        "texte-lisible": "Selectable text, no unreadable characters.",
+        "workday-competences-langues": "Workday does not auto-fill skills and languages: expect to enter them in the form.",
+        "une-colonne": "Single column, linear reading order.",
+        "sans-tableaux": "No tables.",
+        "sans-entete-pied": "Nothing in the header or footer, contact details included.",
+        "poids-fichier": "File under 2.5 MB.",
+        "intitules-complets": "Complete job titles.",
+        "titres-standards": "Standard section headings, each on its own line.",
+        "taille-police": "Font between 10 and 12 pt.",
+        "dates-mois-annee": "Dates as “Month YYYY”.",
+        "taleo-docx": "According to this source, Taleo reads DOCX better than PDF. DOCX export comes in Phase 4."
+      }
+    },
+    "champs": {
+      "nom": "name",
+      "email": "email",
+      "tel": "phone",
+      "titre": "CV title",
+      "ville": "city",
+      "linkedin": "LinkedIn",
+      "poste": "job title",
+      "employeur": "employer",
+      "diplome": "degree",
+      "etablissement": "school"
+    },
+    "constat": {
+      "pdf-sans-texte": {
+        "titre": "No readable text in the PDF",
+        "conseil": "An ATS will read nothing. Check that the CV contains text."
+      },
+      "caracteres-illisibles": {
+        "titre": "{{n}} unreadable character(s)",
+        "conseil": "Remove special symbols or icons: the ATS turns them into blanks."
+      },
+      "colonnes": {
+        "titre": "Column layout detected",
+        "conseil": "The reading order jumps back up {{n}} time(s). Use a single column."
+      },
+      "tableaux": {
+        "titre": "Tables or boxes detected",
+        "conseil": "{{n}} drawn shapes. ATS read tables poorly: keep a simple template."
+      },
+      "images": {
+        "titre": "{{n}} image(s) in the PDF",
+        "conseil": "Images are not read. No information should depend on them."
+      },
+      "photo-cv-anglais": {
+        "titre": "Photo on an English-style CV",
+        "conseil": "Photos are discouraged in English-speaking countries. Turn it off."
+      },
+      "entete-pied": {
+        "titre": "Text in the header or footer",
+        "conseil": "“{{exemple}}”: many ATS ignore these areas. Increase the margin or move this text."
+      },
+      "dates-heterogenes": {
+        "titre": "Several date formats",
+        "conseil": "Formats found: {{formats}}. Use a single format, free text included."
+      },
+      "pages-trop": {
+        "titre": "{{n}}-page CV",
+        "conseil": "Aim for one page, two at most. Turn on “Fit on one page” or shorten."
+      },
+      "pages-deux": {
+        "titre": "2-page CV",
+        "conseil": "Fine with long experience. Otherwise, aim for one page."
+      },
+      "polices-multiples": {
+        "titre": "{{n}} font families",
+        "conseil": "One or two families are enough."
+      },
+      "police-petite": {
+        "titre": "Text at {{taille}} pt",
+        "conseil": "Never below 10 pt: increase the text size."
+      },
+      "cv-court": {
+        "titre": "Short CV: {{n}} words",
+        "conseil": "Under {{min}} words gives the ATS little to work with. Detail your experience with real facts."
+      },
+      "cv-long": {
+        "titre": "Long CV: {{n}} words",
+        "conseil": "Beyond {{max}} words, recruiters skim. Keep what matters."
+      },
+      "titre-non-standard": {
+        "titre": "Non-standard heading: “{{titre}}”",
+        "conseil": "ATS recognise “{{standard}}”."
+      },
+      "section-masquee": {
+        "titre": "“{{titre}}” section hidden",
+        "conseil": "This key section does not appear in the PDF."
+      },
+      "section-vide": {
+        "titre": "“{{titre}}” section empty",
+        "conseil": "Add at least one entry or hide the section."
+      },
+      "puce-sans-verbe": {
+        "titre": "Bullet without an action verb",
+        "conseil": "“{{debut}}…”: start with an action verb (led, reduced, built…)."
+      },
+      "puce-longue": {
+        "titre": "{{n}}-character bullet",
+        "conseil": "Beyond {{max}} characters, split it in two."
+      },
+      "puces-peu-chiffrees": {
+        "titre": "{{part}}% of bullets quantified",
+        "conseil": "Aim for at least {{min}}%. Add real results; if unknown, write [X %] and fill it in later."
+      },
+      "verbe-repete": {
+        "titre": "“{{verbe}}” used {{n}} times",
+        "conseil": "Vary your action verbs."
+      },
+      "profil-court": {
+        "titre": "Short summary: {{n}} characters",
+        "conseil": "Two or three sentences ({{min}} characters minimum): role, experience, strengths."
+      },
+      "pronoms": {
+        "titre": "Personal pronouns",
+        "conseil": "Write without “I”: start with the verb."
+      },
+      "symboles": {
+        "titre": "Emoji or decorative symbol",
+        "conseil": "ATS read them poorly. Replace them with text."
+      },
+      "coordonnee-manquante": {
+        "titre": "Missing contact detail: {{libelle}}",
+        "conseil": "Essential for a recruiter to reach you."
+      },
+      "email-invalide": {
+        "titre": "Invalid email",
+        "conseil": "Check the address: expected name@domain.com."
+      },
+      "tel-invalide": {
+        "titre": "Check the phone number",
+        "conseil": "Digits only, with the country code if needed (+44 …)."
+      },
+      "champ-vide": {
+        "titre": "Empty field: {{libelle}}",
+        "conseil": "The ATS needs this to classify the entry."
+      },
+      "date-manquante": {
+        "titre": "Missing date",
+        "conseil": "Give a start and end date, or tick “Current”."
+      },
+      "experience-sans-puce": {
+        "titre": "Experience without achievements",
+        "conseil": "Add two to four bullets: real tasks and results."
+      },
+      "competences-peu": {
+        "titre": "Only {{n}} skill(s)",
+        "conseil": "List at least {{min}} skills you really have."
+      },
+      "mots-cles-manquants": {
+        "titre": "{{n}} job offer keyword(s) missing",
+        "conseil": "Missing: {{liste}}. Only add those that describe your real experience."
+      },
+      "sur-optimisation": {
+        "titre": "“{{mot}}” repeated {{n}} times",
+        "conseil": "Density {{densite}}%: the repetition looks artificial. Tone it down."
+      }
+    }
+  },
+  "ia": {
+    "quitter": "Dismiss dialog",
+    "encours": "Thinking…",
+    "annuler": "Cancel",
+    "appliquer": "Apply",
+    "modifier": "Edit",
+    "annulerModif": "Back to the suggestion",
+    "ignorer": "Dismiss",
+    "avant": "Before",
+    "apres": "After",
+    "modifierListe": "One bullet per line",
+    "alerteNombres": "Numbers not in your CV were removed and replaced with [X]: {{liste}}. Fill in your real figures.",
+    "alerteAbsentes": "Not in your CV: {{liste}}. Keep only what you really master.",
+    "rappelVerite": "Review before applying: the AI rewrites, it does not know your career better than you.",
+    "allerParametres": "Add a key",
+    "indispo": {
+      "sansCle": "AI disabled: API key required.",
+      "horsLigne": "AI feature unavailable offline."
+    },
+    "consentement": {
+      "titre": "Send to the Claude API?",
+      "texte": "The relevant text of your CV (and the job offer, if needed) is sent to Anthropic's API with your key. Nothing else leaves the device. This message will not show again.",
+      "accepter": "Got it, continue"
+    },
+    "erreur": {
+      "sansCle": "No API key saved.",
+      "horsLigne": "No network connection.",
+      "cle": "API key rejected. Check it in Settings.",
+      "credit": "API credit exhausted. Top up your account in the Anthropic Console.",
+      "quota": "Too many requests. Try again in a minute.",
+      "surcharge": "Claude API overloaded. Try again shortly.",
+      "reseau": "Cannot reach the Claude API.",
+      "refus": "The model declined this request.",
+      "tronque": "Response too long and cut off. Try with less text.",
+      "format": "Unreadable response. Try again.",
+      "inconnu": "Unexpected error. Try again."
+    },
+    "reglages": {
+      "exemple": "sk-ant-…",
+      "tarif": "Per million tokens: {{entree}} input and {{sortie}} output.",
+      "titre": "Artificial intelligence (Claude API)",
+      "aide": "Optional. Without a key the whole app works; only features marked ✦ are disabled.",
+      "cle": "Anthropic API key",
+      "cleAide": "Create a key dedicated to this app in the Anthropic Console and set a spend limit. The key stays on this device: never in JSON backups, never sent anywhere but api.anthropic.com.",
+      "enregistrer": "Save key",
+      "cleEnregistree": "Saved key:",
+      "tester": "Test connection",
+      "testEnCours": "Testing…",
+      "testOk": "Connection successful.",
+      "oublier": "Forget key",
+      "modele": {
+        "rapide": "Fast model",
+        "puissant": "Powerful model"
+      },
+      "usage": {
+        "rapide": "Bullets, verbs, figures, proofreading, clichés.",
+        "puissant": "Summary, job offer tailoring, translation, keywords, coach."
+      },
+      "optionModele": "{{nom}} (${{entree}} / ${{sortie}} per million tokens)",
+      "compteur": "Usage by feature",
+      "aucunAppel": "No calls yet.",
+      "ligneUsage": "{{appels}} call(s) · {{entree}} in · {{sortie}} out · ${{cout}}",
+      "total": "Estimated total: ${{cout}}",
+      "remettre": "Reset",
+      "coutAide": "Estimate based on public prices. Your actual bill is in the Anthropic Console."
+    },
+    "fonction": {
+      "puces": "Bullets from notes",
+      "verbes": "Action verbs",
+      "chiffres": "Missing figures",
+      "profil": "Profile summary",
+      "correction": "Proofreading",
+      "cliches": "Clichés",
+      "adaptation": "Job offer tailoring",
+      "traduction": "Translation",
+      "competences": "Skills by job",
+      "motsCles": "Enriched keywords",
+      "coach": "CV coach"
+    },
+    "assistant": "AI assistant",
+    "reessayer": "Retry",
+    "fermer": "Close",
+    "lancer": "Run",
+    "champVide": "Fill in this field first.",
+    "notes": "Raw notes",
+    "notesAide": "Jot down what you did. The AI will only keep these facts.",
+    "ton": "Tone",
+    "tons": {
+      "sobre": "Plain",
+      "dynamique": "Dynamic",
+      "executif": "Executive"
+    },
+    "proposer": "Suggest with AI",
+    "aide": {
+      "puces": "Writes bullets from your notes, appended to the list.",
+      "verbes": "Starts each bullet with an action verb.",
+      "chiffres": "Adds [X %] markers where a figure would strengthen the bullet.",
+      "profil": "Writes or improves the summary from the CV.",
+      "correction": "Fixes spelling, grammar and typography.",
+      "cliches": "Replaces buzzwords with concrete facts."
+    },
+    "encoursLong": "The AI is working. This may take up to a minute.",
+    "rienAChanger": "The AI suggests no changes.",
+    "garder": "Keep: {{bloc}}",
+    "traduireVers": "Translate to {{langue}}",
+    "creerTraduit": "Create translated resume",
+    "adapter": "Tailor resume to this job",
+    "creerVersion": "Create tailored version",
+    "versionAdaptee": "tailored version",
+    "competencesAvertissement": "These are leads. Only tick skills you truly master: a recruiter may check them in the interview.",
+    "utiliserMotsCles": "Use the {{n}} AI-enriched keywords for the analysis",
+    "motsClesAide": "Before: automatic extraction. After: AI keywords with synonyms and implicit skills. Apply saves them with the job offer; a checkbox lets you switch back to automatic extraction.",
+    "importance": {
+      "haute": "required",
+      "moyenne": "preferred",
+      "basse": "implicit"
+    },
+    "coachAide": "The coach sees your resume and the linked job offer. It changes nothing. The conversation is not saved.",
+    "coachQuestion": "Your question for the coach",
+    "coachEffacer": "New conversation",
+    "envoyer": "Send",
+    "versLangue": {
+      "fr": "French",
+      "en": "English"
+    }
   }
 }

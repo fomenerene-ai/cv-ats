@@ -115,3 +115,27 @@ describe('export et import JSON', () => {
     await expect(importerTout({ app: 'autre', tables: {} })).rejects.toBeInstanceOf(ErreurImport);
   });
 });
+
+describe('paramètres secrets', () => {
+  it('la clé API n’est jamais exportée et survit à un import', async () => {
+    await remplir();
+    await db.parametres.add({ cle: 'secret.ia.cle', valeur: 'sk-ant-test' });
+    const sauvegarde = await exporterTout();
+    const texte = JSON.stringify(sauvegarde);
+    expect(texte).not.toContain('secret.');
+    expect(texte).not.toContain('sk-ant-test');
+
+    await importerTout(texte);
+    expect((await db.parametres.get('secret.ia.cle'))?.valeur).toBe('sk-ant-test');
+    expect(await db.parametres.get('langueInterface')).toBeDefined();
+  });
+
+  it('un fichier contenant un secret ne remplace pas la clé locale', async () => {
+    await remplir();
+    await db.parametres.add({ cle: 'secret.ia.cle', valeur: 'locale' });
+    const sauvegarde = JSON.parse(JSON.stringify(await exporterTout()));
+    sauvegarde.tables.parametres.push({ cle: 'secret.ia.cle', valeur: 'piege' });
+    await importerTout(JSON.stringify(sauvegarde));
+    expect((await db.parametres.get('secret.ia.cle'))?.valeur).toBe('locale');
+  });
+});

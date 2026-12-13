@@ -1,11 +1,14 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useIdChamp } from './contexte';
 import { etiquette } from './styles';
 
 const base = 'rounded-md border border-slate-300 bg-white px-3 py-2 text-base focus:border-accent';
 
 interface Props {
   label: string;
+  /** Nom du champ dans le CV : fixe l'identifiant stable. */
+  nom?: string;
   value: string;
   onChange: (v: string) => void;
   desactive?: boolean;
@@ -16,9 +19,9 @@ interface Props {
  * contrairement à <input type="month"> absent de Safari et Firefox sur ordinateur.
  * Valeur : « AAAA-MM », « AAAA » ou vide.
  */
-export function ChampMois({ label, value, onChange, desactive }: Props) {
+export function ChampMois({ label, nom, value, onChange, desactive }: Props) {
   const { t } = useTranslation();
-  const id = useId();
+  const id = useIdChamp(nom);
   const [annee = '', mois = ''] = value.split('-');
   // Mois choisi avant l'année : gardé ici jusqu'à ce que l'année soit saisie.
   const [moisEnAttente, setMoisEnAttente] = useState('');
@@ -47,11 +50,11 @@ export function ChampMois({ label, value, onChange, desactive }: Props) {
             </option>
           ))}
         </select>
-        <label htmlFor={`${id}-a`} className="sr-only">
+        <label htmlFor={id} className="sr-only">
           {t('ed.annee')}
         </label>
         <input
-          id={`${id}-a`}
+          id={id}
           className={`${base} w-24 shrink-0`}
           inputMode="numeric"
           placeholder={t('ed.anneeExemple')}

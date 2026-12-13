@@ -23,7 +23,7 @@ export function BandeauMiseAJour() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 m-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/95 p-3 text-sm text-white shadow-lg [&_button]:pointer-events-auto"
+      className="pointer-events-none relative mx-auto my-2 w-[calc(100%-2rem)] max-w-2xl flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/95 p-3 text-sm text-white shadow-lg [&_button]:pointer-events-auto"
     >
       <span className="flex-1">{majDispo ? t('maj.disponible') : t('maj.horsLignePret')}</span>
       {majDispo && (
@@ -37,7 +37,7 @@ export function BandeauMiseAJour() {
       )}
       <button
         type="button"
-        className="rounded-md px-3 py-1.5 underline"
+        className="rounded-md px-3 py-1.5 underline focus-visible:outline-white"
         onClick={() => {
           setMajDispo(false);
           setPretHorsLigne(false);

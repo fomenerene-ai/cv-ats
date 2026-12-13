@@ -100,9 +100,9 @@ Critères de sortie :
 
 Critères de sortie :
 
-- [ ] Recalcul en moins d'une seconde après modification
-- [ ] Score identique sur dix analyses du même CV et de la même offre
-- [ ] Chaque point du rapport mène au champ à corriger
+- [x] Recalcul en moins d'une seconde après modification
+- [x] Score identique sur dix analyses du même CV et de la même offre
+- [x] Chaque point du rapport mène au champ à corriger
 
 ## Phase 3 : IA via l'API Claude
 
@@ -112,9 +112,9 @@ Critères de sortie :
 
 Critères de sortie :
 
-- [ ] Sans clé, l'app reste utilisable
-- [ ] Chaque suggestion affiche avant et après
-- [ ] Test automatisé : aucune sortie IA ne contient un nombre absent du CV source
+- [x] Sans clé, l'app reste utilisable
+- [x] Chaque suggestion affiche avant et après
+- [x] Test automatisé : aucune sortie IA ne contient un nombre absent du CV source
 
 ## Phase 4 : import, exports, partage
 

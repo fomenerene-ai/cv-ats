@@ -1,17 +1,20 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useIdChamp } from './contexte';
 import { boutonSecondaire, champ, etiquette } from './styles';
 
 interface Props {
   label: string;
+  /** Nom du champ dans le CV : fixe l'identifiant stable. */
+  nom?: string;
   value: string[];
   onChange: (v: string[]) => void;
 }
 
 /** Liste de mots-clés : saisie puis Entrée (ou virgule) pour ajouter. */
-export function ChampMots({ label, value, onChange }: Props) {
+export function ChampMots({ label, nom, value, onChange }: Props) {
   const { t } = useTranslation();
-  const id = useId();
+  const id = useIdChamp(nom);
   const [saisie, setSaisie] = useState('');
   const ajouter = (brut: string) => {
     const nouveaux = brut

@@ -12,6 +12,14 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (Ind
 Fonctions : plusieurs CV nommés (FR, EN), éditeur guidé par section, glisser-déposer, aperçu PDF en temps réel,
 3 modèles une colonne conformes ATS, ajustement automatique sur une page, export `Prenom_Nom_CV_Poste.pdf`,
 sauvegarde et restauration JSON, fonctionnement hors ligne.
+Analyse ATS locale, sans IA : lecture du PDF exporté, contrôles de structure, score pondéré,
+mots-clés d'une offre collée, profils Workday, Taleo et Greenhouse (estimation sourcée),
+rapport correctif qui mène au champ à corriger.
+IA facultative via l'API Claude, avec votre propre clé gardée sur l'appareil : puces depuis des notes,
+verbes d'action, repères de chiffres `[X %]`, résumé, correction, clichés, adaptation à une offre
+(nouvelle version), traduction FR et EN, compétences par métier, mots-clés enrichis, coach CV.
+Chaque suggestion montre avant et après ; rien ne s'applique sans validation ; un chiffre absent
+du CV est remplacé par `[X]`. Sans clé, tout le reste fonctionne.
 
 Polices embarquées sous licence SIL Open Font License : Source Serif 4, Source Sans 3 (Adobe), Carlito (Google).
 
@@ -21,6 +29,7 @@ Polices embarquées sous licence SIL Open Font License : Source Serif 4, Source 
 npm ci
 npm run dev        # http://localhost:5173/cv-ats/
 npm test           # Vitest
+ANTHROPIC_API_KEY=… npm run test:ia-reel   # facultatif, prompts contre la vraie API, jamais en CI
 npm run test:e2e   # Playwright (build + preview automatiques)
 npm run build
 ```

@@ -1,11 +1,12 @@
+import { Icone } from '../composants/Icone';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { changerLangue } from '../../i18n';
 import { importerTout, telechargerSauvegarde } from '../../db/sauvegarde';
 import { demanderStockagePersistant } from '../../db/persistance';
 import type { Langue } from '../../schema';
-
-const bouton = 'rounded-md bg-accent px-4 py-2 font-medium text-white hover:opacity-90';
+import { SectionIa } from '../../features/ia/SectionIa';
+import { useIaStore } from '../../store/iaStore';
 
 export function Parametres() {
   const { t, i18n } = useTranslation();
@@ -21,6 +22,7 @@ export function Parametres() {
     if (!window.confirm(t('parametres.confirmerImport'))) return;
     try {
       const s = await importerTout(await f.text());
+      await useIaStore.getState().charger();
       setMessage({ ok: true, texte: t('parametres.importOk', { cvs: s.tables.cvs.length }) });
     } catch (e) {
       setMessage({
@@ -31,11 +33,12 @@ export function Parametres() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-      <h1 className="text-xl font-semibold">{t('app.parametres')}</h1>
+    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:py-10">
+      <h1 className="text-3xl font-bold">{t('app.parametres')}</h1>
 
-      <section className="rounded-lg bg-white p-4 shadow-sm">
-        <label htmlFor="langue-ui" className="mb-1 block font-medium">
+      <section className="surface p-4 sm:p-6">
+        <label htmlFor="langue-ui" className="titre-bloc mb-3">
+          <Icone nom="langue" />
           {t('parametres.langueInterface')}
         </label>
         <select
@@ -49,19 +52,25 @@ export function Parametres() {
         </select>
       </section>
 
-      <section
-        aria-labelledby="titre-sauvegarde"
-        className="space-y-3 rounded-lg bg-white p-4 shadow-sm"
-      >
-        <h2 id="titre-sauvegarde" className="font-medium">
+      <SectionIa />
+
+      <section aria-labelledby="titre-sauvegarde" className="space-y-3 surface p-4 sm:p-6">
+        <h2 id="titre-sauvegarde" className="titre-bloc">
+          <Icone nom="securite" />
           {t('parametres.sauvegarde')}
         </h2>
         <p className="text-sm text-slate-600">{t('parametres.sauvegardeAide')}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={bouton} onClick={() => void telechargerSauvegarde()}>
+          <button
+            type="button"
+            className="action max-sm:w-full"
+            onClick={() => void telechargerSauvegarde()}
+          >
+            <Icone nom="telecharger" taille={18} />
             {t('parametres.exporter')}
           </button>
-          <label className={`${bouton} cursor-pointer`}>
+          <label className="secondaire cursor-pointer focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 max-sm:w-full">
+            <Icone nom="importer" taille={18} />
             {t('parametres.importer')}
             <input
               ref={fichier}
@@ -77,14 +86,24 @@ export function Parametres() {
           </label>
         </div>
         {message && (
-          <p role="status" className={message.ok ? 'text-green-800' : 'text-red-700'}>
+          <p
+            role="status"
+            className={
+              message.ok
+                ? 'rounded-xl bg-green-50 p-3 text-green-800'
+                : 'rounded-xl bg-red-50 p-3 text-red-700'
+            }
+          >
             {message.texte}
           </p>
         )}
       </section>
 
-      <section className="space-y-2 rounded-lg bg-white p-4 shadow-sm">
-        <h2 className="font-medium">{t('parametres.stockage')}</h2>
+      <section className="space-y-2 surface p-4 sm:p-6">
+        <h2 className="titre-bloc">
+          <Icone nom="stockage" />
+          {t('parametres.stockage')}
+        </h2>
         {persistant !== null && (
           <p className="text-sm text-slate-700">
             {persistant ? t('parametres.persistant') : t('parametres.nonPersistant')}
