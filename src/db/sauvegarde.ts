@@ -1,0 +1,87 @@
+import { sauvegardeSchema, VERSION_SCHEMA, type Sauvegarde } from '../schema';
+import { db } from './db';
+
+/** Lit toutes les tables et produit une sauvegarde complète, validée par Zod. */
+export async function exporterTout(maintenant = new Date()): Promise<Sauvegarde> {
+  return db.transaction(
+    'r',
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres],
+    async () =>
+      sauvegardeSchema.parse({
+        app: 'cv-ats',
+        schemaVersion: VERSION_SCHEMA,
+        exporteLe: maintenant.toISOString(),
+        tables: {
+          cvs: await db.cvs.orderBy('id').toArray(),
+          versions: await db.versions.orderBy('id').toArray(),
+          offres: await db.offres.orderBy('id').toArray(),
+          candidatures: await db.candidatures.orderBy('id').toArray(),
+          parametres: await db.parametres.orderBy('cle').toArray(),
+        },
+      }),
+  );
+}
+
+export class ErreurImport extends Error {}
+
+function lireJson(texte: string): unknown {
+  try {
+    return JSON.parse(texte);
+  } catch {
+    throw new ErreurImport('JSON illisible');
+  }
+}
+
+/**
+ * Remplace toutes les données par la sauvegarde.
+ * Validation complète avant toute écriture ; écriture dans une transaction unique :
+ * en cas d'échec, l'état précédent reste intact.
+ */
+export async function importerTout(source: string | unknown): Promise<Sauvegarde> {
+  const brut = typeof source === 'string' ? lireJson(source) : source;
+  const res = sauvegardeSchema.safeParse(brut);
+  if (!res.success) {
+    const premier = res.error.issues[0];
+    throw new ErreurImport(
+      premier ? `${premier.path.join('.') || 'racine'} : ${premier.message}` : 'format inconnu',
+    );
+  }
+  const { tables } = res.data;
+  await db.transaction(
+    'rw',
+    [db.cvs, db.versions, db.offres, db.candidatures, db.parametres],
+    async () => {
+      await Promise.all([
+        db.cvs.clear(),
+        db.versions.clear(),
+        db.offres.clear(),
+        db.candidatures.clear(),
+        db.parametres.clear(),
+      ]);
+      await db.cvs.bulkAdd(tables.cvs);
+      await db.versions.bulkAdd(tables.versions);
+      await db.offres.bulkAdd(tables.offres);
+      await db.candidatures.bulkAdd(tables.candidatures);
+      await db.parametres.bulkAdd(tables.parametres);
+    },
+  );
+  return res.data;
+}
+
+export function nomFichierSauvegarde(maintenant = new Date()): string {
+  return `cv-ats-sauvegarde-${maintenant.toISOString().slice(0, 10)}.json`;
+}
+
+/** Déclenche le téléchargement du fichier de sauvegarde. */
+export async function telechargerSauvegarde(): Promise<void> {
+  const donnees = await exporterTout();
+  const blob = new Blob([JSON.stringify(donnees, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nomFichierSauvegarde();
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
