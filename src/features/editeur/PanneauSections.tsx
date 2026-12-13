@@ -51,7 +51,10 @@ export function PanneauSections({ cv }: { cv: Cv }) {
   const capteurs = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+      scrollBehavior: 'auto',
+    }),
   );
   const titreDe = (id: unknown) => sections.find((s) => s.id === id)?.titre ?? '';
   const position = (id: unknown) => sections.findIndex((s) => s.id === id) + 1;
