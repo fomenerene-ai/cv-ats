@@ -46,6 +46,10 @@ export function Layout() {
               <Icone nom="documents" taille={17} />
               {t('app.accueil')}
             </NavLink>
+            <NavLink to="/candidatures" className={lien}>
+              <Icone nom="offre" taille={17} />
+              {t('app.candidatures')}
+            </NavLink>
             <NavLink to="/parametres" className={lien}>
               <Icone nom="reglages" taille={17} />
               {t('app.parametres')}

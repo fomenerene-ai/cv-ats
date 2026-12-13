@@ -20,6 +20,25 @@ const EcranPartage = lazy(() =>
   import('../features/partage/EcranPartage').then((m) => ({ default: m.EcranPartage })),
 );
 
+// Candidatures : écrans chargés à la demande (la fiche embarque le moteur PDF pour l'envoi).
+const EcranCandidatures = lazy(() =>
+  import('../features/candidatures/EcranCandidatures').then((m) => ({
+    default: m.EcranCandidatures,
+  })),
+);
+const NouvelleCandidature = lazy(() =>
+  import('../features/candidatures/NouvelleCandidature').then((m) => ({
+    default: m.NouvelleCandidature,
+  })),
+);
+const EcranCandidature = lazy(() =>
+  import('../features/candidatures/EcranCandidature').then((m) => ({
+    default: m.EcranCandidature,
+  })),
+);
+
+const attente = <p className="p-4 text-slate-600">…</p>;
+
 export function App() {
   useEffect(() => installerSauvegardeSortie(), []);
   return (
@@ -48,6 +67,30 @@ export function App() {
             element={
               <Suspense fallback={<p className="p-4 text-slate-600">…</p>}>
                 <EcranImport />
+              </Suspense>
+            }
+          />
+          <Route
+            path="candidatures"
+            element={
+              <Suspense fallback={attente}>
+                <EcranCandidatures />
+              </Suspense>
+            }
+          />
+          <Route
+            path="candidatures/nouvelle"
+            element={
+              <Suspense fallback={attente}>
+                <NouvelleCandidature />
+              </Suspense>
+            }
+          />
+          <Route
+            path="candidatures/:id"
+            element={
+              <Suspense fallback={attente}>
+                <EcranCandidature />
               </Suspense>
             }
           />

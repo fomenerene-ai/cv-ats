@@ -6,7 +6,8 @@
     "accueil": "My resumes",
     "parametres": "Settings",
     "navigation": "Main navigation",
-    "horsLigne": "Offline: your data remains available."
+    "horsLigne": "Offline: your data remains available.",
+    "candidatures": "Applications"
   },
   "accueil": {
     "ouvrirCourt": "Open",
@@ -631,5 +632,52 @@
     "versApp": "Open the CV ATS app",
     "lectureSeule": "Shared resume, read-only. Nothing is saved on this device.",
     "creeAvec": "Made with CV ATS"
+  },
+  "cand": {
+    "titre": "Applications",
+    "nouvelle": "New application",
+    "retour": "Back to applications",
+    "vide": "No applications yet. Paste a job ad to create one in seconds.",
+    "offre": "Job ad text",
+    "offreAide": "Paste the ad: job title, company and link are prefilled for you to check.",
+    "poste": "Job title",
+    "entreprise": "Company",
+    "url": "Job ad link",
+    "cv": "Resume used",
+    "aucunCv": "No resume",
+    "creer": "Create application",
+    "sansTitre": "Untitled application",
+    "introuvable": "Application not found.",
+    "suivi": "Tracking",
+    "statut": "Status",
+    "relance": "Follow up on",
+    "marquerEnvoyee": "Mark as sent",
+    "envoiEnCours": "Creating the sent PDF…",
+    "erreurEnvoi": "The PDF could not be created. Try again.",
+    "envoyeeLe": "Sent on {{date}}",
+    "pdfFige": "Sent PDF, frozen with resume “{{libelle}}” as it was that day.",
+    "telechargerPdf": "Download the sent PDF",
+    "confirmerEnvoi": "Resume “{{nom}}” will be frozen as is and its PDF kept with this application. Continue?",
+    "confirmerEnvoiSansCv": "No resume linked: the application will be marked sent without a PDF. Continue?",
+    "fiche": "Details",
+    "cvFige": "Resume frozen when sent: the kept copy no longer changes.",
+    "analyser": "Analyze this resume for this job",
+    "contact": "Contact",
+    "contactNom": "Contact name",
+    "notes": "Notes",
+    "documents": "Cover letter and email",
+    "lettre": "Cover letter",
+    "message": "Application email",
+    "historique": "History",
+    "supprimer": "Delete application",
+    "confirmerSuppression": "Delete this application, its sent PDF and its resume copy? This cannot be undone.",
+    "statuts": {
+      "a_postuler": "To apply",
+      "envoyee": "Sent",
+      "relance": "Follow-up",
+      "entretien": "Interview",
+      "offre": "Offer",
+      "refus": "Rejected"
+    }
   }
 }

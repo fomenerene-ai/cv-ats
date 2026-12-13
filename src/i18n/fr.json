@@ -6,7 +6,8 @@
     "accueil": "Mes CV",
     "parametres": "Paramètres",
     "navigation": "Navigation principale",
-    "horsLigne": "Hors ligne : vos données restent disponibles."
+    "horsLigne": "Hors ligne : vos données restent disponibles.",
+    "candidatures": "Candidatures"
   },
   "accueil": {
     "ouvrirCourt": "Ouvrir",
@@ -631,5 +632,52 @@
     "versApp": "Ouvrir l'application CV ATS",
     "lectureSeule": "CV partagé, en lecture seule. Rien n'est enregistré sur cet appareil.",
     "creeAvec": "Créé avec CV ATS"
+  },
+  "cand": {
+    "titre": "Candidatures",
+    "nouvelle": "Nouvelle candidature",
+    "retour": "Retour aux candidatures",
+    "vide": "Aucune candidature. Collez une offre pour en créer une en quelques secondes.",
+    "offre": "Texte de l'offre",
+    "offreAide": "Collez l'annonce : le poste, l'entreprise et le lien sont préremplis, à vérifier.",
+    "poste": "Poste",
+    "entreprise": "Entreprise",
+    "url": "Lien de l'offre",
+    "cv": "CV utilisé",
+    "aucunCv": "Aucun CV",
+    "creer": "Créer la candidature",
+    "sansTitre": "Candidature sans titre",
+    "introuvable": "Candidature introuvable.",
+    "suivi": "Suivi",
+    "statut": "Statut",
+    "relance": "Relance prévue le",
+    "marquerEnvoyee": "Marquer comme envoyée",
+    "envoiEnCours": "Création du PDF envoyé…",
+    "erreurEnvoi": "Le PDF n'a pas pu être créé. Réessayez.",
+    "envoyeeLe": "Envoyée le {{date}}",
+    "pdfFige": "PDF envoyé, figé avec le CV « {{libelle}} » tel qu’il était ce jour-là.",
+    "telechargerPdf": "Télécharger le PDF envoyé",
+    "confirmerEnvoi": "Le CV « {{nom}} » va être figé tel quel et son PDF conservé avec cette candidature. Continuer ?",
+    "confirmerEnvoiSansCv": "Aucun CV lié : la candidature sera marquée envoyée sans PDF. Continuer ?",
+    "fiche": "Fiche",
+    "cvFige": "CV figé à l’envoi : la copie conservée ne change plus.",
+    "analyser": "Analyser ce CV pour cette offre",
+    "contact": "Contact",
+    "contactNom": "Nom du contact",
+    "notes": "Notes",
+    "documents": "Lettre et email",
+    "lettre": "Lettre de motivation",
+    "message": "Email de candidature",
+    "historique": "Historique",
+    "supprimer": "Supprimer la candidature",
+    "confirmerSuppression": "Supprimer cette candidature, son PDF envoyé et sa copie du CV ? Cette action est définitive.",
+    "statuts": {
+      "a_postuler": "À postuler",
+      "envoyee": "Envoyée",
+      "relance": "Relance",
+      "entretien": "Entretien",
+      "offre": "Offre",
+      "refus": "Refus"
+    }
   }
 }
