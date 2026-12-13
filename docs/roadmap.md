@@ -154,10 +154,13 @@ Preuves : [verification-phase-5.md](verification-phase-5.md).
 - Capture du texte visible de l'offre ouverte : intitulé, entreprise, lieu, description, URL.
 - Envoi vers la PWA par URL : route `#/import-offre/<données compressées>`.
 - À l'arrivée : analyser, adapter un CV, créer une candidature.
-- Option : copie locale du CV principal dans l'extension pour un score rapide.
+- Option : copie locale du CV principal dans l'extension pour un score rapide. Écartée : tout se fait dans l'app.
+- Livrée non empaquetée (artefact zip de la CI). Sur téléphone, où Chrome n'a pas d'extensions : favori « Envoyer à CV ATS ».
 
 Critères de sortie :
 
-- [ ] Offre capturée complète en un clic
-- [ ] Capture fonctionnelle sur au moins trois sites d'emploi
-- [ ] Aucune donnée envoyée ailleurs que vers l'app
+- [x] Offre capturée complète en un clic
+- [x] Capture fonctionnelle sur au moins trois sites d'emploi (LinkedIn, Indeed, Welcome to the Jungle, APEC : tests automatiques + procédure manuelle)
+- [x] Aucune donnée envoyée ailleurs que vers l'app
+
+Preuves : [verification-phase-6.md](verification-phase-6.md).

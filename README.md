@@ -48,3 +48,10 @@ Déploiement : chaque push sur `main` publie sur GitHub Pages après les tests.
 - **iPhone** : ouvrir l'adresse dans Safari, Partager, « Sur l'écran d'accueil ».
 
 Pensez à exporter vos données (Paramètres, « Exporter en JSON ») de temps en temps.
+
+## Capturer une offre
+
+- **Ordinateur** : extension Chrome ou Edge, à charger en mode développeur depuis l'artefact `cv-ats-extension` de la CI (procédure : [docs/verification-phase-6.md](docs/verification-phase-6.md)).
+- **Téléphone** : favori « Envoyer à CV ATS », présenté dans Paramètres.
+
+L'offre arrive dans l'app par son adresse : rien ne passe par un serveur.
