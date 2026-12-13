@@ -164,3 +164,20 @@ Critères de sortie :
 - [x] Aucune donnée envoyée ailleurs que vers l'app
 
 Preuves : [verification-phase-6.md](verification-phase-6.md).
+
+## Phase 7 : transfert, réalisations, entretien, finition
+
+- Qualité : audit axe-core automatique (WCAG 2.1 AA), Lighthouse mobile en CI avec seuils, retouches à 390 px.
+- Transfert entre appareils sans serveur : sauvegarde complète chiffrée par mot de passe (AES-GCM, PBKDF2-SHA256 600 000 itérations), envoyée par le menu de partage du système. QR code écarté : une sauvegarde dépasse de loin sa capacité.
+- Banque de réalisations : puces réutilisables avec étiquettes, ajout depuis l'éditeur, insertion à l'identique.
+- Préparation d'entretien par l'IA : questions tirées de l'offre et du parcours, pistes STAR tirées du CV et des notes seulement, fiche de révision en PDF.
+
+Critères de sortie :
+
+- [x] Aucune erreur d'accessibilité grave ou critique sur les écrans principaux
+- [x] Seuils Lighthouse mobile tenus en CI
+- [x] Sauvegarde chiffrée : aller-retour exact, mauvais mot de passe sans effet
+- [x] Une réalisation de la banque s'insère dans un CV
+- [x] La préparation d'entretien n'invente rien (API simulée + règle de vérité testée)
+
+Preuves : [verification-phase-7.md](verification-phase-7.md).
