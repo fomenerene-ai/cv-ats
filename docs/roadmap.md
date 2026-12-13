@@ -112,9 +112,9 @@ Critères de sortie :
 
 Critères de sortie :
 
-- [ ] Sans clé, l'app reste utilisable
-- [ ] Chaque suggestion affiche avant et après
-- [ ] Test automatisé : aucune sortie IA ne contient un nombre absent du CV source
+- [x] Sans clé, l'app reste utilisable
+- [x] Chaque suggestion affiche avant et après
+- [x] Test automatisé : aucune sortie IA ne contient un nombre absent du CV source
 
 ## Phase 4 : import, exports, partage
 
