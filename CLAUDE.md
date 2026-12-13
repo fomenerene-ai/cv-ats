@@ -36,20 +36,27 @@ src/
                      reglages.ts (ajustement une page), generer.tsx, travailleur.ts (Web Worker),
                      client.ts (worker ou repli), pdfjs.ts, exporter.ts, nomFichier.ts
     apercu/          usePdf (recalcul différé), Apercu (canvas pdfjs)
-    competences/     suggestions par métier
+    competences/     suggestions par métier (préselection d'après un groupe issu d'un modèle)
+    import/          EcranImport, lecture.ts (PDF via pdfjs, DOCX via mammoth), local.ts
+                     (structuration sans IA), verifier.ts (valeurs absentes de la source retirées),
+                     brut.ts (CvBrut → Cv), dates.ts
+    export/          docx.ts (même contenu que le PDF), texte.ts (TXT), AutresExports
+    partage/         lien.ts (lz-string, #/view/<données>, revalidé par Zod), PartageCv, CodeQr
+                     (uqr, seuil QR_MAX), EcranPartage (page publique, hors Layout, rien enregistré)
     ats/             analyse sans IA : extraction.ts (lecture du PDF), offre.ts (mots-clés),
                      correspondance.ts, controles/ (structure, qualite, completude), score.ts,
                      profils.ts (Workday, Taleo, Greenhouse, sources citées), analyser.ts (entrée
                      unique, pure, déterministe), config.ts (pondérations et seuils),
                      dictionnaires/ (titres, verbes d'action, mots vides d'offre), ui/
   data/competences/  bibliothèque JSON FR et EN
+  data/modeles.ts    modèles par secteur : ordre, groupes vides, pistes
   schema/            schémas Zod et types inférés : source de vérité
   db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
   store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms), navigationStore
                      (champ demandé par le rapport ATS)
   ai/                client.ts (SDK navigateur, erreurs typées, flux), gardeFou.ts ([X] pour tout
                      nombre absent de la source), texteCv.ts (CV minimal envoyé : ni nom, ni contact),
-                     prompts/ (commun.ts : REGLE_VERITE, definir() ; champ.ts, cv.ts, coach.ts)
+                     prompts/ (commun.ts : REGLE_VERITE, definir() ; champ.ts, cv.ts, coach.ts, import.ts)
   features/ia/       BoutonIa (grisé sans clé), Dialogue, PanneauSuggestion et RevueBlocs (avant/après),
                      AssistantChamp, PropositionConstat, AdaptationOffre, TraductionCv, MotsClesIa,
                      AssistantCompetences, Coach
@@ -117,9 +124,17 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 
 - Phase 0 : livrée, fusionnée, déployée.
 - Phase 1 : validée (PR #2).
-- Phase 2 : livrée sur `phase-2-ats` (PR #3), en attente de fusion.
-- Phase 3 : livrée sur `phase-3-ia`, PR empilée sur `phase-2-ats`, en attente de validation.
-- Phase suivante : 4 (import, exports, partage).
+- Phases 2 et 3 : fusionnées, déployées.
+- Phase 4 : livrée sur `phase-4-import`, en attente de validation.
+- Phase suivante : 5 (candidatures).
+
+Conventions Phase 4 :
+
+- Tout export (PDF, DOCX, TXT, page publique) part de `preparerContenu(cv)` : même texte, même ordre.
+- Un import IA passe `verifierPresence` : toute valeur absente du fichier source est retirée et signalée.
+- Le lien de partage n'emporte jamais la photo ; `decoder` renvoie `null` sur toute donnée invalide.
+  Changer le format compact de `lien.ts` impose d'incrémenter sa version.
+- Un modèle de secteur ne pose que de la structure : aucun texte, aucune compétence cochée d'office.
 
 Conventions Phase 3 :
 

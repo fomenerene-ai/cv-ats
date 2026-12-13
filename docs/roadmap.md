@@ -118,17 +118,19 @@ Critères de sortie :
 
 ## Phase 4 : import, exports, partage
 
-- Import PDF et Word : extraction du texte, structuration en JSON par Claude, écran de vérification section par section.
+- Import PDF et Word : extraction du texte, structuration locale sans IA ou par Claude (valeurs absentes du fichier retirées et signalées), écran de vérification section par section.
 - Export DOCX et TXT brut.
 - Lien partageable sans serveur : CV compressé (lz-string) dans le fragment d'URL, route `#/view/<données>`, page publique en lecture seule, photo exclue.
-- QR code vers ce lien.
-- Modèles par secteur : finance, audit, contrôle de gestion.
+- QR code vers ce lien, affiché si le lien reste lisible (1 500 caractères au plus).
+- Modèles par secteur : finance, audit, contrôle de gestion (ordre des sections, groupes de compétences vides, pistes ; rien d'inventé).
 
 Critères de sortie :
 
-- [ ] Un CV PDF existant s'importe avec au moins 90 % des champs bien placés
-- [ ] Le DOCX s'ouvre dans Word et Google Docs sans perte
-- [ ] Le lien s'ouvre sur un autre téléphone sans installation
+- [x] Un CV PDF existant s'importe avec au moins 90 % des champs bien placés
+- [x] Le DOCX s'ouvre dans Word et Google Docs sans perte (test automatique + procédure manuelle)
+- [x] Le lien s'ouvre sur un autre téléphone sans installation
+
+Preuves : [verification-phase-4.md](verification-phase-4.md).
 
 ## Phase 5 : candidatures
 
