@@ -27,10 +27,24 @@ Document de référence du produit. Les cases se cochent à la validation de cha
   "id": "cv_01",
   "nom": "CV contrôle de gestion FR",
   "langue": "fr",
-  "format": { "page": "A4", "modele": "classique", "marges": 18, "interligne": 1.15, "accent": "#1F3A5F", "photo": false },
+  "format": {
+    "page": "A4",
+    "modele": "classique",
+    "marges": 18,
+    "interligne": 1.15,
+    "accent": "#1F3A5F",
+    "photo": false
+  },
   "coordonnees": { "nom": "", "titre": "", "email": "", "tel": "", "ville": "", "linkedin": "" },
   "sections": [
-    { "id": "s1", "type": "experience", "titre": "Expérience professionnelle", "ordre": 1, "visible": true, "items": [] },
+    {
+      "id": "s1",
+      "type": "experience",
+      "titre": "Expérience professionnelle",
+      "ordre": 1,
+      "visible": true,
+      "items": []
+    },
     { "id": "s9", "type": "custom", "titre": "Projets", "ordre": 9, "visible": true, "items": [] }
   ],
   "offreLiee": null,
@@ -52,6 +66,7 @@ Tables Dexie : `cvs`, `versions`, `offres`, `candidatures`, `parametres`.
 - i18next avec fr.json et en.json.
 
 Critères de sortie :
+
 - [ ] L'URL GitHub Pages s'installe sur Android et iPhone
 - [ ] Les données survivent au rechargement et au mode avion
 - [ ] Un export JSON réimporté redonne exactement le même état
@@ -69,6 +84,7 @@ Critères de sortie :
 - Export PDF texte, nom de fichier `Prenom_Nom_CV_Poste.pdf`.
 
 Critères de sortie :
+
 - [ ] Un CV complet se crée et s'exporte depuis un téléphone
 - [ ] Le texte extrait du PDF (test automatisé avec pdfjs) sort dans l'ordre exact de lecture, accents compris
 - [ ] Aucun tableau, image ou colonne dans le PDF, hors photo optionnelle
@@ -83,6 +99,7 @@ Critères de sortie :
 - Rapport correctif trié par gravité ; chaque point ouvre le champ concerné.
 
 Critères de sortie :
+
 - [ ] Recalcul en moins d'une seconde après modification
 - [ ] Score identique sur dix analyses du même CV et de la même offre
 - [ ] Chaque point du rapport mène au champ à corriger
@@ -94,6 +111,7 @@ Critères de sortie :
 - Prompts versionnés dans `src/ai/prompts`, réponses JSON validées par Zod, gestion propre des erreurs (clé invalide, quota, réseau).
 
 Critères de sortie :
+
 - [ ] Sans clé, l'app reste utilisable
 - [ ] Chaque suggestion affiche avant et après
 - [ ] Test automatisé : aucune sortie IA ne contient un nombre absent du CV source
@@ -107,6 +125,7 @@ Critères de sortie :
 - Modèles par secteur : finance, audit, contrôle de gestion.
 
 Critères de sortie :
+
 - [ ] Un CV PDF existant s'importe avec au moins 90 % des champs bien placés
 - [ ] Le DOCX s'ouvre dans Word et Google Docs sans perte
 - [ ] Le lien s'ouvre sur un autre téléphone sans installation
@@ -120,6 +139,7 @@ Critères de sortie :
 - Statistiques : volume par semaine, taux de réponse, délai moyen, taux d'entretien par version de CV.
 
 Critères de sortie :
+
 - [ ] Candidature créée en moins d'une minute depuis une offre collée
 - [ ] Chaque fiche retrouve le PDF exact envoyé
 - [ ] Les relances s'importent dans un agenda via .ics
@@ -133,6 +153,7 @@ Critères de sortie :
 - Option : copie locale du CV principal dans l'extension pour un score rapide.
 
 Critères de sortie :
+
 - [ ] Offre capturée complète en un clic
 - [ ] Capture fonctionnelle sur au moins trois sites d'emploi
 - [ ] Aucune donnée envoyée ailleurs que vers l'app

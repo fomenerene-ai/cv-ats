@@ -1,11 +1,13 @@
 # CLAUDE.md : CV ATS
 
 ## Mission
+
 PWA personnelle, gratuite, sans compte ni serveur, pour créer et maintenir des CV FR et EN optimisés pour les ATS.
 Export PDF lisible par les ATS, score de compatibilité avec une offre, aide à la rédaction par l'API Claude sans invention.
 Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
 
 ## Stack
+
 - React, Vite, TypeScript strict, Tailwind CSS, Zustand, Zod, i18next (react-i18next).
 - PWA : vite-plugin-pwa (Workbox). Routage : HashRouter (react-router).
 - Stockage : IndexedDB via Dexie. Aucune base distante.
@@ -17,7 +19,9 @@ Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
 - Node 22. TypeScript 6.0.x (TS 7 pas encore supporté par typescript-eslint).
 
 ## Structure des dossiers
+
 Cible, complétée phase après phase. Un dossier absent n'existe pas encore.
+
 ```
 .github/workflows/   CI (tests) et déploiement Pages
 docs/                roadmap.md, vérifications manuelles, rapports de phase
@@ -38,17 +42,19 @@ extension/           extension navigateur (Phase 6)
 ```
 
 ## Commandes
-| But | Commande |
-|---|---|
-| Développement | `npm run dev` |
-| Tests unitaires | `npm test` |
-| Tests E2E | `npm run test:e2e` |
-| Lint et format | `npm run lint`, `npm run format` |
-| Build | `npm run build` |
-| Prévisualiser le build | `npm run preview` |
-| Déployer | push sur `main` (GitHub Actions) |
+
+| But                    | Commande                         |
+| ---------------------- | -------------------------------- |
+| Développement          | `npm run dev`                    |
+| Tests unitaires        | `npm test`                       |
+| Tests E2E              | `npm run test:e2e`               |
+| Lint et format         | `npm run lint`, `npm run format` |
+| Build                  | `npm run build`                  |
+| Prévisualiser le build | `npm run preview`                |
+| Déployer               | push sur `main` (GitHub Actions) |
 
 ## Principes produit non négociables
+
 1. Source unique de vérité : le CV est un objet JSON validé par Zod. Éditeur, aperçu, analyse ATS et exports lisent ce même objet.
 2. Le PDF exporté est la référence : l'analyse ATS lit le texte extrait du PDF, pas l'écran.
 3. Modèles de CV conformes ATS : une colonne, lecture linéaire ; ni tableau, ni zone de texte, ni icône porteuse d'information ; rien dans en-têtes et pieds de page ; titres standards FR (Expérience professionnelle, Formation, Compétences, Langues, Certifications) et EN (Experience, Education, Skills, Languages, Certifications) ; un seul format de date ; corps 10 à 12 pt, jamais sous 10 pt ; photo optionnelle, désactivée par défaut en format anglo-saxon.
@@ -59,6 +65,7 @@ extension/           extension navigateur (Phase 6)
 8. Aucune clé API dans le code, les tests ou le dépôt.
 
 ## Protocole de travail
+
 1. Une seule phase à la fois. Jamais la suivante sans accord écrit du product owner.
 2. Début de phase : plan détaillé (fichiers, composants, tests, risques). Aucun code avant validation.
 3. Une branche par phase (`phase-0-fondations`, `phase-1-editeur`...), commits atomiques Conventional Commits, pull request en fin de phase.
@@ -71,7 +78,9 @@ extension/           extension navigateur (Phase 6)
 10. Avant d'installer une librairie : vérifier dernière version stable et compatibilité.
 
 ## Rapport de fin de phase (format imposé)
+
 Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette technique et limites ; test sur téléphone en 5 étapes maximum ; proposition pour la phase suivante.
 
 ## État
+
 Phase en cours : 0 (plan en attente de validation).
