@@ -130,6 +130,7 @@ interface ReglesSite {
   entreprise: string[];
   lieu: string[];
   description: string[];
+  suffixeTitre?: RegExp;
 }
 
 /**
@@ -173,6 +174,8 @@ export const SITES: ReglesSite[] = [
     entreprise: ['[data-testid="inlineHeader-companyName"]', '[data-company-name="true"]'],
     lieu: ['[data-testid="inlineHeader-companyLocation"]', '[data-testid="job-location"]'],
     description: ['#jobDescriptionText', '.jobsearch-jobDescriptionText'],
+    // Texte caché pour lecteurs d'écran, ajouté au titre par Indeed.
+    suffixeTitre: /\s*-\s*(job post|offre d'emploi)$/i,
   },
   {
     hote: /(^|\.)welcometothejungle\.com$/,
@@ -209,7 +212,7 @@ export function depuisSite(doc: Document, hote: string): Champs {
   const r = SITES.find((x) => x.hote.test(hote));
   if (!r) return VIDE;
   return {
-    titre: ligne(premier(doc, r.titre)),
+    titre: ligne(premier(doc, r.titre)).replace(r.suffixeTitre ?? /$^/, ''),
     entreprise: ligne(premier(doc, r.entreprise)),
     lieu: ligne(premier(doc, r.lieu)),
     description: premier(doc, r.description),

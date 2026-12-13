@@ -43,7 +43,7 @@ describe('capture d’offre : quatre sites et repli général', () => {
   it('Indeed : sélecteurs du site', () => {
     const o = extraireOffre(page('indeed'), 'https://fr.indeed.com/viewjob?jk=abc');
     expect(o).toMatchObject({
-      titre: 'Auditeur interne F/H - job post',
+      titre: 'Auditeur interne F/H',
       entreprise: 'Groupe Durand',
       lieu: '69003 Lyon',
       source: 'site',
@@ -92,7 +92,7 @@ describe('capture d’offre : quatre sites et repli général', () => {
     const o = extraireOffre(page('indeed'), 'https://fr.indeed.com/viewjob?jk=abc', sel);
     expect(o.source).toBe('selection');
     expect(o.description).toBe(sel.trim());
-    expect(o.titre).toBe('Auditeur interne F/H - job post');
+    expect(o.titre).toBe('Auditeur interne F/H');
   });
 
   it('page sans offre : description vide, pas de source', () => {
