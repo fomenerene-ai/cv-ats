@@ -181,3 +181,17 @@ Critères de sortie :
 - [x] La préparation d'entretien n'invente rien (API simulée + règle de vérité testée)
 
 Preuves : [verification-phase-7.md](verification-phase-7.md).
+
+## Phase 8 : fiabilité
+
+- Failles des dépendances : `glob` 15.0.3 imposé sous `workbox-build` ; mode hors ligne inchangé.
+- Lighthouse étendu à l'éditeur et à l'analyse, avec un CV de démonstration fictif.
+- Capture sur les vrais sites écartée de cette phase : les quatre sites bloquent les accès automatisés ; test manuel par l'utilisateur.
+
+Critères de sortie :
+
+- [x] `npm audit` : 0 faille
+- [x] Mode hors ligne prouvé (tests existants + liste des fichiers en cache identique)
+- [x] Seuils Lighthouse mobile tenus sur l'éditeur et l'analyse
+
+Preuves : [verification-phase-8.md](verification-phase-8.md).

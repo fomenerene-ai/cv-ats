@@ -29,7 +29,8 @@ extension/           Manifest V3 (Chrome, Edge) : src/extraire.ts (JSON-LD, sél
 docs/                roadmap, modèle de données, vérifications manuelles par phase
 public/              favicon, icons/, fonts/ (TTF libres réduits aux alphabets latins + licences OFL)
 scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices), build-extension.mjs,
-                     lighthouse.mjs + lighthouse-seuils.json (npm run lighthouse, après un build)
+                     lighthouse.mjs + lighthouse-seuils.json + lighthouse-demo.json (CV fictif importé
+                     avant la mesure ; npm run lighthouse, après un build)
 src/
   main.tsx           initialise i18n puis monte l'app
   app/               App (HashRouter, éditeur chargé à la demande), Layout, ecrans/, composants/
@@ -143,7 +144,16 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 - Phase 4 : fusionnée, déployée.
 - Phase 5 : fusionnée, déployée.
 - Phase 6 : fusionnée, déployée.
-- Phase 7 : livrée sur `phase-7-finition`, en attente de validation.
+- Phase 7 : fusionnée, déployée.
+- Phase 8 : livrée sur `phase-8-fiabilite`, en attente de validation.
+
+Conventions Phase 8 :
+
+- `overrides` de `package.json` : `glob` imposé sous `workbox-build`. À retirer quand `workbox-build` dépendra
+  d'une version corrigée ; vérifier alors `npm audit` et la liste des fichiers mis en cache.
+- Écran qui charge des données de façon asynchrone : réserver sa place ou le masquer jusqu'à la réponse
+  (Lighthouse mesure le décalage de mise en page).
+- `scripts/lighthouse-demo.json` : données fictives uniquement.
 
 Conventions Phase 7 :
 

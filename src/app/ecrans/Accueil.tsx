@@ -68,7 +68,17 @@ export function Accueil() {
           )}
         </div>
       </div>
-      <div className={vide ? '' : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'}>
+      {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
+          « aucun CV » à la liste sous les yeux de l'utilisateur. */}
+      <div
+        className={
+          cvs === undefined
+            ? 'invisible'
+            : vide
+              ? ''
+              : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'
+        }
+      >
         {!vide && (
           <section className="min-w-0" aria-labelledby="titre-liste">
             <h2 id="titre-liste" className="sr-only">

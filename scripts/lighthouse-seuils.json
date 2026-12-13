@@ -1,4 +1,9 @@
 {
-  "pages": { "accueil": "", "parametres": "#/parametres" },
+  "pages": {
+    "accueil": "",
+    "parametres": "#/parametres",
+    "editeur": "#/cv/cv_demo_lighthouse",
+    "analyse": "#/cv/cv_demo_lighthouse?onglet=analyse"
+  },
   "scores": { "performance": 90, "accessibility": 100, "best-practices": 95 }
 }
