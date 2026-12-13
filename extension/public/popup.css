@@ -62,3 +62,8 @@ textarea:focus-visible {
 .erreur {
   color: #b91c1c;
 }
+button.secondaire {
+  background: #fff;
+  color: #1e40af;
+  border: 1px solid #2552ce;
+}

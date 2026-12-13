@@ -1,7 +1,8 @@
 import { extraireOctets } from '../ats/navigateur';
 import { lignesDocx } from './docxTexte';
 
-export type ErreurLecture = 'format' | 'taille' | 'vide' | 'illisible';
+export type ErreurLecture =
+  'format' | 'taille' | 'vide' | 'illisible' | 'tailleArchive' | 'linkedin';
 
 export class ErreurImport extends Error {
   code: ErreurLecture;

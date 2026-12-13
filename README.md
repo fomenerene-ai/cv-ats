@@ -20,7 +20,8 @@ verbes d'action, repères de chiffres `[X %]`, résumé, correction, clichés, a
 (nouvelle version), traduction FR et EN, compétences par métier, mots-clés enrichis, coach CV.
 Chaque suggestion montre avant et après ; rien ne s'applique sans validation ; un chiffre absent
 du CV est remplacé par `[X]`. Sans clé, tout le reste fonctionne.
-Import d'un CV PDF ou Word (structuration locale, ou par l'IA avec vérification), export Word et texte brut,
+Import d'un CV PDF ou Word (structuration locale, ou par l'IA avec vérification) ou de l'archive de données
+LinkedIn (lue sur l'appareil, sans IA), export Word et texte brut,
 lien de partage sans serveur (CV compressé dans l'URL, photo exclue) avec QR code, modèles par secteur
 (finance, audit, contrôle de gestion).
 Suivi des candidatures : création depuis une offre collée, tableau par statut, PDF exact envoyé conservé,

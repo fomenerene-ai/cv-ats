@@ -19,14 +19,18 @@ function estHttp(u: string): boolean {
   }
 }
 
-const ligneSchema = z.tuple([
+const MAX_DIAGNOSTIC = 8000;
+const base = [
   z.literal(VERSION_FORMAT),
   champ(200),
   champ(200),
   champ(200),
   champ(50_000).refine((d) => d.trim().length > 0),
   champ(2000).refine((u) => u === '' || estHttp(u)),
-]);
+] as const;
+/** Le 7e élément, facultatif, est le diagnostic de capture. */
+const ligneSchema = z.union([z.tuple([...base]), z.tuple([...base, champ(MAX_DIAGNOSTIC)])]);
+const diagnosticSchema = z.tuple([z.literal(VERSION_FORMAT), champ(MAX_DIAGNOSTIC).min(1)]);
 
 export interface OffreRecue {
   titre: string;
@@ -34,16 +38,30 @@ export interface OffreRecue {
   lieu: string;
   description: string;
   url: string;
+  diagnostic?: string;
+}
+
+function lire(donnees: string): unknown {
+  const json = lz.decompressFromEncodedURIComponent(donnees);
+  return json ? JSON.parse(json) : null;
 }
 
 export function decoderOffre(donnees: string): OffreRecue | null {
   try {
-    const json = lz.decompressFromEncodedURIComponent(donnees);
-    if (!json) return null;
-    const r = ligneSchema.safeParse(JSON.parse(json));
+    const r = ligneSchema.safeParse(lire(donnees));
     if (!r.success) return null;
-    const [, titre, entreprise, lieu, description, url] = r.data;
-    return { titre, entreprise, lieu, description, url };
+    const [, titre, entreprise, lieu, description, url, diagnostic] = r.data;
+    return { titre, entreprise, lieu, description, url, ...(diagnostic ? { diagnostic } : {}) };
+  } catch {
+    return null;
+  }
+}
+
+/** Diagnostic seul, envoyé par le favori quand aucune offre n'a été trouvée. */
+export function decoderDiagnostic(donnees: string): string | null {
+  try {
+    const r = diagnosticSchema.safeParse(lire(donnees));
+    return r.success ? r.data[1] : null;
   } catch {
     return null;
   }

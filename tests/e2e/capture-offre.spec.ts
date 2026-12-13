@@ -109,3 +109,58 @@ function compter(page: Page, table: string) {
     table,
   );
 }
+
+test('l’offre reçue joint un diagnostic de capture à copier', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const lien = await capturer(page, baseURL ?? '');
+  await page.goto(lien);
+  await page.getByText('Un champ est faux ou vide ? Diagnostic de capture').click();
+  const rapport = page.getByTestId('diagnostic');
+  await expect(rapport).toContainText('Site : fr.indeed.com/viewjob');
+  await expect(rapport).toContainText(/titre : (jsonld|site)/);
+  await page.getByRole('button', { name: 'Copier le diagnostic' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Diagnostic copié' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('CV ATS diagnostic');
+});
+
+test('page sans offre : le favori propose d’ouvrir le diagnostic', async ({ page, baseURL }) => {
+  const favori = await readFile('dist/favori.js', 'utf8');
+  const vide = 'https://exemple.fr/accueil?session=secret';
+  await page.route(/^https:\/\/exemple\.fr\//, (r) =>
+    r.fulfill({ contentType: 'text/html', body: '<h1>Accueil</h1><p>Bienvenue.</p>' }),
+  );
+  await page.addInitScript(() => {
+    (window as unknown as { __ouvert: string[] }).__ouvert = [];
+    window.open = (u?: string | URL) => {
+      (window as unknown as { __ouvert: string[] }).__ouvert.push(String(u));
+      return {} as Window;
+    };
+  });
+  await page.goto(vide);
+  page.once('dialog', (d) => {
+    expect(d.type()).toBe('confirm');
+    expect(d.message()).toContain('aucune offre trouvée');
+    void d.accept();
+  });
+  await page.addScriptTag({ content: favori });
+  const ouvert = await page.evaluate(
+    () => (window as unknown as { __ouvert?: string[] }).__ouvert?.[0] ?? '',
+  );
+  expect(ouvert.startsWith(`${APP_PROD}#/diagnostic-capture/`)).toBe(true);
+
+  await page.goto(ouvert.replace(APP_PROD, baseURL ?? ''));
+  await expect(page.getByRole('heading', { name: 'Diagnostic de capture' })).toBeVisible();
+  const rapport = page.getByTestId('diagnostic');
+  await expect(rapport).toContainText('Site : exemple.fr/accueil');
+  await expect(rapport).toContainText('description : vide');
+  await expect(rapport).not.toContainText('secret');
+});
+
+test('diagnostic abîmé : message clair', async ({ page }) => {
+  await page.goto('./#/diagnostic-capture/abime');
+  await expect(page.getByRole('alert')).toContainText('illisible');
+});

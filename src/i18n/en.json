@@ -595,19 +595,23 @@
   },
   "import": {
     "titre": "Import a resume",
-    "lien": "Import a resume (PDF or Word)",
-    "aide": "Choose a resume in PDF or Word (.docx) format. The file is read on this device: nothing is sent unless you ask the AI to structure it.",
+    "lien": "Import a resume (PDF, Word or LinkedIn)",
+    "aide": "Choose a resume in PDF or Word (.docx) format, or your LinkedIn data archive (.zip). The file is read on this device: nothing is sent unless you ask the AI to structure it.",
+    "aideLinkedIn": "LinkedIn archive: on LinkedIn, Settings, Data privacy, “Get a copy of your data”. LinkedIn sends it by email. Only the profile, positions, education, skills, languages, certifications and projects are read.",
     "choisir": "Choose a file",
     "lecture": "Reading…",
     "erreur": {
-      "format": "Unsupported format: choose a PDF or a Word file (.docx).",
+      "format": "Unsupported format: choose a PDF, a Word file (.docx) or the LinkedIn archive (.zip).",
       "taille": "File too large (10 MB max).",
       "vide": "No readable text: this PDF is probably a scanned image. An ATS could not read it either.",
-      "illisible": "Unreadable or protected file."
+      "illisible": "Unreadable or protected file.",
+      "tailleArchive": "Archive too large (50 MB max).",
+      "linkedin": "This archive contains neither a LinkedIn profile nor positions (Profile.csv, Positions.csv)."
     },
     "methode": {
       "local": "Automatic split, no AI. Check each section before creating the resume.",
-      "ia": "Structured by AI: every value was looked up in your file."
+      "ia": "Structured by AI: every value was looked up in your file.",
+      "linkedin": "LinkedIn archive read without AI. Check each section before creating the resume."
     },
     "structurerIa": "Structure with AI",
     "signales": "Values missing from your file, removed:",
@@ -616,7 +620,9 @@
     "aucuneSection": "No section recognized. The resume will be created with contact details only; you can complete it in the editor.",
     "langueDetectee": "Detected language: {{langue}}.",
     "creer": "Create resume",
-    "nomParDefaut": "Imported resume"
+    "nomParDefaut": "Imported resume",
+    "fichiersLus": "Files read from the archive",
+    "nomLinkedIn": "LinkedIn resume"
   },
   "export": {
     "autres": "Other formats",
@@ -820,5 +826,13 @@
     "pdf": "Revision sheet as PDF",
     "titrePdf": "Interview preparation",
     "fichier": "Interview"
+  },
+  "diagnostic": {
+    "ecran": "Capture diagnostic",
+    "titre": "A field is wrong or empty? Capture diagnostic",
+    "aide": "This report describes the job ad page: where each field came from, which site markers were found, and at most 80 characters per field. It does not contain the full ad. Nothing is sent: copy it and pass it on if you wish, to fix capture on this site.",
+    "introuvable": "No job ad was found on the page. This report helps understand why.",
+    "copier": "Copy the diagnostic",
+    "copie": "Diagnostic copied"
   }
 }

@@ -1,10 +1,22 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import lz from 'lz-string';
+import { archive } from '../fixtures/linkedin';
 import { creerCv } from './outils';
 
 const OFFRE = lz.compressToEncodedURIComponent(
-  JSON.stringify([1, 'Contrôleur de gestion', 'Acme', 'Lyon', 'Budget, reporting, clôtures.', '']),
+  JSON.stringify([
+    1,
+    'Contrôleur de gestion',
+    'Acme',
+    'Lyon',
+    'Budget, reporting, clôtures.',
+    '',
+    'CV ATS diagnostic v1\nSite : exemple.fr/offre',
+  ]),
+);
+const DIAGNOSTIC = lz.compressToEncodedURIComponent(
+  JSON.stringify([1, 'CV ATS diagnostic v1\nSite : exemple.fr/offre\n\nRésultat :']),
 );
 
 /** Règles WCAG 2.1 A et AA. Échec sur toute violation grave ou critique. */
@@ -53,6 +65,7 @@ test('écrans principaux sans violation grave', async ({ page }) => {
     ['banque', './#/realisations'],
     ['offre reçue invalide', './#/import-offre/abime'],
     ['offre reçue', `./#/import-offre/${OFFRE}`],
+    ['diagnostic de capture', `./#/diagnostic-capture/${DIAGNOSTIC}`],
   ] as const) {
     await page.goto(route);
     await auditer(page, ecran);
@@ -62,4 +75,12 @@ test('écrans principaux sans violation grave', async ({ page }) => {
   await page.getByRole('button', { name: 'Créer la candidature' }).click();
   await expect(page.getByRole('heading', { name: /Contrôleur de gestion/ })).toBeVisible();
   await auditer(page, 'fiche candidature');
+  await page.goto('./#/importer');
+  await page.getByTestId('fichier-import').setInputFiles({
+    name: 'export.zip',
+    mimeType: 'application/zip',
+    buffer: Buffer.from(archive()),
+  });
+  await expect(page.getByTestId('import-section').first()).toBeVisible();
+  await auditer(page, 'import LinkedIn');
 });

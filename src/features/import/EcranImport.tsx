@@ -28,7 +28,7 @@ const ETIQUETTES = {
 
 interface Resultat {
   brut: CvBrut;
-  methode: 'local' | 'ia';
+  methode: 'local' | 'ia' | 'linkedin';
   signales: Signalement[];
 }
 
@@ -75,6 +75,16 @@ export function EcranImport() {
     setErreur(null);
     setLecture('encours');
     try {
+      if (f.name.toLowerCase().endsWith('.zip')) {
+        // Chargé à la demande : la lecture du ZIP ne pèse pas sur le premier affichage.
+        const { lireArchiveLinkedIn } = await import('./linkedin');
+        const r = await lireArchiveLinkedIn(f);
+        setLignes(r.lus);
+        setResultat({ brut: r.brut, methode: 'linkedin', signales: [] });
+        setExclues(new Set());
+        setNom(t('import.nomLinkedIn'));
+        return;
+      }
       const l = await lireFichier(f);
       setLignes(l);
       setResultat({ brut: structurerLocal(l), methode: 'local', signales: [] });
@@ -126,6 +136,7 @@ export function EcranImport() {
 
       <section className="surface space-y-3 p-5">
         <p className="text-sm text-slate-600">{t('import.aide')}</p>
+        <p className="text-sm text-slate-600">{t('import.aideLinkedIn')}</p>
         <label htmlFor={idFichier} className="action w-full cursor-pointer sm:w-auto">
           <Icone nom="importer" taille={18} />
           {lecture === 'encours' ? t('import.lecture') : t('import.choisir')}
@@ -133,7 +144,7 @@ export function EcranImport() {
         <input
           id={idFichier}
           type="file"
-          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          accept=".pdf,.docx,.zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip"
           className="sr-only"
           data-testid="fichier-import"
           onChange={(e) => void choisir(e.target.files?.[0])}
@@ -176,7 +187,7 @@ export function EcranImport() {
             )}
             <details>
               <summary className="cursor-pointer text-sm font-medium">
-                {t('import.texteLu')}
+                {t(resultat.methode === 'linkedin' ? 'import.fichiersLus' : 'import.texteLu')}
               </summary>
               <pre
                 className="mt-2 max-h-64 overflow-auto rounded-md bg-slate-50 p-3 text-xs whitespace-pre-wrap"
