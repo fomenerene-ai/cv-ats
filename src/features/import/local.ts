@@ -246,7 +246,7 @@ function datees(type: TypeSection, lignes: string[]): ElementBrut[] {
 }
 
 /** Langue du CV : titres de sections reconnus, puis mots courants. */
-function langueDe(trouves: (Langue | undefined)[], texte: string): Langue {
+export function langueDe(trouves: (Langue | undefined)[], texte: string): Langue {
   const fr = trouves.filter((l) => l === 'fr').length;
   const en = trouves.filter((l) => l === 'en').length;
   if (fr !== en) return fr > en ? 'fr' : 'en';

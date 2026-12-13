@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { archive } from '../fixtures/linkedin';
 import { creerCv } from './outils';
 import { activerIa, simulerApi } from './outilsIa';
 
@@ -121,4 +122,50 @@ test('import par l’IA : valeur absente du fichier retirée et signalée', asyn
   await expect(page.getByTestId('methode-import')).toContainText("Structuré par l'IA");
   await expect(page.getByTestId('alerte-import')).toContainText('Hausse du CA de 40 %');
   await expect(page.getByTestId('import-section')).not.toContainText('Hausse du CA');
+});
+
+test('import de l’archive LinkedIn sans IA : vérification puis nouveau CV', async ({ page }) => {
+  let appels = 0;
+  await page.route('https://api.anthropic.com/**', (r) => {
+    appels++;
+    return r.abort();
+  });
+  await importer(
+    page,
+    'Complete_LinkedInDataExport.zip',
+    Buffer.from(archive()),
+    'application/zip',
+  );
+
+  await expect(page.getByTestId('methode-import')).toContainText('Archive LinkedIn');
+  await expect(page.getByRole('button', { name: "Structurer avec l'IA" })).toHaveCount(0);
+  await expect(page.getByTestId('import-coordonnees')).toContainText('camille@exemple.fr');
+  const sections = page.getByTestId('import-section');
+  await expect(sections).toHaveCount(7);
+  await expect(sections.filter({ hasText: 'Expérience professionnelle' })).toContainText(
+    'Animation des rituels agiles',
+  );
+  await page.getByText("Fichiers lus dans l'archive").click();
+  await expect(page.getByTestId('texte-lu')).toContainText('Positions.csv');
+  await expect(page.getByTestId('texte-lu')).not.toContainText('messages.csv');
+  await page.getByRole('checkbox', { name: /^Projets/ }).uncheck();
+  await expect(page.getByLabel('Nom du CV')).toHaveValue('CV LinkedIn');
+  await page.getByRole('button', { name: 'Créer le CV' }).click();
+
+  await expect(page).toHaveURL(/#\/cv\//);
+  await expect(page.getByLabel('Nom complet')).toHaveValue('Camille Exemple');
+  await expect(page.getByLabel('Titre du poste visé')).toHaveValue('Cheffe de projet digital');
+  await expect(page.getByText('Site associatif')).toHaveCount(0);
+  expect(appels).toBe(0);
+});
+
+test('archive ZIP sans données LinkedIn : message clair', async ({ page }) => {
+  await importer(
+    page,
+    'autre.zip',
+    Buffer.from(archive({ 'notes.txt': 'rien' })),
+    'application/zip',
+  );
+  await expect(page.getByTestId('erreur-import')).toContainText('ni profil ni postes');
+  await expect(page.getByTestId('import-section')).toHaveCount(0);
 });

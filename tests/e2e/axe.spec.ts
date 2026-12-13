@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import lz from 'lz-string';
+import { archive } from '../fixtures/linkedin';
 import { creerCv } from './outils';
 
 const OFFRE = lz.compressToEncodedURIComponent(
@@ -62,4 +63,12 @@ test('écrans principaux sans violation grave', async ({ page }) => {
   await page.getByRole('button', { name: 'Créer la candidature' }).click();
   await expect(page.getByRole('heading', { name: /Contrôleur de gestion/ })).toBeVisible();
   await auditer(page, 'fiche candidature');
+  await page.goto('./#/importer');
+  await page.getByTestId('fichier-import').setInputFiles({
+    name: 'export.zip',
+    mimeType: 'application/zip',
+    buffer: Buffer.from(archive()),
+  });
+  await expect(page.getByTestId('import-section').first()).toBeVisible();
+  await auditer(page, 'import LinkedIn');
 });
