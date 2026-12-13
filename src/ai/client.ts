@@ -120,3 +120,57 @@ export async function demanderJson<S extends z.ZodType>(
     throw traduireErreur(e);
   }
 }
+
+export interface MessageChat {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+/** Conversation en flux : le texte arrive morceau par morceau via `surTexte`. */
+export async function discuter(d: {
+  cle: string;
+  modele: IdModele;
+  effort: 'low' | 'medium' | 'high';
+  systeme: string;
+  messages: MessageChat[];
+  surTexte: (morceau: string) => void;
+  signal?: AbortSignal;
+}): Promise<{ texte: string; conso: Consommation }> {
+  const client = creerClient(d.cle);
+  const repli = MODELES[d.modele].repli;
+  try {
+    const flux = client.beta.messages.stream(
+      {
+        model: d.modele,
+        max_tokens: 8000,
+        system: d.systeme,
+        messages: d.messages,
+        output_config: { effort: d.effort },
+        ...(repli
+          ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
+          : {}),
+      },
+      { signal: d.signal },
+    );
+    flux.on('text', (t) => d.surTexte(t));
+    const r = await flux.finalMessage();
+    if (r.stop_reason === 'refusal') throw new ErreurIa('refus');
+    const texte = r.content
+      .map((b) => (b.type === 'text' ? b.text : ''))
+      .join('')
+      .trim();
+    return {
+      texte,
+      conso: {
+        modele: d.modele,
+        entree:
+          r.usage.input_tokens +
+          (r.usage.cache_read_input_tokens ?? 0) +
+          (r.usage.cache_creation_input_tokens ?? 0),
+        sortie: r.usage.output_tokens,
+      },
+    };
+  } catch (e) {
+    throw traduireErreur(e);
+  }
+}
