@@ -34,6 +34,8 @@ export const formatSchema = z.object({
   formatDate: z.enum(['MM/AAAA', 'mois AAAA', 'AAAA']),
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   photo: z.boolean(),
+  /** Resserre automatiquement la mise en page pour tenir sur une page. */
+  unePage: z.boolean().default(true),
 });
 
 export const coordonneesSchema = z.object({

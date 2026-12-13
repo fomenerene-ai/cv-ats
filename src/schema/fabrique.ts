@@ -19,6 +19,7 @@ export function formatParDefaut(langue: Langue): FormatCv {
     formatDate: fr ? 'MM/AAAA' : 'mois AAAA',
     accent: ACCENT_DEFAUT,
     photo: false,
+    unePage: true,
   };
 }
 
