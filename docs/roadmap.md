@@ -195,3 +195,19 @@ Critères de sortie :
 - [x] Seuils Lighthouse mobile tenus sur l'éditeur et l'analyse
 
 Preuves : [verification-phase-8.md](verification-phase-8.md).
+
+## Phase 9 : import LinkedIn, diagnostic de capture
+
+- Import de l'archive « Obtenir une copie de vos données » de LinkedIn, sans IA, puis vérification par section.
+- Diagnostic de capture à copier, dans l'extension, le favori et l'écran « Offre reçue ».
+- Correctifs de capture sur les vrais sites (lot B2) : phase 9 bis, après le test de l'utilisateur.
+
+Critères de sortie :
+
+- [x] Archive fictive : chaque fichier va dans la bonne section (tests unitaires)
+- [x] Archive sans profil ni postes, trop lourde ou illisible : erreur, rien n'est créé
+- [x] Import ZIP à 390 px : vérification, CV créé, aucun appel à l'IA (E2E)
+- [x] Diagnostic : source de chaque champ, 80 caractères au plus par champ, sans paramètres d'adresse
+- [x] Nouveaux écrans sans violation axe grave
+
+Preuves : [verification-phase-9.md](verification-phase-9.md).

@@ -145,7 +145,19 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 - Phase 5 : fusionnée, déployée.
 - Phase 6 : fusionnée, déployée.
 - Phase 7 : fusionnée, déployée.
-- Phase 8 : livrée sur `phase-8-fiabilite`, en attente de validation.
+- Phase 8 : fusionnée, déployée.
+- Phase 9 : livrée sur `phase-9-linkedin-capture`, en attente de validation. Lot B2 (correctifs de capture
+  sur les vrais sites) en phase 9 bis, après le test de l'utilisateur et ses diagnostics.
+
+Conventions Phase 9 :
+
+- Import LinkedIn : `src/features/import/linkedin.ts`. Seuls les CSV du profil sont décompressés (liste
+  `FICHIERS`) ; messages et relations jamais. Colonnes lues sans casse, colonne absente = champ vide.
+  Archives de test générées par `tests/fixtures/linkedin.ts`, données fictives uniquement.
+- Diagnostic de capture : `extension/src/diagnostic.ts`. Jamais l'offre complète (80 caractères par champ),
+  jamais les paramètres de l'adresse. Il ne part que dans le lien vers l'app ; l'utilisateur choisit de le copier.
+- Lien d'offre : 7e élément facultatif (diagnostic) ajouté sans changer `VERSION_FORMAT` : les anciens liens
+  restent lisibles. Un changement non rétrocompatible impose toujours d'incrémenter la version.
 
 Conventions Phase 8 :
 
