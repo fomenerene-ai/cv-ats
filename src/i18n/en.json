@@ -1,5 +1,6 @@
 {
   "app": {
+    "local": "Resumes saved on this device",
     "nom": "CV ATS",
     "slogan": "Resumes that applicant tracking systems can read",
     "accueil": "My resumes",
@@ -8,12 +9,19 @@
     "horsLigne": "Offline: your data remains available."
   },
   "accueil": {
+    "ouvrirCourt": "Open",
+    "contenu": "Write your resume",
+    "contenuAide": "Fill in each section at your own pace. Changes are saved automatically.",
+    "analyse": "Compare with a job posting",
+    "analyseAide": "Paste a job posting to find missing keywords and areas to improve.",
+    "telecharger": "Export as PDF",
+    "telechargerAide": "Check your layout and the text that recruiting software reads.",
     "nouveau": "New resume",
     "nomCv": "Resume name",
     "nomParDefaut": "My resume",
     "langueCv": "Resume language",
     "creer": "Create",
-    "vide": "No resume yet. Create the first one above.",
+    "vide": "Name your first resume and choose its language. You can customize it in the editor.",
     "liste": "Resume list",
     "majLe": "Updated {{date}}",
     "ouvrir": "Open {{nom}}",
@@ -61,6 +69,10 @@
     "fermer": "Close"
   },
   "ed": {
+    "reduire": "Zoom out",
+    "agrandir": "Zoom in",
+    "reinitialiser": "Zoom {{zoom}}%. Fit to panel",
+    "zoom": "{{zoom}}%",
     "onglets": "Editor sections",
     "onglet": {
       "contenu": "Content",
@@ -216,6 +228,7 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "detail": "Score breakdown",
     "titre": "ATS analysis",
     "intro": "Analysis of the exported PDF, as recruiting software reads it. Computed locally, no AI.",
     "calcul": "Analysing…",
@@ -443,6 +456,7 @@
     }
   },
   "ia": {
+    "quitter": "Dismiss dialog",
     "encours": "Thinking…",
     "annuler": "Cancel",
     "appliquer": "Apply",
@@ -457,7 +471,7 @@
     "rappelVerite": "Review before applying: the AI rewrites, it does not know your career better than you.",
     "allerParametres": "Add a key",
     "indispo": {
-      "sansCle": "AI feature disabled: no API key saved.",
+      "sansCle": "AI disabled: API key required.",
       "horsLigne": "AI feature unavailable offline."
     },
     "consentement": {
@@ -479,6 +493,8 @@
       "inconnu": "Unexpected error. Try again."
     },
     "reglages": {
+      "exemple": "sk-ant-…",
+      "tarif": "Per million tokens: {{entree}} input and {{sortie}} output.",
       "titre": "Artificial intelligence (Claude API)",
       "aide": "Optional. Without a key the whole app works; only features marked ✦ are disabled.",
       "cle": "Anthropic API key",

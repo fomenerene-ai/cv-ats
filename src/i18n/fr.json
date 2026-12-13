@@ -1,24 +1,32 @@
 {
   "app": {
+    "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",
     "slogan": "Des CV lisibles par les logiciels de recrutement",
     "accueil": "Mes CV",
     "parametres": "Paramètres",
     "navigation": "Navigation principale",
-    "horsLigne": "Hors ligne : vos données restent disponibles."
+    "horsLigne": "Hors ligne : vos données restent disponibles."
   },
   "accueil": {
+    "ouvrirCourt": "Ouvrir",
+    "contenu": "Rédigez votre CV",
+    "contenuAide": "Complétez les rubriques à votre rythme. Les modifications sont enregistrées automatiquement.",
+    "analyse": "Comparez avec une offre",
+    "analyseAide": "Collez une offre pour repérer les mots-clés manquants et les points à corriger.",
+    "telecharger": "Exportez en PDF",
+    "telechargerAide": "Vérifiez la mise en page et le texte lu par les logiciels de recrutement.",
     "nouveau": "Nouveau CV",
     "nomCv": "Nom du CV",
     "nomParDefaut": "Mon CV",
     "langueCv": "Langue du CV",
     "creer": "Créer",
-    "vide": "Aucun CV pour l'instant. Créez le premier ci-dessus.",
+    "vide": "Donnez un nom à votre premier CV et choisissez sa langue. Vous pourrez ensuite le personnaliser.",
     "liste": "Liste des CV",
     "majLe": "Modifié le {{date}}",
     "ouvrir": "Ouvrir {{nom}}",
     "supprimer": "Supprimer",
-    "confirmerSuppression": "Supprimer « {{nom}} » ? Cette action est définitive.",
+    "confirmerSuppression": "Supprimer « {{nom}} » ? Cette action est définitive.",
     "actions": "Actions pour {{nom}}",
     "actionsCourt": "Actions",
     "renommer": "Renommer",
@@ -32,7 +40,7 @@
     "etat": {
       "enregistre": "Enregistré",
       "en_attente": "Enregistrement…",
-      "erreur": "Erreur d'enregistrement : {{message}}"
+      "erreur": "Erreur d'enregistrement : {{message}}"
     }
   },
   "langues": {
@@ -45,11 +53,11 @@
     "sauvegardeAide": "Exportez régulièrement vos données. Le fichier contient tous vos CV, offres, candidatures et réglages.",
     "exporter": "Exporter en JSON",
     "importer": "Importer un fichier JSON",
-    "confirmerImport": "L'import remplace toutes les données actuelles. Continuer ?",
+    "confirmerImport": "L'import remplace toutes les données actuelles. Continuer ?",
     "importOk": "Import réussi : {{cvs}} CV restauré(s).",
-    "importErreur": "Fichier refusé : {{message}}",
+    "importErreur": "Fichier refusé : {{message}}",
     "stockage": "Stockage",
-    "persistant": "Stockage persistant accordé : le navigateur ne purgera pas vos données.",
+    "persistant": "Stockage persistant accordé : le navigateur ne purgera pas vos données.",
     "nonPersistant": "Stockage non garanti. Installez l'app sur l'écran d'accueil et exportez vos données régulièrement.",
     "version": "Version {{version}}"
   },
@@ -61,6 +69,10 @@
     "fermer": "Fermer"
   },
   "ed": {
+    "reduire": "Réduire le zoom",
+    "agrandir": "Agrandir le document",
+    "reinitialiser": "Zoom à {{zoom}} %. Rétablir la largeur du panneau",
+    "zoom": "{{zoom}} %",
     "onglets": "Sections de l'éditeur",
     "onglet": {
       "contenu": "Contenu",
@@ -114,9 +126,9 @@
     "dupliquerCourt": "Dupliquer",
     "supprimer": "Supprimer {{nom}}",
     "supprimerCourt": "Supprimer",
-    "confirmerSuppression": "Supprimer « {{nom}} » ?",
+    "confirmerSuppression": "Supprimer « {{nom}} » ?",
     "profil": "Résumé du profil",
-    "profilAide": "3 à 4 lignes : métier, années d'expérience, points forts.",
+    "profilAide": "3 à 4 lignes : métier, années d'expérience, points forts.",
     "ajouterProfil": "Ajouter un résumé",
     "ajouterExperience": "Ajouter une expérience",
     "poste": "Intitulé du poste",
@@ -129,7 +141,7 @@
     "details": "Détails (mention, spécialité, mémoire)",
     "ajouterGroupe": "Ajouter un groupe de compétences",
     "categorie": "Catégorie (facultatif)",
-    "categorieAide": "Exemple : Outils, Finance, Gestion de projet.",
+    "categorieAide": "Exemple : Outils, Finance, Gestion de projet.",
     "competences": "Compétences",
     "suggestions": "Suggestions par métier",
     "choisirMetier": "Choisir un métier",
@@ -137,7 +149,7 @@
     "ajouterLangue": "Ajouter une langue",
     "langue": "Langue",
     "niveau": "Niveau",
-    "niveauAide": "Exemple : C1, courant, langue maternelle.",
+    "niveauAide": "Exemple : C1, courant, langue maternelle.",
     "ajouterCertification": "Ajouter une certification",
     "nomCertification": "Certification",
     "organisme": "Organisme",
@@ -156,7 +168,7 @@
     "afficher": "Afficher",
     "masquee": "(masquée)",
     "titreSection": "Titre de la section",
-    "titreNonStandard": "Titre non standard : les ATS reconnaissent mieux « {{standard}} ».",
+    "titreNonStandard": "Titre non standard : les ATS reconnaissent mieux « {{standard}} ».",
     "retablir": "Rétablir",
     "supprimerSection": "Supprimer cette section",
     "ajouterSection": "Ajouter une section personnalisée",
@@ -180,7 +192,7 @@
     "convention": "Conventions",
     "conventionFr": "Françaises",
     "conventionEn": "Anglo-saxonnes",
-    "conventionAide": "Anglo-saxonnes : format Letter, pas de photo, dates en toutes lettres.",
+    "conventionAide": "Anglo-saxonnes : format Letter, pas de photo, dates en toutes lettres.",
     "page": "Format de page",
     "formatDate": "Format des dates",
     "formatDateAide": "Un seul format pour tout le CV.",
@@ -204,11 +216,11 @@
     "unePageAide": "Réduit l'espacement, puis l'interligne, puis la taille du texte, jamais sous 10 pt.",
     "photo": "Photo",
     "photoAide": "Facultative. Placée à côté du nom, hors du texte.",
-    "photoEn": "Déconseillée en conventions anglo-saxonnes : désactivée."
+    "photoEn": "Déconseillée en conventions anglo-saxonnes : désactivée."
   },
   "apercu": {
     "calcul": "Mise à jour de l'aperçu…",
-    "erreur": "Aperçu impossible : {{message}}",
+    "erreur": "Aperçu impossible : {{message}}",
     "pages_one": "{{count}} page",
     "pages_other": "{{count}} pages",
     "ajuste": "resserré pour tenir sur une page (texte {{taille}} pt au lieu de {{demandee}} pt)",
@@ -216,10 +228,11 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "detail": "Détail du score",
     "titre": "Analyse ATS",
     "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",
     "calcul": "Analyse en cours…",
-    "erreur": "Analyse impossible : {{message}}",
+    "erreur": "Analyse impossible : {{message}}",
     "score": "Score ATS",
     "sur100": "sur 100",
     "sansOffre": "Sans offre, le score porte sur la structure, la qualité et la complétude. Collez une offre pour mesurer la correspondance.",
@@ -240,7 +253,7 @@
     "rapportAide": "Touchez un point pour aller au champ concerné.",
     "allerAuChamp": "Corriger",
     "retourRapport": "Retour au rapport",
-    "dans": "Dans : {{lieu}}",
+    "dans": "Dans : {{lieu}}",
     "lieu": {
       "coordonnees": "Coordonnées",
       "format": "Mise en forme"
@@ -265,14 +278,14 @@
       "aide": "Texte brut extrait du PDF, dans l'ordre de lecture. Vérifiez que rien ne manque et que l'ordre est logique.",
       "pages": "{{n}} page(s)",
       "mots": "{{n}} mots",
-      "polices": "Polices : {{liste}}",
-      "poids": "Fichier : {{n}} Ko",
+      "polices": "Polices : {{liste}}",
+      "poids": "Fichier : {{n}} Ko",
       "copier": "Copier le texte",
       "copie": "Texte copié"
     },
     "profils": {
       "titre": "Profils ATS",
-      "estimation": "Estimation. Aucun ATS réel n'est interrogé : chaque règle vient d'une documentation publique, citée ci-dessous. Les éditeurs ne publient pas leurs algorithmes.",
+      "estimation": "Estimation. Aucun ATS réel n'est interrogé : chaque règle vient d'une documentation publique, citée ci-dessous. Les éditeurs ne publient pas leurs algorithmes.",
       "conformite": "{{n}} % des règles respectées",
       "ok": "Respecté",
       "ko": "Non respecté",
@@ -283,7 +296,7 @@
       "regles": {
         "sans-images": "Pas d'image ni de style à base d'images.",
         "texte-lisible": "Texte sélectionnable, sans caractère illisible.",
-        "workday-competences-langues": "Workday ne remplit pas automatiquement les compétences et les langues : prévoyez de les ressaisir dans le formulaire.",
+        "workday-competences-langues": "Workday ne remplit pas automatiquement les compétences et les langues : prévoyez de les ressaisir dans le formulaire.",
         "une-colonne": "Une seule colonne, ordre de lecture linéaire.",
         "sans-tableaux": "Pas de tableau.",
         "sans-entete-pied": "Rien dans l'en-tête ni le pied de page, coordonnées comprises.",
@@ -314,7 +327,7 @@
       },
       "caracteres-illisibles": {
         "titre": "{{n}} caractère(s) illisible(s)",
-        "conseil": "Retirez les symboles spéciaux ou icônes : l'ATS les remplace par des caractères vides."
+        "conseil": "Retirez les symboles spéciaux ou icônes : l'ATS les remplace par des caractères vides."
       },
       "colonnes": {
         "titre": "Mise en page en colonnes détectée",
@@ -322,7 +335,7 @@
       },
       "tableaux": {
         "titre": "Tableaux ou cadres détectés",
-        "conseil": "{{n}} tracés graphiques. Les ATS lisent mal les tableaux : gardez un modèle simple."
+        "conseil": "{{n}} tracés graphiques. Les ATS lisent mal les tableaux : gardez un modèle simple."
       },
       "images": {
         "titre": "{{n}} image(s) dans le PDF",
@@ -334,11 +347,11 @@
       },
       "entete-pied": {
         "titre": "Texte en en-tête ou pied de page",
-        "conseil": "« {{exemple}} » : beaucoup d'ATS ignorent ces zones. Augmentez la marge ou déplacez ce texte."
+        "conseil": "« {{exemple}} » : beaucoup d'ATS ignorent ces zones. Augmentez la marge ou déplacez ce texte."
       },
       "dates-heterogenes": {
         "titre": "Plusieurs formats de date",
-        "conseil": "Formats trouvés : {{formats}}. Gardez un seul format, y compris dans les textes libres."
+        "conseil": "Formats trouvés : {{formats}}. Gardez un seul format, y compris dans les textes libres."
       },
       "pages-trop": {
         "titre": "CV de {{n}} pages",
@@ -354,18 +367,18 @@
       },
       "police-petite": {
         "titre": "Texte en {{taille}} pt",
-        "conseil": "Jamais moins de 10 pt : augmentez la taille du texte."
+        "conseil": "Jamais moins de 10 pt : augmentez la taille du texte."
       },
       "cv-court": {
-        "titre": "CV court : {{n}} mots",
+        "titre": "CV court : {{n}} mots",
         "conseil": "Moins de {{min}} mots laisse peu de matière à l'ATS. Détaillez vos expériences avec des faits réels."
       },
       "cv-long": {
-        "titre": "CV long : {{n}} mots",
+        "titre": "CV long : {{n}} mots",
         "conseil": "Au-delà de {{max}} mots, le recruteur survole. Gardez l'essentiel."
       },
       "titre-non-standard": {
-        "titre": "Titre non standard : « {{titre}} »",
+        "titre": "Titre non standard : « {{titre}} »",
         "conseil": "Les ATS reconnaissent « {{standard}} »."
       },
       "section-masquee": {
@@ -378,7 +391,7 @@
       },
       "puce-sans-verbe": {
         "titre": "Puce sans verbe d'action",
-        "conseil": "« {{debut}}… » : commencez par un verbe d'action (piloter, réduire, créer…)."
+        "conseil": "« {{debut}}… » : commencez par un verbe d'action (piloter, réduire, créer…)."
       },
       "puce-longue": {
         "titre": "Puce de {{n}} caractères",
@@ -386,38 +399,38 @@
       },
       "puces-peu-chiffrees": {
         "titre": "{{part}} % de puces chiffrées",
-        "conseil": "Visez au moins {{min}} %. Ajoutez des résultats réels ; à défaut, notez [X %] et complétez plus tard."
+        "conseil": "Visez au moins {{min}} %. Ajoutez des résultats réels ; à défaut, notez [X %] et complétez plus tard."
       },
       "verbe-repete": {
         "titre": "« {{verbe}} » répété {{n}} fois",
         "conseil": "Variez les verbes d'action."
       },
       "profil-court": {
-        "titre": "Profil court : {{n}} caractères",
-        "conseil": "Deux ou trois phrases ({{min}} caractères minimum) : métier, expérience, points forts."
+        "titre": "Profil court : {{n}} caractères",
+        "conseil": "Deux ou trois phrases ({{min}} caractères minimum) : métier, expérience, points forts."
       },
       "pronoms": {
         "titre": "Pronoms personnels",
-        "conseil": "Un CV s'écrit sans « je » : commencez directement par le verbe."
+        "conseil": "Un CV s'écrit sans « je » : commencez directement par le verbe."
       },
       "symboles": {
         "titre": "Émoji ou symbole décoratif",
         "conseil": "Les ATS les lisent mal. Remplacez-les par du texte."
       },
       "coordonnee-manquante": {
-        "titre": "Coordonnée manquante : {{libelle}}",
+        "titre": "Coordonnée manquante : {{libelle}}",
         "conseil": "Indispensable pour qu'un recruteur vous contacte."
       },
       "email-invalide": {
         "titre": "E-mail invalide",
-        "conseil": "Vérifiez l'adresse : format attendu nom@domaine.fr."
+        "conseil": "Vérifiez l'adresse : format attendu nom@domaine.fr."
       },
       "tel-invalide": {
         "titre": "Téléphone à vérifier",
         "conseil": "Chiffres uniquement, avec l'indicatif si besoin (+33 6 …)."
       },
       "champ-vide": {
-        "titre": "Champ vide : {{libelle}}",
+        "titre": "Champ vide : {{libelle}}",
         "conseil": "L'ATS a besoin de cette information pour classer l'élément."
       },
       "date-manquante": {
@@ -426,7 +439,7 @@
       },
       "experience-sans-puce": {
         "titre": "Expérience sans réalisation",
-        "conseil": "Ajoutez deux à quatre puces : missions et résultats réels."
+        "conseil": "Ajoutez deux à quatre puces : missions et résultats réels."
       },
       "competences-peu": {
         "titre": "{{n}} compétence(s) seulement",
@@ -434,15 +447,16 @@
       },
       "mots-cles-manquants": {
         "titre": "{{n}} mot(s)-clé(s) de l'offre absents",
-        "conseil": "Absents : {{liste}}. Ajoutez seulement ceux qui décrivent votre expérience réelle."
+        "conseil": "Absents : {{liste}}. Ajoutez seulement ceux qui décrivent votre expérience réelle."
       },
       "sur-optimisation": {
         "titre": "« {{mot}} » répété {{n}} fois",
-        "conseil": "Densité de {{densite}} % : la répétition paraît artificielle. Allégez."
+        "conseil": "Densité de {{densite}} % : la répétition paraît artificielle. Allégez."
       }
     }
   },
   "ia": {
+    "quitter": "Quitter la fenêtre",
     "encours": "Réflexion…",
     "annuler": "Annuler",
     "appliquer": "Appliquer",
@@ -457,7 +471,7 @@
     "rappelVerite": "Relisez avant d'appliquer : l'IA reformule, elle ne connaît pas votre parcours mieux que vous.",
     "allerParametres": "Ajouter une clé",
     "indispo": {
-      "sansCle": "Fonction IA désactivée : aucune clé API enregistrée.",
+      "sansCle": "IA désactivée : clé API requise.",
       "horsLigne": "Fonction IA indisponible hors ligne."
     },
     "consentement": {
@@ -479,8 +493,10 @@
       "inconnu": "Erreur inattendue. Réessayez."
     },
     "reglages": {
+      "exemple": "sk-ant-…",
+      "tarif": "Par million de tokens : {{entree}} en entrée et {{sortie}} en sortie.",
       "titre": "Intelligence artificielle (API Claude)",
-      "aide": "Facultatif. Sans clé, toute l'app fonctionne ; seules les fonctions marquées ✦ sont grisées.",
+      "aide": "Facultatif. Sans clé, toute l'app fonctionne ; seules les fonctions marquées ✦ sont grisées.",
       "cle": "Clé API Anthropic",
       "cleAide": "Créez une clé dédiée à cette app dans la Console Anthropic et fixez-y un plafond de dépenses. La clé reste sur cet appareil : jamais dans les sauvegardes JSON, jamais ailleurs que vers api.anthropic.com.",
       "enregistrer": "Enregistrer la clé",
@@ -542,15 +558,15 @@
     },
     "encoursLong": "L'IA travaille. Cela peut prendre jusqu'à une minute.",
     "rienAChanger": "L'IA ne propose aucun changement.",
-    "garder": "Garder : {{bloc}}",
+    "garder": "Garder : {{bloc}}",
     "traduireVers": "Traduire en {{langue}}",
     "creerTraduit": "Créer le CV traduit",
     "adapter": "Adapter le CV à cette offre",
     "creerVersion": "Créer la version adaptée",
     "versionAdaptee": "version adaptée",
-    "competencesAvertissement": "Ce sont des pistes. Cochez seulement les compétences que vous maîtrisez réellement : un recruteur peut les vérifier en entretien.",
+    "competencesAvertissement": "Ce sont des pistes. Cochez seulement les compétences que vous maîtrisez réellement : un recruteur peut les vérifier en entretien.",
     "utiliserMotsCles": "Utiliser les {{n}} mots-clés enrichis par l'IA pour l'analyse",
-    "motsClesAide": "Avant : extraction automatique. Après : mots-clés de l'IA avec synonymes et compétences implicites. Appliquer les enregistre avec l'offre ; une case permet ensuite de revenir à l'extraction automatique.",
+    "motsClesAide": "Avant : extraction automatique. Après : mots-clés de l'IA avec synonymes et compétences implicites. Appliquer les enregistre avec l'offre ; une case permet ensuite de revenir à l'extraction automatique.",
     "importance": {
       "haute": "exigé",
       "moyenne": "souhaité",

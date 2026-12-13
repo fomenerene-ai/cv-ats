@@ -89,7 +89,12 @@ export function Coach({ cv }: { cv: Cv }) {
 
   return (
     <>
-      <BoutonIa libelle={t('ia.fonction.coach')} onLancer={() => setOuvert(true)} />
+      <BoutonIa
+        expliquer={false}
+        aideCommune="aide-ia-editeur"
+        libelle={t('ia.fonction.coach')}
+        onLancer={() => setOuvert(true)}
+      />
       {ouvert && (
         <Dialogue
           titre={t('ia.fonction.coach')}

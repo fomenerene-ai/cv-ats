@@ -1,3 +1,7 @@
+import { CadreApercu } from './CadreApercu';
+import { AideIa } from '../ia/AideIa';
+import { Icone } from '../../app/composants/Icone';
+import type { KeyboardEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +27,24 @@ import { Coach } from '../ia/Coach';
 
 type Onglet = 'contenu' | 'format' | 'apercu' | 'analyse';
 type Volet = 'apercu' | 'analyse';
+
+function naviguer(e: KeyboardEvent<HTMLDivElement>) {
+  const boutons = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const index = boutons.indexOf(e.target as HTMLButtonElement);
+  if (index < 0) return;
+  const n = boutons.length;
+  const destination: Record<string, number> = {
+    ArrowRight: (index + 1) % n,
+    ArrowLeft: (index + n - 1) % n,
+    Home: 0,
+    End: n - 1,
+  };
+  const prochain = boutons[destination[e.key] ?? -1];
+  if (!prochain) return;
+  e.preventDefault();
+  prochain.focus();
+  prochain.click();
+}
 
 export function EcranEditeur() {
   const { id = '' } = useParams();
@@ -103,31 +125,51 @@ export function EcranEditeur() {
       onAller={allerAuChamp}
     />
   );
-  const classeOnglet = (o: Onglet) =>
-    `flex-1 border-b-2 px-3 py-2 text-sm font-medium ${
-      ongletActif === o ? 'border-accent text-accent' : 'border-transparent text-slate-600'
-    }`;
-
+  const classeOnglet =
+    'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-xs leading-tight font-semibold text-slate-600 hover:bg-slate-50 aria-selected:bg-accent-light aria-selected:text-accent lg:flex-row lg:gap-2 lg:text-sm';
+  const retourVisible = retour && !large && ongletActif !== 'analyse';
   return (
-    <div className="mx-auto max-w-7xl px-4 py-4">
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Link to="/" className="text-sm text-accent underline">
-          {t('fiche.retour')}
-        </Link>
-        <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{cv.nom}</h1>
-        <p role="status" aria-live="polite" className="text-sm text-slate-600" data-testid="etat">
-          {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
-        </p>
-        <TraductionCv cv={cv} />
-        <Coach cv={cv} />
-        <button
-          type="button"
-          className={boutonPrincipal}
-          disabled={export_ === 'encours'}
-          onClick={() => void exporter()}
-        >
-          {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
-        </button>
+    <div
+      data-retour={retourVisible}
+      className="editeur mx-auto max-w-7xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-7 lg:pb-6"
+    >
+      <div className="mb-4 pt-2 lg:mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
+          <Link to="/" className="gap-2 text-sm font-medium text-slate-600 hover:text-accent">
+            <Icone nom="retour" taille={16} />
+            {t('fiche.retour')}
+          </Link>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`flex items-center gap-1.5 text-[13px] font-medium ${etat === 'erreur' ? 'text-red-700' : etat === 'enregistre' ? 'text-teal-800' : 'text-accent'}`}
+            data-testid="etat"
+          >
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-current" />
+            {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
+          </p>
+        </div>
+        <div className="grid items-center gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
+          <h1 className="min-w-0 text-[23px] leading-tight font-bold tracking-tight lg:text-[28px]">
+            {cv.nom}
+          </h1>
+          <button
+            type="button"
+            className={`${boutonPrincipal} lg:col-start-3 lg:row-start-1`}
+            disabled={export_ === 'encours'}
+            onClick={() => void exporter()}
+          >
+            <Icone nom="telecharger" taille={18} />
+            {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
+          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2 lg:col-start-2 lg:row-start-1">
+            <TraductionCv cv={cv} />
+            <Coach cv={cv} />
+          </div>
+        </div>
+        <div className="flex justify-center lg:justify-end">
+          <AideIa id="aide-ia-editeur" />
+        </div>
         {export_ === 'erreur' && (
           <p className="w-full text-sm text-red-700">{t('ed.exportErreur')}</p>
         )}
@@ -135,7 +177,12 @@ export function EcranEditeur() {
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6">
         <div className="min-w-0">
-          <div role="tablist" aria-label={t('ed.onglets')} className="mb-4 flex bg-white">
+          <div
+            role="tablist"
+            aria-label={t('ed.onglets')}
+            onKeyDown={naviguer}
+            className="onglets fixed inset-x-0 bottom-0 z-30 flex items-stretch gap-1 border-t border-slate-200 bg-white px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] lg:sticky lg:top-2 lg:mb-4 lg:rounded-2xl lg:border lg:p-1"
+          >
             {ONGLETS.map((o) => (
               <button
                 key={o}
@@ -144,13 +191,18 @@ export function EcranEditeur() {
                 id={`onglet-${o}`}
                 aria-selected={ongletActif === o}
                 aria-controls={`panneau-${o}`}
-                className={classeOnglet(o)}
+                tabIndex={ongletActif === o ? 0 : -1}
+                className={classeOnglet}
                 onClick={() => {
                   setOnglet(o);
+                  if (!large && o !== ongletActif) window.scrollTo(0, 0);
                   setRetour(false);
                 }}
               >
-                {t(`ed.onglet.${o}`)}
+                <Icone nom={o} />
+                <span className="flex min-h-[2.5em] items-center lg:min-h-0">
+                  {t(`ed.onglet.${o}`)}
+                </span>
               </button>
             ))}
           </div>
@@ -161,17 +213,19 @@ export function EcranEditeur() {
               aria-labelledby="onglet-contenu"
               className="space-y-4"
             >
-              <section
-                aria-labelledby="titre-coordonnees"
-                className="rounded-lg bg-white p-4 shadow-sm"
-              >
-                <h2 id="titre-coordonnees" className="mb-3 font-semibold">
+              <section aria-labelledby="titre-coordonnees" className="surface p-4 lg:p-6">
+                <h2
+                  id="titre-coordonnees"
+                  className="titre-bloc mb-5 border-b border-slate-100 pb-4"
+                >
+                  <Icone nom="profil" />
                   {t('ed.coordonnees')}
                 </h2>
                 <FormCoordonnees cv={cv} />
               </section>
               <section aria-labelledby="titre-sections">
-                <h2 id="titre-sections" className="mb-1 font-semibold">
+                <h2 id="titre-sections" className="titre-bloc mt-6 mb-1">
+                  <Icone nom="sections" />
                   {t('ed.sections')}
                 </h2>
                 <p className="mb-3 text-sm text-slate-600">{t('ed.sectionsAide')}</p>
@@ -184,14 +238,16 @@ export function EcranEditeur() {
               <PanneauFormat cv={cv} />
             </div>
           )}
-          {onglet === 'apercu' && (
+          {!large && onglet === 'apercu' && (
             <div
               role="tabpanel"
               id="panneau-apercu"
               aria-labelledby="onglet-apercu"
               className="lg:hidden"
             >
-              <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+              <CadreApercu>
+                <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+              </CadreApercu>
             </div>
           )}
           {onglet === 'analyse' && !large && (
@@ -199,12 +255,13 @@ export function EcranEditeur() {
               {analyse}
             </div>
           )}
-          {retour && !large && ongletActif !== 'analyse' && (
+          {retourVisible && (
             <button
               type="button"
-              className={`${boutonPrincipal} fixed right-4 bottom-4 z-20 shadow-lg`}
+              className={`${boutonPrincipal} fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 rounded-none shadow-lg`}
               onClick={() => {
                 setOnglet('analyse');
+                window.scrollTo(0, 0);
                 setRetour(false);
               }}
             >
@@ -214,8 +271,13 @@ export function EcranEditeur() {
         </div>
         {large && (
           <aside aria-label={t(`ed.onglet.${volet}`)}>
-            <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
-              <div role="tablist" aria-label={t('ed.onglets')} className="mb-3 flex bg-white">
+            <div className="sticky top-2 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl [scroll-padding-top:4rem]">
+              <div
+                role="tablist"
+                aria-label={t('ed.onglets')}
+                onKeyDown={naviguer}
+                className="onglets sticky top-0 z-10 mb-4 flex gap-1 rounded-2xl border border-slate-200 bg-white p-1"
+              >
                 {(['apercu', 'analyse'] as const).map((v) => (
                   <button
                     key={v}
@@ -223,22 +285,28 @@ export function EcranEditeur() {
                     role="tab"
                     id={`onglet-${v}`}
                     aria-selected={volet === v}
-                    className={`flex-1 border-b-2 px-3 py-2 text-sm font-medium ${
-                      volet === v
-                        ? 'border-accent text-accent'
-                        : 'border-transparent text-slate-600'
-                    }`}
-                    onClick={() => setVolet(v)}
+                    aria-controls={`panneau-${v}`}
+                    tabIndex={volet === v ? 0 : -1}
+                    className={classeOnglet}
+                    onClick={(e) => {
+                      setVolet(v);
+                      e.currentTarget.closest('aside')?.firstElementChild?.scrollTo(0, 0);
+                    }}
                   >
+                    <Icone nom={v} />
                     {t(`ed.onglet.${v}`)}
                   </button>
                 ))}
               </div>
-              {volet === 'apercu' ? (
-                <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
-              ) : (
-                analyse
-              )}
+              <div role="tabpanel" id={`panneau-${volet}`} aria-labelledby={`onglet-${volet}`}>
+                {volet === 'apercu' ? (
+                  <CadreApercu>
+                    <Apercu {...pdf} tailleDemandee={cv.format.taillePolice} />
+                  </CadreApercu>
+                ) : (
+                  analyse
+                )}
+              </div>
             </div>
           </aside>
         )}

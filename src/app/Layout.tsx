@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Icone } from './composants/Icone';
 import { NavLink, Outlet } from 'react-router';
 import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,7 @@ import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
 import { useEnLigne } from './composants/useEnLigne';
 
 const lien = ({ isActive }: { isActive: boolean }) =>
-  `rounded-md px-3 py-2 text-sm font-medium ${isActive ? 'bg-accent text-white' : 'text-slate-700 hover:bg-slate-200'}`;
+  `navigation ${isActive ? 'bg-accent-light text-accent' : 'text-slate-700 hover:bg-slate-100'}`;
 
 export function Layout() {
   const { t } = useTranslation();
@@ -17,16 +18,43 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <p className="text-lg font-semibold text-accent">{t('app.nom')}</p>
-          <nav aria-label={t('app.navigation')} className="flex gap-1">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:py-3 lg:px-7">
+          <p className="flex items-center gap-2 text-lg font-bold tracking-tight sm:text-xl">
+            <svg aria-hidden="true" width="34" height="36" viewBox="0 0 36 38" fill="none">
+              <rect
+                x="1"
+                y="6"
+                width="25"
+                height="29"
+                rx="6"
+                transform="rotate(-8 1 6)"
+                fill="#a2bcff"
+              />
+              <rect x="7" y="4" width="28" height="32" rx="7" fill="#2552ce" />
+              <path
+                d="M14 12h14m-14 5h8m-7 8 4 4 9-9"
+                stroke="white"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {t('app.nom')}
+          </p>
+          <nav aria-label={t('app.navigation')} className="flex gap-1 sm:ml-5 sm:mr-auto">
             <NavLink to="/" end className={lien}>
+              <Icone nom="documents" taille={17} />
               {t('app.accueil')}
             </NavLink>
             <NavLink to="/parametres" className={lien}>
+              <Icone nom="reglages" taille={17} />
               {t('app.parametres')}
             </NavLink>
           </nav>
+          <p className="hidden items-center gap-2 text-sm font-medium text-slate-600 lg:flex">
+            <Icone nom="securite" className="text-teal-700" taille={18} />
+            {t('app.local')}
+          </p>
         </div>
       </header>
       {!enLigne && (
@@ -34,10 +62,10 @@ export function Layout() {
           {t('app.horsLigne')}
         </p>
       )}
+      <BandeauMiseAJour />
       <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <Outlet />
       </main>
-      <BandeauMiseAJour />
     </div>
   );
 }

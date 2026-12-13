@@ -27,8 +27,10 @@ export function Bloc({
   testid: string;
 }) {
   return (
-    <section className="min-w-0 flex-1 rounded-md border border-slate-200 p-3">
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">{titre}</h3>
+    <section
+      className={`min-w-0 flex-1 rounded-xl border p-4 ${testid === 'suggestion-apres' ? 'border-blue-200 bg-blue-50' : 'border-slate-200 bg-slate-50'}`}
+    >
+      <h3 className="mb-3 text-xs font-bold tracking-wider text-slate-700 uppercase">{titre}</h3>
       <ul className="space-y-2" data-testid={testid}>
         {valeur.map((v, i) => (
           <li key={i} className="whitespace-pre-wrap">

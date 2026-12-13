@@ -42,6 +42,7 @@ export function PropositionConstat({ cv, constat }: { cv: Cv; constat: Constat }
     <div className="pb-3 pl-3">
       <BoutonIa
         libelle={t('ia.proposer')}
+        aideCommune="aide-ia-editeur"
         expliquer={false}
         encours={etat.etat === 'encours'}
         onLancer={() =>
