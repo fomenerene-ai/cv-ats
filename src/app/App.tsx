@@ -15,11 +15,24 @@ const EcranImport = lazy(() =>
   import('../features/import/EcranImport').then((m) => ({ default: m.EcranImport })),
 );
 
+// Page publique d'un CV partagé : hors de la mise en page de l'application.
+const EcranPartage = lazy(() =>
+  import('../features/partage/EcranPartage').then((m) => ({ default: m.EcranPartage })),
+);
+
 export function App() {
   useEffect(() => installerSauvegardeSortie(), []);
   return (
     <HashRouter>
       <Routes>
+        <Route
+          path="view/:donnees"
+          element={
+            <Suspense fallback={<p className="p-4 text-slate-600">…</p>}>
+              <EcranPartage />
+            </Suspense>
+          }
+        />
         <Route element={<Layout />}>
           <Route index element={<Accueil />} />
           <Route

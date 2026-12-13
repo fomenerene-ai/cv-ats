@@ -610,5 +610,23 @@
     "autres": "Other formats",
     "docx": "Word (.docx)",
     "txt": "Plain text (.txt)"
+  },
+  "partage": {
+    "bouton": "Share",
+    "titre": "Share this resume",
+    "avertissement": "Anyone with this link can read the resume. The resume is stored in the link itself: nothing is uploaded to a server.",
+    "inclure": "Contact details to include",
+    "photo": "The photo is never included.",
+    "lien": "Link ({{n}} characters)",
+    "copier": "Copy link",
+    "copie": "Link copied",
+    "partager": "Share…",
+    "ouvrir": "Open",
+    "qr": "QR code of the link",
+    "qrTropLong": "This resume is too long for a readable QR code. Share the link instead; unchecking contact details shortens it a little.",
+    "invalide": "Invalid or incomplete link",
+    "versApp": "Open the CV ATS app",
+    "lectureSeule": "Shared resume, read-only. Nothing is saved on this device.",
+    "creeAvec": "Made with CV ATS"
   }
 }

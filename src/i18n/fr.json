@@ -610,5 +610,23 @@
     "autres": "Autres formats",
     "docx": "Word (.docx)",
     "txt": "Texte brut (.txt)"
+  },
+  "partage": {
+    "bouton": "Partager",
+    "titre": "Partager ce CV",
+    "avertissement": "Toute personne qui a ce lien peut lire le CV. Le CV est contenu dans le lien lui-même : rien n'est déposé sur un serveur.",
+    "inclure": "Coordonnées à inclure",
+    "photo": "La photo n’est jamais incluse.",
+    "lien": "Lien ({{n}} caractères)",
+    "copier": "Copier le lien",
+    "copie": "Lien copié",
+    "partager": "Partager…",
+    "ouvrir": "Ouvrir",
+    "qr": "QR code du lien",
+    "qrTropLong": "Ce CV est trop long pour un QR code lisible. Partagez plutôt le lien ; décocher des coordonnées le raccourcit un peu.",
+    "invalide": "Lien invalide ou incomplet",
+    "versApp": "Ouvrir l'application CV ATS",
+    "lectureSeule": "CV partagé, en lecture seule. Rien n'est enregistré sur cet appareil.",
+    "creeAvec": "Créé avec CV ATS"
   }
 }
