@@ -6,7 +6,7 @@
   "description": "CV ATS : PWA personnelle de CV optimisés pour les ATS",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node scripts/build-extension.mjs && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc -b",
     "lint": "eslint .",
@@ -16,7 +16,9 @@
     "test:watch": "vitest",
     "test:ia-reel": "vitest run --config vitest.reel.config.ts",
     "test:e2e": "playwright test",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "predev": "node scripts/build-extension.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -46,6 +48,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

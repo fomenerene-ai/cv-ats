@@ -733,5 +733,34 @@
       "taux": "Taux",
       "aucunEnvoi": "Aucune candidature envoyée pour le moment."
     }
+  },
+  "importOffre": {
+    "titre": "Offre reçue",
+    "aide": "Offre lue sur la page d'annonce. Rien n'est enregistré tant que vous n'avez pas choisi une action.",
+    "invalide": "Lien d'offre illisible ou modifié. Relancez la capture depuis la page de l'annonce.",
+    "accueil": "Retour à mes CV",
+    "sansTitre": "Offre sans titre",
+    "source": "Source :",
+    "description": "Description ({{n}} caractères)",
+    "cv": "CV à utiliser",
+    "creer": "Créer la candidature",
+    "analyser": "Analyser ce CV pour cette offre",
+    "sansCv": "Créez d'abord un CV pour lancer l'analyse.",
+    "adapterAvecCle": "L'analyse s'ouvre avec cette offre. Le bouton « Adapter le CV à cette offre » y propose ensuite des modifications à valider.",
+    "adapterSansCle": "L'analyse s'ouvre avec cette offre. L'adaptation par l'IA demande une clé API, à saisir dans les paramètres."
+  },
+  "favori": {
+    "titre": "Capturer une offre depuis le téléphone",
+    "aide": "Le favori « Envoyer à CV ATS » lit l'annonce ouverte (LinkedIn, Indeed, Welcome to the Jungle, APEC ou autre) et l'ouvre ici.",
+    "erreur": "Code du favori introuvable. Rechargez la page, connexion requise la première fois.",
+    "ordinateur": "Sur ordinateur, glissez ce bouton dans la barre de favoris :",
+    "nom": "Envoyer à CV ATS",
+    "etape1": "Copiez le code avec le bouton ci-dessous.",
+    "etape2": "Ajoutez cette page aux favoris du navigateur.",
+    "etape3": "Modifiez ce favori : nommez-le « Envoyer à CV ATS » et collez le code à la place de l'adresse.",
+    "etape4": "Sur une annonce, ouvrez vos favoris et touchez « Envoyer à CV ATS ». Sur Chrome Android, tapez son nom dans la barre d'adresse.",
+    "copier": "Copier le code du favori",
+    "copie": "Code copié",
+    "confidentialite": "Le favori n'envoie rien ailleurs : l'offre passe dans l'adresse de l'application, sur votre appareil."
   }
 }

@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Icone } from '../../app/composants/Icone';
 import { creerCandidature } from '../../db/candidatures';
 import { db } from '../../db/db';
@@ -9,18 +9,32 @@ import { ChampTexte } from '../editeur/champs/ChampTexte';
 import { champ, etiquette } from '../editeur/champs/styles';
 import { devinerOffre } from './devinerOffre';
 
+/** Valeurs transmises par l'écran d'arrivée d'une offre capturée. */
+export interface Prerempli {
+  offre: string;
+  poste: string;
+  entreprise: string;
+  url: string;
+  cvId: string | null;
+}
+
 /** Création rapide : coller l'offre, vérifier poste et entreprise, choisir le CV. */
 export function NouvelleCandidature() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const p = (useLocation().state as { prerempli?: Prerempli } | null)?.prerempli;
   const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
-  const [offre, setOffre] = useState('');
-  const [poste, setPoste] = useState('');
-  const [entreprise, setEntreprise] = useState('');
-  const [url, setUrl] = useState('');
-  const [cvChoisi, setCvChoisi] = useState<string | null>(null);
+  const [offre, setOffre] = useState(p?.offre ?? '');
+  const [poste, setPoste] = useState(p?.poste ?? '');
+  const [entreprise, setEntreprise] = useState(p?.entreprise ?? '');
+  const [url, setUrl] = useState(p?.url ?? '');
+  const [cvChoisi, setCvChoisi] = useState<string | null>(p?.cvId ?? null);
   // Tant que l'utilisateur n'a pas retouché un champ, il suit le texte de l'offre.
-  const [touches, setTouches] = useState({ poste: false, entreprise: false });
+  // Une offre capturée arrive avec poste et entreprise lus sur la page : on les garde.
+  const [touches, setTouches] = useState({
+    poste: Boolean(p?.poste),
+    entreprise: Boolean(p?.entreprise),
+  });
   const cvId = cvChoisi ?? cvs?.[0]?.id ?? '';
 
   const majOffre = (texte: string) => {

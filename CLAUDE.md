@@ -22,10 +22,13 @@ Suivi des candidatures. Feuille de route complète : `docs/roadmap.md`.
 ## Structure des dossiers
 
 ```
-.github/workflows/   tests.yml (branches, PR), deploy.yml (main → Pages)
+.github/workflows/   tests.yml (branches, PR, artefact cv-ats-extension), deploy.yml (main → Pages)
+extension/           Manifest V3 (Chrome, Edge) : src/extraire.ts (JSON-LD, sélecteurs par site, sélection,
+                     bloc principal), format.ts (lien #/import-offre/), capture.ts, popup.ts, favori.ts
+                     (bookmarklet → public/favori.js) ; public/ (manifest, popup) ; dist/ construit, ignoré
 docs/                roadmap, modèle de données, vérifications manuelles par phase
 public/              favicon, icons/, fonts/ (TTF libres réduits aux alphabets latins + licences OFL)
-scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices)
+scripts/             make-icons.mjs, polices.sh (télécharge et réduit les polices), build-extension.mjs
 src/
   main.tsx           initialise i18n puis monte l'app
   app/               App (HashRouter, éditeur chargé à la demande), Layout, ecrans/, composants/
@@ -47,6 +50,8 @@ src/
                      AssistantCandidature (lettre, email), rappels, ics, statistiques, BandeauRelances
     partage/         lien.ts (lz-string, #/view/<données>, revalidé par Zod), PartageCv, CodeQr
                      (uqr, seuil QR_MAX), EcranPartage (page publique, hors Layout, rien enregistré)
+    importOffre/     format.ts (décodeur Zod du lien d'offre), EcranImportOffre (rien enregistré avant
+                     une action), SectionFavori (paramètres)
     ats/             analyse sans IA : extraction.ts (lecture du PDF), offre.ts (mots-clés),
                      correspondance.ts, controles/ (structure, qualite, completude), score.ts,
                      profils.ts (Workday, Taleo, Greenhouse, sources citées), analyser.ts (entrée
@@ -69,13 +74,11 @@ src/
   store/iaStore.ts   clé, modèles, compteur de tokens, consentement
   i18n/              index.ts, fr.json, en.json
 tests/
-  fixtures/          CV complets FR et EN
+  fixtures/          CV complets FR et EN ; offres/ (pages d'annonce des quatre sites)
   unit/              Vitest (jsdom + fake-indexeddb ; tests PDF en environnement node)
   e2e/               Playwright (projets mobile-390 et desktop, locale fr-FR)
   reel/              prompts contre la vraie API (npm run test:ia-reel), jamais en CI
 ```
-
-À venir : `extension/` (Phase 6).
 
 ## Conventions de code
 
@@ -95,6 +98,7 @@ tests/
 | Tests E2E              | `npm run test:e2e`               |
 | Lint et format         | `npm run lint`, `npm run format` |
 | Build                  | `npm run build`                  |
+| Extension seule        | `npm run build:extension`        |
 | Prévisualiser le build | `npm run preview`                |
 | Déployer               | push sur `main` (GitHub Actions) |
 
@@ -132,8 +136,15 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 - Phase 1 : validée (PR #2).
 - Phases 2 et 3 : fusionnées, déployées.
 - Phase 4 : fusionnée, déployée.
-- Phase 5 : livrée sur `phase-5-candidatures`, en attente de validation.
-- Phase suivante : 6 (extension navigateur).
+- Phase 5 : fusionnée, déployée.
+- Phase 6 : livrée sur `phase-6-extension`, en attente de validation.
+
+Conventions Phase 6 :
+
+- L'extension ne demande que `activeTab` et `scripting` ; aucun appel réseau. Seule sortie : le lien vers l'app.
+- Format du lien d'offre : `extension/src/format.ts` encode, `src/features/importOffre/format.ts` décode.
+  Le changer impose d'incrémenter `VERSION_FORMAT` des deux côtés.
+- Un site qui change de mise en page : ajuster `SITES` dans `extraire.ts` et la page de test associée.
 
 Conventions Phase 5 :
 
