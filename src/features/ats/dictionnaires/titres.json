@@ -1,0 +1,35 @@
+{
+  "_note": "Titres de sections reconnus par les ATS, comparés sans accents ni casse. Le premier de chaque liste est le titre standard.",
+  "fr": {
+    "profil": ["Profil", "Résumé", "Profil professionnel", "Synthèse", "À propos"],
+    "experience": [
+      "Expérience professionnelle",
+      "Expériences professionnelles",
+      "Expérience",
+      "Expériences",
+      "Parcours professionnel"
+    ],
+    "formation": ["Formation", "Formations", "Études", "Diplômes", "Formation et diplômes"],
+    "competences": ["Compétences", "Compétences techniques", "Compétences clés", "Savoir-faire"],
+    "langues": ["Langues", "Compétences linguistiques"],
+    "certifications": ["Certifications", "Certificats", "Certifications et formations"],
+    "projets": ["Projets", "Projets professionnels", "Réalisations"],
+    "interets": ["Centres d'intérêt", "Loisirs", "Activités", "Intérêts"]
+  },
+  "en": {
+    "profil": ["Summary", "Professional Summary", "Profile", "About"],
+    "experience": [
+      "Experience",
+      "Work Experience",
+      "Professional Experience",
+      "Employment History",
+      "Work History"
+    ],
+    "formation": ["Education", "Academic Background", "Education and Training"],
+    "competences": ["Skills", "Technical Skills", "Core Skills", "Key Skills"],
+    "langues": ["Languages", "Language Skills"],
+    "certifications": ["Certifications", "Licenses and Certifications", "Certificates"],
+    "projets": ["Projects", "Key Projects"],
+    "interets": ["Interests", "Hobbies", "Activities"]
+  }
+}
