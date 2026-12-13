@@ -27,6 +27,7 @@
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "i18next": "^27.2.12",
+    "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
