@@ -40,7 +40,11 @@ src/
     import/          EcranImport, lecture.ts (PDF via pdfjs, DOCX via mammoth), local.ts
                      (structuration sans IA), verifier.ts (valeurs absentes de la source retirées),
                      brut.ts (CvBrut → Cv), dates.ts
-    export/          docx.ts (même contenu que le PDF), texte.ts (TXT), AutresExports
+    export/          docx.ts (même contenu que le PDF), texte.ts (TXT), AutresExports,
+                     lettre.ts, DocumentLettre + lettrePdf.tsx, lettreDocx.ts (lettre au style du CV)
+    candidatures/    EcranCandidatures (colonnes dnd-kit, onglets mobiles), NouvelleCandidature,
+                     EcranCandidature (fiche), changerStatut (fige le PDF à l'envoi), devinerOffre,
+                     AssistantCandidature (lettre, email), rappels, ics, statistiques, BandeauRelances
     partage/         lien.ts (lz-string, #/view/<données>, revalidé par Zod), PartageCv, CodeQr
                      (uqr, seuil QR_MAX), EcranPartage (page publique, hors Layout, rien enregistré)
     ats/             analyse sans IA : extraction.ts (lecture du PDF), offre.ts (mots-clés),
@@ -51,12 +55,14 @@ src/
   data/competences/  bibliothèque JSON FR et EN
   data/modeles.ts    modèles par secteur : ordre, groupes vides, pistes
   schema/            schémas Zod et types inférés : source de vérité
-  db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
+  db/                Dexie (db.ts, v3), cvs, parametres, sauvegarde (export/import, base64), persistance,
+                     candidatures (création, envoi, suppression)
   store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms), navigationStore
                      (champ demandé par le rapport ATS)
   ai/                client.ts (SDK navigateur, erreurs typées, flux), gardeFou.ts ([X] pour tout
                      nombre absent de la source), texteCv.ts (CV minimal envoyé : ni nom, ni contact),
-                     prompts/ (commun.ts : REGLE_VERITE, definir() ; champ.ts, cv.ts, coach.ts, import.ts)
+                     prompts/ (commun.ts : REGLE_VERITE, definir() ; champ.ts, cv.ts, coach.ts, import.ts,
+                     candidature.ts : lettre, email, LinkedIn)
   features/ia/       BoutonIa (grisé sans clé), Dialogue, PanneauSuggestion et RevueBlocs (avant/après),
                      AssistantChamp, PropositionConstat, AdaptationOffre, TraductionCv, MotsClesIa,
                      AssistantCompetences, Coach
@@ -125,8 +131,17 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 - Phase 0 : livrée, fusionnée, déployée.
 - Phase 1 : validée (PR #2).
 - Phases 2 et 3 : fusionnées, déployées.
-- Phase 4 : livrée sur `phase-4-import`, en attente de validation.
-- Phase suivante : 5 (candidatures).
+- Phase 4 : fusionnée, déployée.
+- Phase 5 : livrée sur `phase-5-candidatures`, en attente de validation.
+- Phase suivante : 6 (extension navigateur).
+
+Conventions Phase 5 :
+
+- Le premier passage à « Envoyée » passe par `changerStatut` : PDF et copie du CV figés dans la même
+  transaction ; jamais remplacés ensuite.
+- Un champ ajouté à un schéma stocké reçoit une valeur par défaut Zod et, si besoin, une migration Dexie.
+  Toute évolution de la sauvegarde incrémente `VERSION_SCHEMA` et garde les anciennes versions importables.
+- Garde-fou des sorties IA de candidature : source = CV + notes, jamais l'offre.
 
 Conventions Phase 4 :
 

@@ -137,14 +137,16 @@ Preuves : [verification-phase-4.md](verification-phase-4.md).
 - Générés par IA depuis CV et offre liés : lettre de motivation, email de candidature, optimisation du profil LinkedIn.
 - Kanban : À postuler, Envoyée, Relance, Entretien, Offre, Refus.
 - Fiche : entreprise, poste, lien de l'offre, version de CV, lettre, dates, contact.
-- Rappels : notification à l'ouverture de l'app + export .ics.
+- Rappels : bandeau à l'ouverture de l'app + export .ics (pas de notification système : sans serveur, rien n'arrive app fermée).
 - Statistiques : volume par semaine, taux de réponse, délai moyen, taux d'entretien par version de CV.
 
 Critères de sortie :
 
-- [ ] Candidature créée en moins d'une minute depuis une offre collée
-- [ ] Chaque fiche retrouve le PDF exact envoyé
-- [ ] Les relances s'importent dans un agenda via .ics
+- [x] Candidature créée en moins d'une minute depuis une offre collée
+- [x] Chaque fiche retrouve le PDF exact envoyé
+- [x] Les relances s'importent dans un agenda via .ics (test automatique + procédure manuelle)
+
+Preuves : [verification-phase-5.md](verification-phase-5.md).
 
 ## Phase 6 : extension navigateur
 
