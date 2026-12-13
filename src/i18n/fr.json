@@ -25,7 +25,6 @@
     "vide": "Donnez un nom à votre premier CV et choisissez sa langue. Vous pourrez ensuite le personnaliser.",
     "liste": "Liste des CV",
     "majLe": "Modifié le {{date}}",
-    "ouvrir": "Ouvrir {{nom}}",
     "supprimer": "Supprimer",
     "confirmerSuppression": "Supprimer « {{nom}} » ? Cette action est définitive.",
     "actions": "Actions pour {{nom}}",

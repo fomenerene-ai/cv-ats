@@ -42,6 +42,6 @@ test('la sauvegarde part quand on quitte l’écran avant le délai', async ({ p
   await creerCv(page, 'Rapide');
   await page.getByLabel('Nom complet').fill('Saisie rapide');
   await page.getByRole('link', { name: /Retour/ }).click();
-  await page.getByRole('link', { name: /Ouvrir Rapide/ }).click();
+  await page.getByRole('link', { name: /^Rapide/ }).click();
   await expect(page.getByLabel('Nom complet')).toHaveValue('Saisie rapide');
 });

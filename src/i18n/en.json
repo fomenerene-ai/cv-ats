@@ -25,7 +25,6 @@
     "vide": "Name your first resume and choose its language. You can customize it in the editor.",
     "liste": "Resume list",
     "majLe": "Updated {{date}}",
-    "ouvrir": "Open {{nom}}",
     "supprimer": "Delete",
     "confirmerSuppression": "Delete \"{{nom}}\"? This cannot be undone.",
     "actions": "Actions for {{nom}}",
