@@ -1,5 +1,5 @@
 import { CONFIG_ATS } from './config';
-import { estLiaison, estMotVide, segmenter, type Jeton } from './texte';
+import { estLiaison, estMotVide, jetons, segmenter, type Jeton } from './texte';
 
 export interface MotCle {
   /** Forme affichée (première occurrence dans l'offre). */
@@ -8,6 +8,8 @@ export interface MotCle {
   cles: string[];
   frequence: number;
   poids: number;
+  /** Synonymes acceptés (mots-clés enrichis par l'IA), une liste de clés par variante. */
+  variantes?: string[][];
 }
 
 const utilisable = (j: Jeton) =>
@@ -81,4 +83,26 @@ export function extraireMotsCles(
     frequence,
     poids,
   }));
+}
+
+export interface MotCleIa {
+  terme: string;
+  synonymes: string[];
+  importance: 'haute' | 'moyenne' | 'basse';
+}
+
+const POIDS_IA = { haute: 3, moyenne: 2, basse: 1 } as const;
+
+/** Mots-clés enrichis par l'IA, au format de la correspondance : synonymes en variantes. */
+export function motsClesDepuisIa(liste: MotCleIa[]): MotCle[] {
+  const cles = (t: string) => jetons(t).map((j) => j.cle);
+  return liste
+    .map((m) => ({
+      libelle: m.terme,
+      cles: cles(m.terme),
+      frequence: 1,
+      poids: POIDS_IA[m.importance],
+      variantes: m.synonymes.map(cles).filter((v) => v.length > 0),
+    }))
+    .filter((m) => m.cles.length > 0);
 }

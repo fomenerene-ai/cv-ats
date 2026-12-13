@@ -18,6 +18,19 @@ export const offreSchema = z.object({
   url: z.string().max(2000),
   texte: z.string().max(50_000),
   creeLe: z.iso.datetime(),
+  /** Mots-clés enrichis par l'IA (Phase 3), facultatifs : un ancien export reste valide. */
+  motsClesIa: z
+    .array(
+      z.object({
+        terme: z.string().max(200),
+        synonymes: z.array(z.string().max(200)).max(20),
+        importance: z.enum(['haute', 'moyenne', 'basse']),
+      }),
+    )
+    .max(60)
+    .optional(),
+  /** L'analyse utilise les mots-clés enrichis plutôt que l'extraction automatique. */
+  utiliserIa: z.boolean().optional(),
 });
 
 export const STATUTS_CANDIDATURE = [

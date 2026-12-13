@@ -5,7 +5,7 @@ import { controlesQualite } from './controles/qualite';
 import { controlesStructure } from './controles/structure';
 import { comparer, type Correspondance } from './correspondance';
 import type { ExtractionPdf } from './extraction';
-import { extraireMotsCles } from './offre';
+import { extraireMotsCles, type MotCle } from './offre';
 import { evaluerProfils, type ResultatProfil } from './profils';
 import { calculerScore, type Score } from './score';
 import { ORDRE_GRAVITE, creerConstat, type Constat } from './types';
@@ -24,7 +24,13 @@ export interface Analyse {
  * Point d'entrée unique de l'analyse. Fonction pure et déterministe :
  * mêmes entrées, même résultat, sans IA ni réseau.
  */
-export function analyser(cv: Cv, extraction: ExtractionPdf, offre = ''): Analyse {
+/** `enrichis` : mots-clés de l'IA, utilisés à la place de l'extraction automatique. */
+export function analyser(
+  cv: Cv,
+  extraction: ExtractionPdf,
+  offre = '',
+  enrichis?: MotCle[],
+): Analyse {
   const constats = [
     ...controlesStructure(cv, extraction),
     ...controlesQualite(cv),
@@ -33,7 +39,7 @@ export function analyser(cv: Cv, extraction: ExtractionPdf, offre = ''): Analyse
 
   let correspondance: Correspondance | null = null;
   if (offre.trim()) {
-    correspondance = comparer(extraireMotsCles(offre), extraction.texte);
+    correspondance = comparer(enrichis ?? extraireMotsCles(offre), extraction.texte);
     const C = CONFIG_ATS.offre;
     const ciblePlus = competencesCible(cv);
     if (correspondance.manquants.length)
