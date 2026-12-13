@@ -12,6 +12,9 @@ Gratuit, sans compte, sans serveur. Les données restent dans le navigateur (Ind
 Fonctions : plusieurs CV nommés (FR, EN), éditeur guidé par section, glisser-déposer, aperçu PDF en temps réel,
 3 modèles une colonne conformes ATS, ajustement automatique sur une page, export `Prenom_Nom_CV_Poste.pdf`,
 sauvegarde et restauration JSON, fonctionnement hors ligne.
+Analyse ATS locale, sans IA : lecture du PDF exporté, contrôles de structure, score pondéré,
+mots-clés d'une offre collée, profils Workday, Taleo et Greenhouse (estimation sourcée),
+rapport correctif qui mène au champ à corriger.
 
 Polices embarquées sous licence SIL Open Font License : Source Serif 4, Source Sans 3 (Adobe), Carlito (Google).
 

@@ -45,13 +45,13 @@ Marges 18 mm, interligne 1,15, corps 10,5 pt, accent `#1F3A5F`.
 
 ## Tables Dexie (version 2)
 
-| Table          | Clé   | Index                                | Contenu                              |
-| -------------- | ----- | ------------------------------------ | ------------------------------------ |
-| `cvs`          | `id`  | `majLe`                              | CV complets                          |
-| `versions`     | `id`  | `cvId`, `creeLe`                     | Instantanés nommés d'un CV           |
-| `offres`       | `id`  | `creeLe`                             | Offres collées (enrichi en Phase 2)  |
-| `candidatures` | `id`  | `statut`, `cvId`, `offreId`, `majLe` | Suivi (enrichi en Phase 5)           |
-| `parametres`   | `cle` |                                      | Valeurs JSON (langue d'interface...) |
+| Table          | Clé   | Index                                | Contenu                                  |
+| -------------- | ----- | ------------------------------------ | ---------------------------------------- |
+| `cvs`          | `id`  | `majLe`                              | CV complets                              |
+| `versions`     | `id`  | `cvId`, `creeLe`                     | Instantanés nommés d'un CV               |
+| `offres`       | `id`  | `creeLe`                             | Offres collées, liées par `cv.offreLiee` |
+| `candidatures` | `id`  | `statut`, `cvId`, `offreId`, `majLe` | Suivi (enrichi en Phase 5)               |
+| `parametres`   | `cle` |                                      | Valeurs JSON (langue d'interface...)     |
 
 ## Fichier de sauvegarde
 

@@ -37,10 +37,16 @@ src/
                      client.ts (worker ou repli), pdfjs.ts, exporter.ts, nomFichier.ts
     apercu/          usePdf (recalcul différé), Apercu (canvas pdfjs)
     competences/     suggestions par métier
+    ats/             analyse sans IA : extraction.ts (lecture du PDF), offre.ts (mots-clés),
+                     correspondance.ts, controles/ (structure, qualite, completude), score.ts,
+                     profils.ts (Workday, Taleo, Greenhouse, sources citées), analyser.ts (entrée
+                     unique, pure, déterministe), config.ts (pondérations et seuils),
+                     dictionnaires/ (titres, verbes d'action, mots vides d'offre), ui/
   data/competences/  bibliothèque JSON FR et EN
   schema/            schémas Zod et types inférés : source de vérité
   db/                Dexie (db.ts), cvs, parametres, sauvegarde (export/import), persistance
-  store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms)
+  store/             Zustand : cvStore (CV actif, sauvegarde auto 500 ms), navigationStore
+                     (champ demandé par le rapport ATS)
   i18n/              index.ts, fr.json, en.json
 tests/
   fixtures/          CV complets FR et EN
@@ -102,5 +108,10 @@ Ce qui est livré ; critères de sortie avec preuve ; hypothèses ; dette techni
 ## État
 
 - Phase 0 : livrée, fusionnée, déployée.
-- Phase 1 : livrée sur `phase-1-editeur`, en attente de validation.
-- Phase suivante : 2 (analyse ATS sans IA), non commencée.
+- Phase 1 : validée (PR #2).
+- Phase 2 : livrée sur `phase-2-ats`, en attente de validation.
+- Phase suivante : 3 (IA via l'API Claude), non commencée.
+
+Conventions Phase 2 : tout champ de l'éditeur porte l'identifiant `idChamp(cible)`
+(`src/features/ats/types.ts`) ; un nouveau champ doit recevoir sa prop `nom`. Les seuils
+d'analyse se changent dans `src/features/ats/config.ts`, jamais dans les contrôles.
