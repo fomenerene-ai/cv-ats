@@ -1,17 +1,19 @@
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { deplacer } from '../operations';
+import { useIdChamp } from './contexte';
 import { boutonIcone, boutonSecondaire, champ, etiquette } from './styles';
 
 interface Props {
   label: string;
+  /** Nom du champ dans le CV : fixe l'identifiant stable. */
+  nom?: string;
   value: string[];
   onChange: (v: string[]) => void;
 }
 
-export function ChampPuces({ label, value, onChange }: Props) {
+export function ChampPuces({ label, nom, value, onChange }: Props) {
   const { t } = useTranslation();
-  const id = useId();
+  const id = useIdChamp(nom);
   const maj = (i: number, texte: string) => onChange(value.map((p, j) => (j === i ? texte : p)));
   return (
     <fieldset>
@@ -65,6 +67,7 @@ export function ChampPuces({ label, value, onChange }: Props) {
         ))}
       </ol>
       <button
+        id={id}
         type="button"
         className={`${boutonSecondaire} mt-2`}
         disabled={value.length >= 30}
