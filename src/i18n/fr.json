@@ -441,5 +441,82 @@
         "conseil": "Densité de {{densite}} % : la répétition paraît artificielle. Allégez."
       }
     }
+  },
+  "ia": {
+    "encours": "Réflexion…",
+    "annuler": "Annuler",
+    "appliquer": "Appliquer",
+    "modifier": "Modifier",
+    "annulerModif": "Revenir à la proposition",
+    "ignorer": "Ignorer",
+    "avant": "Avant",
+    "apres": "Après",
+    "modifierListe": "Une puce par ligne",
+    "alerteNombres": "Chiffres absents de votre CV retirés et remplacés par [X] : {{liste}}. Complétez avec vos vrais chiffres.",
+    "alerteAbsentes": "Absent de votre CV : {{liste}}. Ne gardez que ce que vous maîtrisez réellement.",
+    "rappelVerite": "Relisez avant d'appliquer : l'IA reformule, elle ne connaît pas votre parcours mieux que vous.",
+    "allerParametres": "Ajouter une clé",
+    "indispo": {
+      "sansCle": "Fonction IA désactivée : aucune clé API enregistrée.",
+      "horsLigne": "Fonction IA indisponible hors ligne."
+    },
+    "consentement": {
+      "titre": "Envoyer à l'API Claude ?",
+      "texte": "Le texte concerné de votre CV (et l'offre, si besoin) part vers l'API d'Anthropic, avec votre clé. Rien d'autre ne quitte l'appareil. Ce message ne s'affichera plus.",
+      "accepter": "J'ai compris, continuer"
+    },
+    "erreur": {
+      "sansCle": "Aucune clé API enregistrée.",
+      "horsLigne": "Pas de connexion réseau.",
+      "cle": "Clé API refusée. Vérifiez-la dans Paramètres.",
+      "credit": "Crédit API épuisé. Rechargez votre compte dans la Console Anthropic.",
+      "quota": "Trop de requêtes. Réessayez dans une minute.",
+      "surcharge": "API Claude surchargée. Réessayez dans un instant.",
+      "reseau": "Connexion impossible avec l'API Claude.",
+      "refus": "Le modèle a refusé cette demande.",
+      "tronque": "Réponse trop longue, coupée. Réessayez avec moins de texte.",
+      "format": "Réponse illisible. Réessayez.",
+      "inconnu": "Erreur inattendue. Réessayez."
+    },
+    "reglages": {
+      "titre": "Intelligence artificielle (API Claude)",
+      "aide": "Facultatif. Sans clé, toute l'app fonctionne ; seules les fonctions marquées ✦ sont grisées.",
+      "cle": "Clé API Anthropic",
+      "cleAide": "Créez une clé dédiée à cette app dans la Console Anthropic et fixez-y un plafond de dépenses. La clé reste sur cet appareil : jamais dans les sauvegardes JSON, jamais ailleurs que vers api.anthropic.com.",
+      "enregistrer": "Enregistrer la clé",
+      "cleEnregistree": "Clé enregistrée :",
+      "tester": "Tester la connexion",
+      "testEnCours": "Test…",
+      "testOk": "Connexion réussie.",
+      "oublier": "Oublier la clé",
+      "modele": {
+        "rapide": "Modèle rapide",
+        "puissant": "Modèle puissant"
+      },
+      "usage": {
+        "rapide": "Puces, verbes, chiffres, correction, clichés.",
+        "puissant": "Profil, adaptation à une offre, traduction, mots-clés, coach."
+      },
+      "optionModele": "{{nom}} ({{entree}} $ / {{sortie}} $ par million de tokens)",
+      "compteur": "Consommation par fonction",
+      "aucunAppel": "Aucun appel pour l'instant.",
+      "ligneUsage": "{{appels}} appel(s) · {{entree}} entrée · {{sortie}} sortie · {{cout}} $",
+      "total": "Total estimé : {{cout}} $",
+      "remettre": "Remettre à zéro",
+      "coutAide": "Estimation d'après les tarifs publics. La facture réelle est dans la Console Anthropic."
+    },
+    "fonction": {
+      "puces": "Puces depuis des notes",
+      "verbes": "Verbes d'action",
+      "chiffres": "Chiffres manquants",
+      "profil": "Résumé de profil",
+      "correction": "Correction",
+      "cliches": "Clichés",
+      "adaptation": "Adaptation à une offre",
+      "traduction": "Traduction",
+      "competences": "Compétences par métier",
+      "motsCles": "Mots-clés enrichis",
+      "coach": "Coach CV"
+    }
   }
 }

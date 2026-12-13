@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router';
+import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
 import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
 import { useEnLigne } from './composants/useEnLigne';
@@ -9,6 +11,9 @@ const lien = ({ isActive }: { isActive: boolean }) =>
 export function Layout() {
   const { t } = useTranslation();
   const enLigne = useEnLigne();
+  useEffect(() => {
+    void useIaStore.getState().charger();
+  }, []);
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">

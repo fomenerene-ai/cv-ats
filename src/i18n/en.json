@@ -441,5 +441,82 @@
         "conseil": "Density {{densite}}%: the repetition looks artificial. Tone it down."
       }
     }
+  },
+  "ia": {
+    "encours": "Thinking…",
+    "annuler": "Cancel",
+    "appliquer": "Apply",
+    "modifier": "Edit",
+    "annulerModif": "Back to the suggestion",
+    "ignorer": "Dismiss",
+    "avant": "Before",
+    "apres": "After",
+    "modifierListe": "One bullet per line",
+    "alerteNombres": "Numbers not in your CV were removed and replaced with [X]: {{liste}}. Fill in your real figures.",
+    "alerteAbsentes": "Not in your CV: {{liste}}. Keep only what you really master.",
+    "rappelVerite": "Review before applying: the AI rewrites, it does not know your career better than you.",
+    "allerParametres": "Add a key",
+    "indispo": {
+      "sansCle": "AI feature disabled: no API key saved.",
+      "horsLigne": "AI feature unavailable offline."
+    },
+    "consentement": {
+      "titre": "Send to the Claude API?",
+      "texte": "The relevant text of your CV (and the job offer, if needed) is sent to Anthropic's API with your key. Nothing else leaves the device. This message will not show again.",
+      "accepter": "Got it, continue"
+    },
+    "erreur": {
+      "sansCle": "No API key saved.",
+      "horsLigne": "No network connection.",
+      "cle": "API key rejected. Check it in Settings.",
+      "credit": "API credit exhausted. Top up your account in the Anthropic Console.",
+      "quota": "Too many requests. Try again in a minute.",
+      "surcharge": "Claude API overloaded. Try again shortly.",
+      "reseau": "Cannot reach the Claude API.",
+      "refus": "The model declined this request.",
+      "tronque": "Response too long and cut off. Try with less text.",
+      "format": "Unreadable response. Try again.",
+      "inconnu": "Unexpected error. Try again."
+    },
+    "reglages": {
+      "titre": "Artificial intelligence (Claude API)",
+      "aide": "Optional. Without a key the whole app works; only features marked ✦ are disabled.",
+      "cle": "Anthropic API key",
+      "cleAide": "Create a key dedicated to this app in the Anthropic Console and set a spend limit. The key stays on this device: never in JSON backups, never sent anywhere but api.anthropic.com.",
+      "enregistrer": "Save key",
+      "cleEnregistree": "Saved key:",
+      "tester": "Test connection",
+      "testEnCours": "Testing…",
+      "testOk": "Connection successful.",
+      "oublier": "Forget key",
+      "modele": {
+        "rapide": "Fast model",
+        "puissant": "Powerful model"
+      },
+      "usage": {
+        "rapide": "Bullets, verbs, figures, proofreading, clichés.",
+        "puissant": "Summary, job offer tailoring, translation, keywords, coach."
+      },
+      "optionModele": "{{nom}} (${{entree}} / ${{sortie}} per million tokens)",
+      "compteur": "Usage by feature",
+      "aucunAppel": "No calls yet.",
+      "ligneUsage": "{{appels}} call(s) · {{entree}} in · {{sortie}} out · ${{cout}}",
+      "total": "Estimated total: ${{cout}}",
+      "remettre": "Reset",
+      "coutAide": "Estimate based on public prices. Your actual bill is in the Anthropic Console."
+    },
+    "fonction": {
+      "puces": "Bullets from notes",
+      "verbes": "Action verbs",
+      "chiffres": "Missing figures",
+      "profil": "Profile summary",
+      "correction": "Proofreading",
+      "cliches": "Clichés",
+      "adaptation": "Job offer tailoring",
+      "traduction": "Translation",
+      "competences": "Skills by job",
+      "motsCles": "Enriched keywords",
+      "coach": "CV coach"
+    }
   }
 }
