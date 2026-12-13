@@ -605,5 +605,10 @@
     "langueDetectee": "Langue détectée : {{langue}}.",
     "creer": "Créer le CV",
     "nomParDefaut": "CV importé"
+  },
+  "export": {
+    "autres": "Autres formats",
+    "docx": "Word (.docx)",
+    "txt": "Texte brut (.txt)"
   }
 }

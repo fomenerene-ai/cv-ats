@@ -605,5 +605,10 @@
     "langueDetectee": "Detected language: {{langue}}.",
     "creer": "Create resume",
     "nomParDefaut": "Imported resume"
+  },
+  "export": {
+    "autres": "Other formats",
+    "docx": "Word (.docx)",
+    "txt": "Plain text (.txt)"
   }
 }
