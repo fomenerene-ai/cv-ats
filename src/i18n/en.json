@@ -404,6 +404,18 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "comparaison": {
+      "demarrer": "Compare my edits",
+      "titre": "Resume progress",
+      "avant": "Before",
+      "apres": "Current",
+      "fin": "Stop tracking",
+      "aide": "The baseline stays in memory until you close the resume, change the job description or switch keyword sets.",
+      "taux": "Weighted match",
+      "pourcentage": "{{n}}%",
+      "gagnes": "Newly matched terms",
+      "perdus": "Terms no longer matched"
+    },
     "contexte": {
       "aide": "Open a keyword to see it in context and choose an example to refine.",
       "recherche": "Search keywords",

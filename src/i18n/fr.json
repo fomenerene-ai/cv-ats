@@ -404,6 +404,18 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "comparaison": {
+      "demarrer": "Comparer mes retouches",
+      "titre": "Évolution du CV",
+      "avant": "Avant",
+      "apres": "Actuel",
+      "fin": "Arrêter le suivi",
+      "aide": "Le point de départ reste en mémoire jusqu’à la fermeture du CV ou au changement de l’offre ou des mots-clés analysés.",
+      "taux": "Couverture pondérée",
+      "pourcentage": "{{n}} %",
+      "gagnes": "Nouveaux termes détectés",
+      "perdus": "Termes qui ne sont plus détectés"
+    },
     "contexte": {
       "aide": "Ouvrez un mot-clé pour le lire dans son contexte et choisir une expérience à préciser.",
       "recherche": "Rechercher un mot-clé",

@@ -1,3 +1,4 @@
+import { Comparaison, type Repere } from './Comparaison';
 import { DetailMot } from './DetailMot';
 import { normaliser } from '../texte';
 import type { ResultatMotCle } from '../correspondance';
@@ -18,6 +19,8 @@ interface Props {
   cv: Cv;
   exigences: ReactNode;
   analyse: Analyse | null;
+  avant: Repere | null;
+  onComparer: (avant: Repere | null) => void;
   calcul: boolean;
   erreur: string | null;
   offre: ChampsOffre;
@@ -43,6 +46,8 @@ export function PanneauAnalyse({
   cv,
   exigences,
   analyse,
+  avant,
+  onComparer,
   calcul,
   erreur,
   offre,
@@ -69,6 +74,14 @@ export function PanneauAnalyse({
             <p className="text-sm text-slate-600">{t('ats.calcul')}</p>
           </div>
         )
+      )}
+      {analyse && (
+        <Comparaison
+          analyse={analyse}
+          attente={calcul || !!erreur}
+          avant={avant}
+          onChanger={onComparer}
+        />
       )}
       <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
 
