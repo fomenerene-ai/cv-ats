@@ -10,6 +10,13 @@
     "candidatures": "Candidatures"
   },
   "accueil": {
+    "ouvrirSuivi": "Voir le tableau",
+    "suivi": "Mon suivi",
+    "recent": "Dernier CV modifié",
+    "relances": "À relancer",
+    "entretiens": "En entretien",
+    "aucunDossier": "Aucune candidature dans cette catégorie.",
+    "dateRelance": "Relance prévue le {{date}}",
     "ouvrirCourt": "Ouvrir",
     "contenu": "Rédigez votre CV",
     "contenuAide": "Complétez les rubriques à votre rythme. Les modifications sont enregistrées automatiquement.",

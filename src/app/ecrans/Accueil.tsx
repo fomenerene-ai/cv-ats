@@ -1,6 +1,8 @@
 import { IllustrationCv } from '../composants/IllustrationCv';
 import { Icone } from '../composants/Icone';
-import { useState, type FormEvent } from 'react';
+import { SuiviAccueil } from '../composants/SuiviAccueil';
+import { aujourdhui } from '../../features/candidatures/rappels';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -17,6 +19,16 @@ export function Accueil() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
+  const [jour, setJour] = useState(() => aujourdhui());
+  useEffect(() => {
+    const actualiser = () => setJour(aujourdhui());
+    const timer = window.setInterval(actualiser, 60_000);
+    document.addEventListener('visibilitychange', actualiser);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', actualiser);
+    };
+  }, []);
   const [nom, setNom] = useState('');
   const [langue, setLangue] = useState<Langue>(i18n.language === 'en' ? 'en' : 'fr');
   const [idModele, setIdModele] = useState('generaliste');
@@ -51,14 +63,14 @@ export function Accueil() {
             </span>
           )}
         </h1>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/realisations" className="secondaire">
+        <div className="flex w-full gap-2 sm:w-auto">
+          <Link to="/realisations" className="secondaire max-sm:flex-1 max-sm:gap-1 max-sm:px-2">
             <Icone nom="banque" taille={18} />
             {t('banque.titre')}
           </Link>
           {!vide && (
             <button
-              className="action lg:hidden"
+              className="action max-sm:gap-1 max-sm:px-2 max-sm:text-sm lg:hidden"
               type="button"
               onClick={() => document.getElementById('nom-cv')?.focus()}
             >
@@ -68,6 +80,7 @@ export function Accueil() {
           )}
         </div>
       </div>
+      {cvs && <SuiviAccueil jour={jour} sansCv={vide} />}
       {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
           « aucun CV » à la liste sous les yeux de l'utilisateur. */}
       <div
@@ -102,6 +115,11 @@ export function Accueil() {
                       <span className="block font-semibold leading-snug group-hover:text-accent sm:text-lg">
                         {cv.nom}
                       </span>
+                      {cv.id === cvs[0]?.id && (
+                        <span className="mt-1 block text-xs font-semibold text-accent">
+                          {t('accueil.recent')}
+                        </span>
+                      )}
                       <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
                         <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-bold">
                           {cv.langue.toUpperCase()}

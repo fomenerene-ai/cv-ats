@@ -10,6 +10,13 @@
     "candidatures": "Applications"
   },
   "accueil": {
+    "ouvrirSuivi": "View board",
+    "suivi": "My activity",
+    "recent": "Last edited",
+    "relances": "Follow up",
+    "entretiens": "Interviewing",
+    "aucunDossier": "No applications in this category.",
+    "dateRelance": "Follow-up due {{date}}",
     "ouvrirCourt": "Open",
     "contenu": "Write your resume",
     "contenuAide": "Fill in each section at your own pace. Changes are saved automatically.",
