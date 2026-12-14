@@ -26,25 +26,12 @@ export function Layout() {
       <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:py-3 lg:px-7">
           <p className="flex items-center gap-2 text-lg font-bold tracking-tight sm:text-xl">
-            <svg aria-hidden="true" width="34" height="36" viewBox="0 0 36 38" fill="none">
-              <rect
-                x="1"
-                y="6"
-                width="25"
-                height="29"
-                rx="6"
-                transform="rotate(-8 1 6)"
-                fill="#a2bcff"
-              />
-              <rect x="7" y="4" width="28" height="32" rx="7" fill="#2552ce" />
-              <path
-                d="M14 12h14m-14 5h8m-7 8 4 4 9-9"
-                stroke="white"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img
+              src={import.meta.env.BASE_URL + 'icons/icon-192.png'}
+              width="36"
+              height="36"
+              alt=""
+            />
             {t('app.nom')}
           </p>
           <nav aria-label={t('app.navigation')} className="flex gap-1 sm:ml-5 sm:mr-auto">
