@@ -1,3 +1,4 @@
+import { ProfilReference } from '../composants/ProfilReference';
 import { VersionApplication } from '../composants/VersionApplication';
 import { Icone } from '../composants/Icone';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -94,6 +95,7 @@ export function Parametres() {
       </section>
 
       <VersionApplication />
+      <ProfilReference />
 
       <SectionIa />
 

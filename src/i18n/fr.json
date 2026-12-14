@@ -1,4 +1,27 @@
 {
+  "reference": {
+    "titre": "Profil de référence",
+    "aide": "Enregistrez vos coordonnées et votre titre sur cet appareil. Dans chaque CV, ouvrez Coordonnées pour choisir les changements à appliquer. Le profil est inclus dans vos sauvegardes.",
+    "creer": "Créer mon profil",
+    "modifier": "Modifier le profil",
+    "source": "Préremplir à partir d’un CV",
+    "choisir": "Choisir un CV",
+    "sauver": "Enregistrer le profil",
+    "retirer": "Supprimer le profil",
+    "confirmer": "Supprimer le profil de référence ? Les CV resteront inchangés.",
+    "enregistre": "Profil enregistré. Aucun CV n’a été modifié.",
+    "supprime": "Profil supprimé.",
+    "erreur": "Enregistrement impossible. Réessayez.",
+    "comparer": "Comparer avec mon profil",
+    "selection": "Cochez les changements à appliquer uniquement à ce CV. Les champs vides du profil sont ignorés.",
+    "identique": "Les champs renseignés correspondent déjà à ce CV.",
+    "avant": "Avant : {{valeur}}",
+    "apres": "Après : {{valeur}}",
+    "vide": "Non renseigné",
+    "appliquer_zero": "Appliquer la sélection",
+    "appliquer_one": "Appliquer 1 champ",
+    "appliquer_other": "Appliquer {{count}} champs"
+  },
   "classement": {
     "titre": "Afficher les CV",
     "actifs": "Actifs",

@@ -1,4 +1,27 @@
 {
+  "reference": {
+    "titre": "Reference profile",
+    "aide": "Keep your contact details and job title on this device. Open Contact details in each resume to choose which changes to apply. Your profile is included in backups.",
+    "creer": "Create my profile",
+    "modifier": "Edit profile",
+    "source": "Fill from a resume",
+    "choisir": "Choose a resume",
+    "sauver": "Save profile",
+    "retirer": "Delete profile",
+    "confirmer": "Delete your reference profile? Your resumes will stay unchanged.",
+    "enregistre": "Profile saved. No resumes were changed.",
+    "supprime": "Profile deleted.",
+    "erreur": "Unable to save. Try again.",
+    "comparer": "Compare with my profile",
+    "selection": "Select which changes to apply to this resume only. Empty profile fields are ignored.",
+    "identique": "All completed fields already match this resume.",
+    "avant": "Before: {{valeur}}",
+    "apres": "After: {{valeur}}",
+    "vide": "Empty",
+    "appliquer_zero": "Apply selection",
+    "appliquer_one": "Apply 1 field",
+    "appliquer_other": "Apply {{count}} fields"
+  },
   "classement": {
     "titre": "Show resumes",
     "actifs": "Active",
