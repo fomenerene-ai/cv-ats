@@ -1,4 +1,16 @@
 {
+  "exemple": {
+    "titre": "Associer un exemple",
+    "aide": "Les exemples qui reprennent des mots de l’offre apparaissent en premier. Vérifiez le lien avant de le valider. Le texte du CV reste inchangé.",
+    "chercher": "Rechercher dans les expériences et la banque",
+    "valider": "Valider le lien",
+    "retenu": "Exemple retenu",
+    "changer": "Changer",
+    "delier": "Dissocier",
+    "vide": "Aucun résultat. Essayez un autre mot.",
+    "absent": "Ajoutez une expérience au CV ou une réalisation à la banque pour illustrer cet extrait.",
+    "chargement": "Chargement des réalisations…"
+  },
   "exigences": {
     "titre": "Exigences de l’offre",
     "aide": "Ajustez les priorités suggérées sans changer le score ATS. Vos choix s’effacent si vous modifiez l’annonce ou quittez le CV.",

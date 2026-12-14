@@ -1,3 +1,5 @@
+import { AssocierExemple } from './AssocierExemple';
+import type { Cv } from '../../../schema';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icone } from '../../../app/composants/Icone';
@@ -5,7 +7,7 @@ import { champ } from '../../editeur/champs/styles';
 import { normaliser } from '../texte';
 
 type Niveau = 'requis' | 'souhaite' | 'incertain';
-type Choix = { niveau?: Niveau };
+type Choix = { niveau?: Niveau; exemple?: { id: string; origine: string; texte: string } | null };
 export type Revue = Map<string, Choix>;
 
 // Repères de lecture uniquement. Une phrase ambiguë reste à classer par le lecteur.
@@ -31,15 +33,18 @@ const couleurs = {
   incertain: 'bg-slate-100 text-slate-700',
 };
 export function Exigences({
+  cv,
   texte,
   revue,
   onChanger,
 }: {
+  cv: Cv;
   texte: string;
   revue: Revue;
   onChanger: (v: Revue) => void;
 }) {
   const { t } = useTranslation();
+  const [ouvert, ouvrir] = useState<string | null>(null);
   const [filtre, filtrer] = useState<Niveau | null>(null);
   const [limite, afficher] = useState(6);
   const phrases = Array.from(
@@ -104,6 +109,7 @@ export function Exigences({
         </div>
         <ol className="space-y-3">
           {visibles.slice(0, limite).map(({ phrase, niveau }, i) => {
+            const exemple = revue.get(phrase)?.exemple;
             const changer = (choix: Choix) =>
               onChanger(new Map(revue).set(phrase, { ...revue.get(phrase), ...choix }));
             return (
@@ -128,6 +134,49 @@ export function Exigences({
                     ))}
                   </select>
                 </label>
+                {exemple && (
+                  <div className="rounded-xl bg-teal-50 p-3 text-teal-950">
+                    <p className="mb-1 flex items-center gap-1 font-semibold">
+                      <Icone nom="valider" taille={16} />
+                      {t('exemple.retenu')}
+                    </p>
+                    <p className="text-xs font-medium">{exemple.origine}</p>
+                    <p>{exemple.texte}</p>
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="secondaire flex-1"
+                    onClick={() => ouvrir(phrase)}
+                  >
+                    <Icone nom="banque" taille={16} />
+                    {t(exemple ? 'exemple.changer' : 'exemple.titre')}
+                    <span className="sr-only">{i + 1}</span>
+                  </button>
+                  {exemple && (
+                    <button
+                      type="button"
+                      className="px-2 font-semibold text-accent hover:underline"
+                      onClick={() => changer({ exemple: null })}
+                    >
+                      {t('exemple.delier')}
+                      <span className="sr-only"> {i + 1}</span>
+                    </button>
+                  )}
+                </div>
+                {ouvert === phrase && (
+                  <AssocierExemple
+                    cv={cv}
+                    phrase={phrase}
+                    choix={exemple?.id}
+                    onValider={(v) => {
+                      changer({ exemple: v });
+                      ouvrir(null);
+                    }}
+                    onFermer={() => ouvrir(null)}
+                  />
+                )}
               </li>
             );
           })}

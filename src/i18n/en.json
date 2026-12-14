@@ -1,4 +1,16 @@
 {
+  "exemple": {
+    "titre": "Link an example",
+    "aide": "Examples that share words with the posting appear first. Verify the match before confirming. The resume text stays unchanged.",
+    "chercher": "Search experience and saved achievements",
+    "valider": "Confirm link",
+    "retenu": "Selected example",
+    "changer": "Change",
+    "delier": "Unlink",
+    "vide": "No results. Try a different word.",
+    "absent": "Add work experience to the resume or save an achievement to illustrate this excerpt.",
+    "chargement": "Loading achievements…"
+  },
   "exigences": {
     "titre": "Job requirements",
     "aide": "Priorities are suggested from the wording of the job posting. Adjusting them does not affect the ATS score. Your choices reset when you edit the posting text or leave this resume.",

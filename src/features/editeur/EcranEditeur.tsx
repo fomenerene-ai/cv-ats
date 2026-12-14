@@ -141,6 +141,7 @@ export function EcranEditeur() {
       exigences={
         offre.champs.texte.trim() && (
           <Exigences
+            cv={cv}
             key={offre.champs.texte}
             texte={offre.champs.texte}
             revue={revue}
