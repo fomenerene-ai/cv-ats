@@ -86,6 +86,15 @@
     "version": "Version {{version}}"
   },
   "maj": {
+    "titre": "Mises à jour",
+    "verifier": "Vérifier les mises à jour",
+    "controle": "Vérification en cours…",
+    "installation": "Téléchargement en cours…",
+    "actuelle": "Aucune mise à jour disponible.",
+    "indisponible": "Vérification indisponible. Réessayez après avoir rechargé la page.",
+    "erreur": "La vérification a échoué. Vérifiez votre connexion et réessayez.",
+    "deconnecte": "Connectez-vous à Internet pour vérifier les mises à jour.",
+    "build": "Édition {{id}}",
     "disponible": "Nouvelle version disponible.",
     "installer": "Mettre à jour",
     "plusTard": "Plus tard",

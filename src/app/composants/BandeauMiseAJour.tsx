@@ -1,15 +1,15 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useRegisterSW } from 'virtual:pwa-register/react';
+import type { useRegisterSW } from 'virtual:pwa-register/react';
 
 /** Propose la nouvelle version sans l'imposer : l'ancienne reste active hors ligne. */
-export function BandeauMiseAJour() {
+export function BandeauMiseAJour({ maj }: { maj: ReturnType<typeof useRegisterSW> }) {
   const { t } = useTranslation();
   const {
     needRefresh: [majDispo, setMajDispo],
     offlineReady: [pretHorsLigne, setPretHorsLigne],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = maj;
 
   // Simple information : disparaît seule après quelques secondes.
   useEffect(() => {
@@ -22,6 +22,8 @@ export function BandeauMiseAJour() {
 
   return (
     <div
+      id="bandeau-maj"
+      tabIndex={-1}
       role="status"
       className="pointer-events-none relative mx-auto my-2 w-[calc(100%-2rem)] max-w-2xl flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/95 p-3 text-sm text-white shadow-lg [&_button]:pointer-events-auto"
     >

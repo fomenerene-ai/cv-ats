@@ -86,6 +86,15 @@
     "version": "Version {{version}}"
   },
   "maj": {
+    "titre": "Updates",
+    "verifier": "Check for updates",
+    "controle": "Checking for updates…",
+    "installation": "Downloading the update…",
+    "actuelle": "No updates available.",
+    "indisponible": "Updates unavailable. Reload the page and try again.",
+    "erreur": "Update check failed. Check your connection and try again.",
+    "deconnecte": "Connect to the internet to check for updates.",
+    "build": "Build {{id}}",
     "disponible": "A new version is available.",
     "installer": "Update",
     "plusTard": "Later",
