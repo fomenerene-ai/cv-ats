@@ -1,3 +1,4 @@
+import { Exigences, type Revue } from '../ats/ui/Exigences';
 import { Relecture } from './Relecture';
 import { CadreApercu } from './CadreApercu';
 import { AideIa } from '../ia/AideIa';
@@ -66,6 +67,13 @@ export function EcranEditeur() {
   const [export_, setExport] = useState<'repos' | 'encours' | 'erreur'>('repos');
   const pdf = usePdf(cv && cv.id === id ? cv : null);
   const offre = useOffre(cv && cv.id === id ? cv : null);
+  // Conservée entre les onglets, uniquement tant que ce CV et cette offre restent ouverts.
+  const [revue, setRevue] = useState<Revue>(() => new Map());
+  const [source, setSource] = useState({ id, texte: offre.champs.texte });
+  if (source.id !== id || source.texte !== offre.champs.texte) {
+    setSource({ id, texte: offre.champs.texte });
+    if (revue.size) setRevue(new Map());
+  }
   const { motsClesIa, utiliserIa } = offre.champs;
   const enrichis = useMemo(
     () => (utiliserIa && motsClesIa?.length ? motsClesDepuisIa(motsClesIa) : undefined),
@@ -130,6 +138,16 @@ export function EcranEditeur() {
       analyse={ats.analyse}
       calcul={ats.calcul || pdf.etat === 'calcul'}
       erreur={ats.erreur ?? pdf.erreur}
+      exigences={
+        offre.champs.texte.trim() && (
+          <Exigences
+            key={offre.champs.texte}
+            texte={offre.champs.texte}
+            revue={revue}
+            onChanger={setRevue}
+          />
+        )
+      }
       offre={offre.champs}
       onOffre={offre.maj}
       onAller={allerAuChamp}

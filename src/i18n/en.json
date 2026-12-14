@@ -1,4 +1,16 @@
 {
+  "exigences": {
+    "titre": "Job requirements",
+    "aide": "Priorities are suggested from the wording of the job posting. Adjusting them does not affect the ATS score. Your choices reset when you edit the posting text or leave this resume.",
+    "requis": "Required",
+    "souhaite": "Preferred",
+    "incertain": "Unsorted",
+    "nombre_one": "{{count}} excerpt",
+    "nombre_other": "{{count}} excerpts",
+    "priorite": "Priority",
+    "tout": "Show all",
+    "suite": "Show more excerpts"
+  },
   "relecture": {
     "titre": "Before export",
     "points_one": "1 item to check",

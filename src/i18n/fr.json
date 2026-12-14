@@ -1,4 +1,16 @@
 {
+  "exigences": {
+    "titre": "Exigences de l’offre",
+    "aide": "Ajustez les priorités suggérées sans changer le score ATS. Vos choix s’effacent si vous modifiez l’annonce ou quittez le CV.",
+    "requis": "Indispensable",
+    "souhaite": "Souhaité",
+    "incertain": "À classer",
+    "nombre_one": "{{count}} extrait",
+    "nombre_other": "{{count}} extraits",
+    "priorite": "Priorité",
+    "tout": "Tout afficher",
+    "suite": "Voir plus d’extraits"
+  },
   "relecture": {
     "titre": "Avant l’export",
     "points_one": "1 point à vérifier",
