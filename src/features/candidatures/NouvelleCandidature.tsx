@@ -1,3 +1,4 @@
+import { doublons } from './doublons';
 import { classementCv } from '../../db/classement';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState, type FormEvent } from 'react';
@@ -21,7 +22,11 @@ export interface Prerempli {
 
 /** Création rapide : coller l'offre, vérifier poste et entreprise, choisir le CV. */
 export function NouvelleCandidature() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const candidatures = useLiveQuery(() => db.candidatures.orderBy('majLe').reverse().toArray(), []);
+  const [accord, confirmer] = useState('');
+  const [creation, enCours] = useState(false);
+  const [erreur, signaler] = useState(false);
   const navigate = useNavigate();
   const p = (useLocation().state as { prerempli?: Prerempli } | null)?.prerempli;
   const cvs = useLiveQuery(async () => {
@@ -53,16 +58,32 @@ export function NouvelleCandidature() {
     }
   };
 
+  const proches = doublons(candidatures ?? [], { poste, entreprise, url });
+  const signature = JSON.stringify([poste, entreprise, url, proches.map((x) => x.c.id)]);
+  const bloque =
+    creation ||
+    !candidatures ||
+    !cvs ||
+    (!poste.trim() && !entreprise.trim()) ||
+    (proches.length > 0 && accord !== signature);
   async function creer(e: FormEvent) {
     e.preventDefault();
-    const c = await creerCandidature({
-      entreprise,
-      poste,
-      url,
-      texteOffre: offre,
-      cvId: cvId || null,
-    });
-    await navigate(`/candidatures/${c.id}`, { replace: true });
+    if (bloque) return;
+    signaler(false);
+    enCours(true);
+    try {
+      const c = await creerCandidature({
+        entreprise,
+        poste,
+        url,
+        texteOffre: offre,
+        cvId: cvId || null,
+      });
+      await navigate(`/candidatures/${c.id}`, { replace: true });
+    } catch {
+      signaler(true);
+      enCours(false);
+    }
   }
 
   return (
@@ -125,11 +146,51 @@ export function NouvelleCandidature() {
             ))}
           </select>
         </div>
-        <button
-          type="submit"
-          className="action w-full"
-          disabled={!poste.trim() && !entreprise.trim()}
-        >
+        {proches.length > 0 && (
+          <section
+            aria-labelledby="titre-doublons"
+            className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+          >
+            <p role="status" id="titre-doublons" className="font-semibold">
+              {t('doublons.nombre', { count: proches.length })}
+            </p>
+            <ul className="max-h-56 divide-y divide-amber-200 overflow-auto p-1">
+              {proches.map(({ c, lien }) => (
+                <li key={c.id}>
+                  <Link
+                    to={'/candidatures/' + c.id}
+                    className="w-full justify-between gap-2 rounded-lg py-2 hover:underline"
+                  >
+                    <span className="min-w-0">
+                      <strong className="block text-accent">
+                        {[c.poste, c.entreprise].filter(Boolean).join(' · ') || t('cand.sansTitre')}
+                      </strong>
+                      {t(lien ? 'doublons.lien' : 'doublons.poste')} ·{' '}
+                      {t('cand.statuts.' + c.statut)} ·{' '}
+                      {new Date(c.creeLe).toLocaleDateString(i18n.language)}
+                    </span>
+                    <Icone nom="suite" taille={17} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <label className="flex cursor-pointer items-center gap-3 font-medium">
+              <input
+                type="checkbox"
+                className="size-5 accent-accent"
+                checked={accord === signature}
+                onChange={(e) => confirmer(e.target.checked ? signature : '')}
+              />
+              {t('doublons.confirmer')}
+            </label>
+          </section>
+        )}
+        {erreur && (
+          <p role="alert" className="text-sm text-red-700">
+            {t('doublons.erreur')}
+          </p>
+        )}
+        <button type="submit" className="action w-full" disabled={bloque}>
           {t('cand.creer')}
         </button>
       </form>

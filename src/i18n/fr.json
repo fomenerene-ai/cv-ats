@@ -1,4 +1,12 @@
 {
+  "doublons": {
+    "nombre_one": "Une candidature similaire existe déjà",
+    "nombre_other": "{{count}} candidatures similaires trouvées",
+    "lien": "Même lien d’offre",
+    "poste": "Même poste et même entreprise",
+    "confirmer": "Créer une candidature distincte malgré la ressemblance",
+    "erreur": "Création impossible. Vérifiez les champs et réessayez."
+  },
   "reference": {
     "titre": "Profil de référence",
     "aide": "Enregistrez vos coordonnées et votre titre sur cet appareil. Dans chaque CV, ouvrez Coordonnées pour choisir les changements à appliquer. Le profil est inclus dans vos sauvegardes.",

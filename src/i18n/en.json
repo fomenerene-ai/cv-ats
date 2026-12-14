@@ -1,4 +1,12 @@
 {
+  "doublons": {
+    "nombre_one": "One similar application already exists",
+    "nombre_other": "{{count}} similar applications found",
+    "lien": "Same job link",
+    "poste": "Same role and employer",
+    "confirmer": "Create a separate application despite the similarity",
+    "erreur": "Unable to create the application. Check the fields and try again."
+  },
   "reference": {
     "titre": "Reference profile",
     "aide": "Keep your contact details and job title on this device. Open Contact details in each resume to choose which changes to apply. Your profile is included in backups.",
