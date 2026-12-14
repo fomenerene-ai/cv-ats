@@ -1,4 +1,18 @@
 {
+  "fpa": {
+    "titre": "Analyste FP&A",
+    "groupes": [
+      "Élaboration du budget",
+      "Prévisions financières",
+      "Analyse des écarts",
+      "Outils de planification et de reporting"
+    ],
+    "pistes": [
+      "Budget : précisez le périmètre, votre rôle et les hypothèses que vous avez suivies.",
+      "Prévisions : indiquez la fréquence des révisions et les indicateurs projetés.",
+      "Écarts : comparez le réalisé au budget, expliquez une cause et la décision prise. Utilisez uniquement des chiffres vérifiables."
+    ]
+  },
   "agenda": {
     "titre": "Calendrier",
     "tableau": "Tableau",

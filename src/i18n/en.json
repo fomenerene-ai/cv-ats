@@ -1,4 +1,18 @@
 {
+  "fpa": {
+    "titre": "FP&A Analyst",
+    "groupes": [
+      "Budget preparation",
+      "Financial forecasting",
+      "Variance analysis",
+      "Planning and reporting tools"
+    ],
+    "pistes": [
+      "Budgeting: specify the scope, your role and the assumptions you tracked.",
+      "Forecasting: state how often you revised forecasts and which metrics you projected.",
+      "Variances: compare actuals with the budget, explain a driver and the resulting decision. Use only verifiable figures."
+    ]
+  },
   "agenda": {
     "titre": "Calendar",
     "tableau": "Board",
