@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Route, Routes } from 'react-router';
+import { Installation } from './ecrans/Installation';
 import { Layout } from './Layout';
 import { Accueil } from './ecrans/Accueil';
 import { Parametres } from './ecrans/Parametres';
@@ -79,6 +80,7 @@ export function App() {
         />
         <Route element={<Layout />}>
           <Route index element={<Accueil />} />
+          <Route path="installation" element={<Installation />} />
           <Route
             path="cv/:id"
             element={

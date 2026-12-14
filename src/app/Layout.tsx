@@ -1,7 +1,8 @@
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useEffect } from 'react';
 import { Icone } from './composants/Icone';
-import { NavLink, Outlet } from 'react-router';
+import { useInstallation } from './composants/useInstallation';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
 import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
@@ -14,6 +15,8 @@ const lien = ({ isActive }: { isActive: boolean }) =>
 export function Layout() {
   const { t } = useTranslation();
   const enLigne = useEnLigne();
+  const { installee } = useInstallation();
+  const { pathname } = useLocation();
   const maj = useRegisterSW();
   useEffect(() => {
     void useIaStore.getState().charger();
@@ -62,6 +65,15 @@ export function Layout() {
             <Icone nom="securite" className="text-teal-700" taille={18} />
             {t('app.local')}
           </p>
+          {pathname === '/' && !installee && (
+            <Link
+              to="/installation"
+              className="installer ml-auto gap-1.5 rounded-xl bg-accent-light px-3 text-[13px] font-semibold text-accent hover:underline sm:ml-0"
+            >
+              <Icone nom="telecharger" taille={17} />
+              {t('installation.acces')}
+            </Link>
+          )}
         </div>
       </header>
       {!enLigne && (

@@ -229,6 +229,13 @@ body {
     box-shadow: 0 -4px 16px #13275b0c;
   }
 }
+@media (width < 40rem) {
+  header nav:has(~ .installer) {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }

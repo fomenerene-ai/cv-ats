@@ -142,6 +142,45 @@
     "inverse": "La fin précède le début",
     "double": "Doublon possible"
   },
+  "installation": {
+    "acces": "Installer l’app",
+    "titre": "Installer CV ATS",
+    "intro": "Ouvrez CV ATS depuis votre écran d’accueil. Si vous avez déjà des CV, exportez une sauvegarde dans Paramètres avant de continuer.",
+    "action": "Installer sur cet appareil",
+    "attente": "Confirmation en cours…",
+    "acceptee": "Installation demandée. Attendez l’apparition de l’icône CV ATS.",
+    "faite": "CV ATS est installée. Ouvrez-la depuis son icône.",
+    "autonome": "CV ATS est ouverte en mode application.",
+    "annulee": "Installation annulée. Vous pouvez réessayer depuis le menu du navigateur.",
+    "erreur": "La fenêtre d’installation ne s’est pas ouverte. Utilisez le menu du navigateur.",
+    "manuel": "Installation depuis le navigateur",
+    "choix": "Choisir un appareil",
+    "android": "Android",
+    "apple": "iPhone et iPad",
+    "ordinateur": "Ordinateur",
+    "etapes": {
+      "android": [
+        "Ouvrez ce site dans Chrome, puis touchez le menu ⋮.",
+        "Sélectionnez « Installer et créer un raccourci » ou « Ajouter à l’écran d’accueil », selon la version.",
+        "Choisissez « Installer » si cette option est proposée, puis confirmez."
+      ],
+      "apple": [
+        "Ouvrez ce site dans Safari et touchez Partager. Si nécessaire, ouvrez d’abord le menu Plus.",
+        "Choisissez « Sur l’écran d’accueil ». Si l’option manque, ouvrez « Modifier les actions ».",
+        "Activez « Ouvrir comme app web » si proposé, puis touchez « Ajouter »."
+      ],
+      "ordinateur": [
+        "Ouvrez ce site dans Chrome ou Edge.",
+        "Cherchez l’icône d’installation dans la barre d’adresse ou la commande d’installation dans le menu du navigateur.",
+        "Confirmez l’installation de CV ATS."
+      ]
+    },
+    "aide": "Si aucune option n’apparaît, vérifiez si CV ATS est déjà installée ou ouvrez le site dans un navigateur compatible, hors navigation privée.",
+    "donnees": "Gardez une copie de vos CV",
+    "sauvegarde": "Vos CV restent sur cet appareil. Si la liste est vide, vérifiez le navigateur utilisé. Importer une sauvegarde remplace les CV et les candidatures déjà présents dans l’app.",
+    "reglages": "Accéder aux paramètres",
+    "retour": "Retour à mes CV"
+  },
   "app": {
     "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",
