@@ -142,6 +142,52 @@
     "inverse": "End date precedes start date",
     "double": "Possible duplicate"
   },
+  "installation": {
+    "acces": "Install app",
+    "titre": "Install CV ATS",
+    "intro": "Launch CV ATS from your home screen. If you already have resumes, export a backup in Settings first.",
+    "action": "Install on this device",
+    "attente": "Waiting for confirmation…",
+    "acceptee": "Installation requested. Wait for the CV ATS icon to appear.",
+    "faite": "CV ATS is installed. Open it from its icon.",
+    "autonome": "CV ATS is running in app mode.",
+    "annulee": "Installation canceled. You can try again from your browser menu.",
+    "erreur": "The installation prompt could not open. Use the browser menu.",
+    "manuel": "Install from your browser",
+    "choix": "Choose a device",
+    "android": "Android",
+    "apple": "iPhone and iPad",
+    "ordinateur": "Computer",
+    "etapes": {
+      "android": [
+        "Open this site in Chrome and tap the ⋮ menu.",
+        "Choose “Install and create shortcut” or “Add to Home screen”, depending on your version.",
+        "Choose “Install” if available, then confirm."
+      ],
+      "apple": [
+        "Open this site in Safari and tap Share. Open the More menu first if needed.",
+        "Choose “Add to Home Screen”. If it is missing, tap “Edit Actions”.",
+        "Turn on “Open as Web App” if available, then tap “Add”."
+      ],
+      "ordinateur": [
+        "Open this site in Chrome or Edge.",
+        "Look for the install icon in the address bar or the installation command in the browser menu.",
+        "Confirm installation of CV ATS."
+      ]
+    },
+    "aide": "If the option is missing, check whether CV ATS is already installed or open the site in a supported browser outside private mode.",
+    "donnees": "Keep a copy of your resumes",
+    "sauvegarde": "Your resumes stay on this device. If the list is empty, check which browser you used. Importing a backup replaces the resumes and applications already in the app.",
+    "reglages": "Go to settings",
+    "retour": "Back to my resumes"
+  },
+  "modeLocal": {
+    "titre": "Mobile app",
+    "attente": "Preparing offline access…",
+    "pret": "Ready for offline use",
+    "inconnu": "Offline access is unconfirmed. Reopen the app while online to try again.",
+    "info": "You can create resumes and run ATS checks offline. AI features require internet access."
+  },
   "app": {
     "local": "Resumes saved on this device",
     "nom": "CV ATS",
