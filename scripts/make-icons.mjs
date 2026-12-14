@@ -1,37 +1,43 @@
-// Génère les icônes PWA à partir d'un SVG : node scripts/make-icons.mjs
+// Génère les icônes de CV ATS et le favicon avec npm run icons.
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 
-const ACCENT = '#1F3A5F';
-
-/** Feuille de CV stylisée. `marge` en fraction : zone sûre des icônes maskable. */
-function svg(taille, marge = 0, coins = true) {
-  const s = taille;
-  const z = s * (1 - 2 * marge);
-  const o = s * marge;
-  const u = z / 64;
-  const x = (v) => o + v * u;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
-  <rect width="${s}" height="${s}" ${coins ? `rx="${s * 0.19}"` : ''} fill="${ACCENT}"/>
-  <rect x="${x(16)}" y="${x(12)}" width="${32 * u}" height="${40 * u}" rx="${3 * u}" fill="#fff"/>
-  <rect x="${x(21)}" y="${x(19)}" width="${22 * u}" height="${3 * u}" rx="${1.5 * u}" fill="${ACCENT}"/>
-  <rect x="${x(21)}" y="${x(27)}" width="${18 * u}" height="${2 * u}" rx="${u}" fill="#94A3B8"/>
-  <rect x="${x(21)}" y="${x(33)}" width="${22 * u}" height="${2 * u}" rx="${u}" fill="#94A3B8"/>
-  <rect x="${x(21)}" y="${x(39)}" width="${14 * u}" height="${2 * u}" rx="${u}" fill="#94A3B8"/>
-</svg>`;
+// Le système applique son propre contour aux icônes Apple et maskable.
+function svg(taille, echelle = 1, coins = true) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${taille}" height="${taille}" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fond" x2="1" y2="1">
+      <stop stop-color="#0024ff"/>
+      <stop offset=".46" stop-color="#0508da"/>
+      <stop offset="1" stop-color="#02048b"/>
+    </linearGradient>
+    <linearGradient id="pli" x2=".8" y2="1">
+      <stop stop-color="#a8bdff"/>
+      <stop offset="1" stop-color="#7895ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="${coins ? 26 : 0}" fill="url(#fond)"/>
+  <g transform="translate(64 64) scale(${echelle}) translate(-64 -64)">
+    <path fill="#fff" d="M38 25H76L91 41V54L64 81L56 73A8.5 8.5 0 0 0 44 85L58 99A8.5 8.5 0 0 0 70 99L91 78V96A8 8 0 0 1 83 104H38A8 8 0 0 1 30 96V33A8 8 0 0 1 38 25Z"/>
+    <path fill="url(#pli)" d="M76 25Q77 25 79 27L89 38Q91 40 91 41H81Q76 41 76 36Z"/>
+    <path fill="none" stroke="#0413e8" stroke-width="6" stroke-linecap="round" d="M40 43H71M40 55H61"/>
+    <path fill="none" stroke="#00f5bd" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" d="M50 79L64 93L101 56"/>
+  </g>
+</svg>\n`;
 }
 
 const sorties = [
   ['public/icons/icon-192.png', svg(192)],
   ['public/icons/icon-512.png', svg(512)],
-  ['public/icons/icon-maskable-512.png', svg(512, 0.12, false)],
-  ['public/icons/apple-touch-icon.png', svg(180, 0.06, false)],
-  // Extension navigateur (Phase 6)
-  ...[16, 32, 48, 128].map((t) => [`extension/public/icons/${t}.png`, svg(t)]),
+  // Tout le symbole reste dans le cercle central de rayon 40 %.
+  ['public/icons/icon-maskable-512.png', svg(512, 0.96, false)],
+  ['public/icons/apple-touch-icon.png', svg(180, 1, false)],
+  ...[16, 32, 48, 128].map((t) => [`extension/public/icons/${t}.png`, svg(t, 1.16)]),
 ];
 
 await mkdir('public/icons', { recursive: true });
 await mkdir('extension/public/icons', { recursive: true });
+await writeFile('public/favicon.svg', svg(64, 1.16));
 for (const [fichier, contenu] of sorties) {
   await sharp(Buffer.from(contenu)).png().toFile(fichier);
   console.log('écrit', fichier);
