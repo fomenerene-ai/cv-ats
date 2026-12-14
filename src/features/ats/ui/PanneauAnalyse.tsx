@@ -83,9 +83,14 @@ function Score({ analyse }: { analyse: Analyse }) {
   const { t } = useTranslation();
   const { global, parCategorie } = analyse.score;
   return (
-    <section className={`surface p-4 ${HAUTEUR_SCORE}`} aria-labelledby="titre-score">
+    <section
+      className={`surface bg-linear-to-br from-white via-white to-accent-light p-4 ${HAUTEUR_SCORE}`}
+      aria-labelledby="titre-score"
+    >
       <div className="flex items-center gap-4">
-        <div className={`relative grid size-24 shrink-0 place-items-center ${couleur(global)}`}>
+        <div
+          className={`relative grid size-24 shrink-0 place-items-center rounded-full bg-white shadow-sm ring-4 ring-white ${couleur(global)}`}
+        >
           <svg
             viewBox="0 0 100 100"
             className="absolute inset-0 -rotate-90"
@@ -106,7 +111,7 @@ function Score({ analyse }: { analyse: Analyse }) {
           </svg>
           <div className="text-center">
             <span
-              className="block text-[32px] leading-none font-bold tracking-tight"
+              className="block text-[32px] tabular-nums leading-none font-bold tracking-tight"
               data-testid="score-global"
             >
               {global}
@@ -115,7 +120,7 @@ function Score({ analyse }: { analyse: Analyse }) {
           </div>
         </div>
         <div className="min-w-0">
-          <h2 id="titre-score" className="text-xl font-bold">
+          <h2 id="titre-score" className="text-[22px] font-bold">
             {t('ats.score')}
           </h2>
           <button
@@ -135,7 +140,7 @@ function Score({ analyse }: { analyse: Analyse }) {
       </div>
       <p className="mt-3 text-[13px] leading-5 text-slate-600">{t('ats.intro')}</p>
       {parCategorie.offre === null && (
-        <p className="mt-3 rounded-xl bg-accent-light p-3 text-sm text-blue-950">
+        <p className="mt-3 rounded-xl border border-violet-200 bg-white/80 p-3 text-sm text-indigo-950">
           {t('ats.sansOffre')}
         </p>
       )}

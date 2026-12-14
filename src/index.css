@@ -186,7 +186,11 @@ body {
     font-size: 18px;
     font-weight: 700;
   }
-  .titre-bloc svg {
+  .titre-bloc > svg {
+    box-sizing: content-box;
+    padding: 8px;
+    border-radius: 11px;
+    background: var(--color-accent-light);
     color: var(--color-accent);
   }
   .navigation {
@@ -247,7 +251,7 @@ html:has(dialog[open]) {
   }
 }
 .planche {
-  background: #e8edf5 radial-gradient(#ced7e5 0.9px, transparent 0.9px) 0 0/14px 14px;
+  background: #ebeaf5 radial-gradient(#cecae3 0.9px, transparent 0.9px) 0 0/14px 14px;
   padding-block: 0 12px;
 }
 .planche [role='status'] {
@@ -333,5 +337,68 @@ html:has(dialog[open]) {
     background: transparent;
     border: 0;
     padding: 24px var(--marge) 40px;
+  }
+}
+
+.exports-cv,
+.outils-ia {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.exports-cv > div {
+  display: flex;
+  flex-direction: column;
+}
+.exports-cv > .secondaire,
+.exports-cv details > summary {
+  min-height: 48px;
+}
+@media (width < 40rem) {
+  .exports-cv,
+  .outils-ia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    align-items: stretch;
+    width: 100%;
+  }
+  .exports-cv > div:has([role='alert']) {
+    grid-column: 1/-1;
+  }
+  .exports-cv details {
+    display: grid;
+  }
+  .exports-cv > button,
+  .exports-cv details > summary,
+  .outils-ia > span > button {
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 6px 4px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+    gap: 4px;
+  }
+  .outils-ia > span > button {
+    background: transparent;
+    border-color: transparent;
+  }
+  .outils-ia > span > button:enabled:hover {
+    background: var(--color-accent-light);
+  }
+  .outils-ia {
+    background: #eeeff7;
+    border-radius: 12px;
+  }
+}
+.exports-cv details {
+  flex: 1;
+}
+@media (width < 23rem) {
+  .outils-ia > span > button svg {
+    display: none;
   }
 }

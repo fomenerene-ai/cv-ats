@@ -155,14 +155,14 @@ export function EcranEditeur() {
     />
   );
   const classeOnglet =
-    'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-xs leading-tight font-semibold text-slate-600 hover:bg-slate-50 aria-selected:bg-accent-light aria-selected:text-accent lg:flex-row lg:gap-2 lg:text-sm';
+    'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-xs leading-tight font-semibold text-slate-600 hover:bg-accent-light aria-selected:bg-accent aria-selected:text-white aria-selected:shadow-sm lg:flex-row lg:gap-2 lg:text-sm';
   const retourVisible = retour && !large && ongletActif !== 'analyse';
   return (
     <div
       data-retour={retourVisible}
       className="editeur mx-auto max-w-7xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-7 lg:pb-6"
     >
-      <div className="mb-4 pt-2 lg:mb-6">
+      <div className="mb-4 pt-1 lg:mb-5 lg:pt-3">
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <Link to="/" className="gap-2 text-sm font-medium text-slate-600 hover:text-accent">
             <Icone nom="retour" taille={16} />
@@ -171,35 +171,39 @@ export function EcranEditeur() {
           <p
             role="status"
             aria-live="polite"
-            className={`flex items-center gap-1.5 text-[13px] font-medium ${etat === 'erreur' ? 'text-red-700' : etat === 'enregistre' ? 'text-teal-800' : 'text-accent'}`}
+            className={`flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[13px] font-semibold ${etat === 'erreur' ? 'text-red-700' : etat === 'enregistre' ? 'text-teal-800' : 'text-accent'}`}
             data-testid="etat"
           >
-            <span aria-hidden className="size-2 shrink-0 rounded-full bg-current" />
+            {etat === 'enregistre' ? (
+              <Icone nom="valider" taille={16} />
+            ) : (
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-current" />
+            )}
             {t(`fiche.etat.${etat}`, { message: erreur ?? '' })}
           </p>
         </div>
-        <div className="grid items-center gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
-          <h1 className="min-w-0 text-[23px] leading-tight font-bold tracking-tight lg:text-[28px]">
-            {cv.nom}
-          </h1>
-          <button
-            type="button"
-            className={`${boutonPrincipal} lg:col-start-3 lg:row-start-1`}
-            disabled={export_ === 'encours'}
-            onClick={() => void exporter()}
-          >
-            <Icone nom="telecharger" taille={18} />
-            {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
-          </button>
-          <div className="flex flex-wrap items-center justify-center gap-2 lg:col-start-2 lg:row-start-1">
+        <div className="grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <h1 className="min-w-0 text-2xl leading-tight font-bold lg:text-[30px]">{cv.nom}</h1>
+          <div className="exports-cv">
+            <button
+              type="button"
+              className={boutonPrincipal}
+              disabled={export_ === 'encours'}
+              onClick={() => void exporter()}
+            >
+              <Icone nom="telecharger" taille={18} />
+              {export_ === 'encours' ? t('ed.exportEnCours') : t('ed.exporter')}
+            </button>
+            <PartageCv cv={cv} />
+            <AutresExports cv={cv} />
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 lg:justify-between">
+          <div className="outils-ia">
             <TraductionCv cv={cv} />
             <ProfilLinkedin cv={cv} />
             <Coach cv={cv} />
-            <AutresExports cv={cv} />
-            <PartageCv cv={cv} />
           </div>
-        </div>
-        <div className="flex justify-center lg:justify-end">
           <AideIa id="aide-ia-editeur" />
         </div>
         <Relecture
