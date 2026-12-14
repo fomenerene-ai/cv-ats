@@ -1,4 +1,15 @@
 {
+  "relecture": {
+    "titre": "Avant l’export",
+    "points_one": "1 point à vérifier",
+    "points_other": "{{count}} points à vérifier",
+    "ok": "Aucune alerte",
+    "aide": "Vérifiez les coordonnées, les dates et les doublons possibles. Sélectionnez une ligne pour corriger le champ. L’export reste disponible.",
+    "debut": "Date de début manquante",
+    "fin": "Date de fin manquante",
+    "inverse": "La fin précède le début",
+    "double": "Doublon possible"
+  },
   "app": {
     "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",

@@ -1,4 +1,15 @@
 {
+  "relecture": {
+    "titre": "Before export",
+    "points_one": "1 item to check",
+    "points_other": "{{count}} items to check",
+    "ok": "No alerts",
+    "aide": "Check contact details, dates and possible duplicates. Select a row to edit the field. You can still export.",
+    "debut": "Missing start date",
+    "fin": "Missing end date",
+    "inverse": "End date precedes start date",
+    "double": "Possible duplicate"
+  },
   "app": {
     "local": "Resumes saved on this device",
     "nom": "CV ATS",

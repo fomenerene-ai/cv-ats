@@ -1,3 +1,4 @@
+import { Relecture } from './Relecture';
 import { CadreApercu } from './CadreApercu';
 import { AideIa } from '../ia/AideIa';
 import { Icone } from '../../app/composants/Icone';
@@ -182,6 +183,14 @@ export function EcranEditeur() {
         <div className="flex justify-center lg:justify-end">
           <AideIa id="aide-ia-editeur" />
         </div>
+        <Relecture
+          cv={cv}
+          onAller={(cible) => {
+            setRetour(false);
+            setOnglet('contenu');
+            aller(cible);
+          }}
+        />
         {export_ === 'erreur' && (
           <p className="w-full text-sm text-red-700">{t('ed.exportErreur')}</p>
         )}
