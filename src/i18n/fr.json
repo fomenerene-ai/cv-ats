@@ -1,4 +1,94 @@
 {
+  "fpa": {
+    "titre": "Analyste FP&A",
+    "groupes": [
+      "Élaboration du budget",
+      "Prévisions financières",
+      "Analyse des écarts",
+      "Outils de planification et de reporting"
+    ],
+    "pistes": [
+      "Budget : précisez le périmètre, votre rôle et les hypothèses que vous avez suivies.",
+      "Prévisions : indiquez la fréquence des révisions et les indicateurs projetés.",
+      "Écarts : comparez le réalisé au budget, expliquez une cause et la décision prise. Utilisez uniquement des chiffres vérifiables."
+    ]
+  },
+  "agenda": {
+    "titre": "Calendrier",
+    "tableau": "Tableau",
+    "champ": {
+      "limite": "Date limite de dépôt",
+      "entretien": "Date de l’entretien",
+      "heure": "Heure locale (facultative)"
+    },
+    "limite": "Date limite",
+    "entretien": "Entretien",
+    "relance": "Relance",
+    "precedent": "Mois précédent",
+    "suivant": "Mois suivant",
+    "mois": "Événements du mois",
+    "ceMois": "Mois en cours",
+    "voirMois": "Tout le mois",
+    "jour_zero": "{{date}}, aucun événement",
+    "jour_one": "{{date}}, 1 événement",
+    "jour_other": "{{date}}, {{count}} événements",
+    "vide": "Aucun événement pour cette sélection. Ajoutez une échéance ou un entretien depuis une fiche de candidature.",
+    "videJour": "Aucun événement ce jour.",
+    "erreur": "Échec de l’enregistrement de la date. Réessayez.",
+    "prochain": "Prochain entretien"
+  },
+  "doublons": {
+    "nombre_one": "Une candidature similaire existe déjà",
+    "nombre_other": "{{count}} candidatures similaires trouvées",
+    "lien": "Même lien d’offre",
+    "poste": "Même poste et même entreprise",
+    "confirmer": "Créer une candidature distincte malgré la ressemblance",
+    "erreur": "Création impossible. Vérifiez les champs et réessayez."
+  },
+  "reference": {
+    "titre": "Profil de référence",
+    "aide": "Enregistrez vos coordonnées et votre titre sur cet appareil. Dans chaque CV, ouvrez Coordonnées pour choisir les changements à appliquer. Le profil est inclus dans vos sauvegardes.",
+    "creer": "Créer mon profil",
+    "modifier": "Modifier le profil",
+    "source": "Préremplir à partir d’un CV",
+    "choisir": "Choisir un CV",
+    "sauver": "Enregistrer le profil",
+    "retirer": "Supprimer le profil",
+    "confirmer": "Supprimer le profil de référence ? Les CV resteront inchangés.",
+    "enregistre": "Profil enregistré. Aucun CV n’a été modifié.",
+    "supprime": "Profil supprimé.",
+    "erreur": "Enregistrement impossible. Réessayez.",
+    "comparer": "Comparer avec mon profil",
+    "selection": "Cochez les changements à appliquer uniquement à ce CV. Les champs vides du profil sont ignorés.",
+    "identique": "Les champs renseignés correspondent déjà à ce CV.",
+    "avant": "Avant : {{valeur}}",
+    "apres": "Après : {{valeur}}",
+    "vide": "Non renseigné",
+    "appliquer_zero": "Appliquer la sélection",
+    "appliquer_one": "Appliquer 1 champ",
+    "appliquer_other": "Appliquer {{count}} champs"
+  },
+  "classement": {
+    "titre": "Afficher les CV",
+    "actifs": "Actifs",
+    "favoris": "Favoris",
+    "archives": "Archives",
+    "favori": "Favori",
+    "epingler": "Épingler",
+    "retirer": "Désépingler",
+    "archiver": "Archiver",
+    "restaurer": "Restaurer",
+    "archiveOk": "CV déplacé dans les archives.",
+    "restaureOk": "CV restauré dans les CV actifs.",
+    "epingleOk": "CV épinglé en tête de liste.",
+    "retireOk": "CV désépinglé.",
+    "erreur": "Impossible de modifier le classement. Réessayez.",
+    "vide": {
+      "actifs": "Tous vos CV sont archivés. Ouvrez les archives pour en restaurer un.",
+      "favoris": "Pour épingler un CV actif, choisissez « Épingler » dans son menu Actions.",
+      "archives": "Aucun CV archivé. L’archivage conserve les CV et leurs candidatures."
+    }
+  },
   "guide": {
     "titre": "Rédiger une réalisation",
     "aide": "Seul le texte de l’aperçu sera ajouté au CV.",

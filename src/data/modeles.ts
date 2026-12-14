@@ -1,3 +1,5 @@
+import fr from '../i18n/fr.json';
+import en from '../i18n/en.json';
 import { nouvelId } from '../schema/fabrique';
 import type { Cv, Langue, TypeSection } from '../schema';
 
@@ -38,6 +40,23 @@ export const MODELES: ModeleSecteur[] = [
     ],
     groupes: { fr: [], en: [] },
     pistes: { fr: [], en: [] },
+  },
+  {
+    id: 'fpa',
+    libelle: { fr: fr.fpa.titre, en: en.fpa.titre },
+    metier: 'controle-gestion',
+    ordre: [
+      'profil',
+      'experience',
+      'competences',
+      'formation',
+      'projets',
+      'certifications',
+      'langues',
+      'interets',
+    ],
+    groupes: { fr: fr.fpa.groupes, en: en.fpa.groupes },
+    pistes: { fr: fr.fpa.pistes, en: en.fpa.pistes },
   },
   {
     id: 'controle-gestion',

@@ -1,3 +1,4 @@
+import { classementCv, classerCv } from '../../db/classement';
 import { IllustrationCv } from '../composants/IllustrationCv';
 import { Icone } from '../composants/Icone';
 import { SuiviAccueil } from '../composants/SuiviAccueil';
@@ -20,10 +21,46 @@ const normaliser = (texte: string) => texte.normalize('NFD').replace(/\p{M}/gu, 
 export function Accueil() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
-  const [jour, setJour] = useState(() => aujourdhui());
+  const collection = useLiveQuery(
+    async () => ({
+      cvs: await db.cvs.orderBy('majLe').reverse().toArray(),
+      ...(await classementCv()),
+    }),
+    [],
+  );
+  const cvs = collection?.cvs;
+  const [vue, setVue] = useState<'actifs' | 'favoris' | 'archives'>('actifs');
+  const [info, setInfo] = useState('');
+  const archives = collection?.archives ?? new Set<string>();
+  const favoris = collection?.favoris ?? new Set<string>();
+  const actifs = cvs?.filter((cv) => !archives.has(cv.id)) ?? [];
+  const comptes = {
+    actifs: actifs.length,
+    favoris: actifs.filter((cv) => favoris.has(cv.id)).length,
+    archives: (cvs?.length ?? 0) - actifs.length,
+  };
+  async function classer(id: string, marque: 'favori' | 'archive', actif: boolean) {
+    try {
+      await classerCv(id, marque, actif);
+      setInfo(
+        t(
+          marque === 'archive'
+            ? actif
+              ? 'classement.archiveOk'
+              : 'classement.restaureOk'
+            : actif
+              ? 'classement.epingleOk'
+              : 'classement.retireOk',
+        ),
+      );
+    } catch {
+      setInfo(t('classement.erreur'));
+    }
+  }
+  const [maintenant, setMaintenant] = useState(() => new Date());
+  const jour = aujourdhui(maintenant);
   useEffect(() => {
-    const actualiser = () => setJour(aujourdhui());
+    const actualiser = () => setMaintenant(new Date());
     const timer = window.setInterval(actualiser, 60_000);
     document.addEventListener('visibilitychange', actualiser);
     return () => {
@@ -64,14 +101,21 @@ export function Accueil() {
   // Jours calendaires locaux, y compris lors des changements d’heure.
   const debut = new Date(jour + 'T00:00:00');
   debut.setDate(debut.getDate() - Number(periode) + 1);
-  const liste = cvs?.filter((cv) => {
-    if (langueFiltre && cv.langue !== langueFiltre) return false;
-    if (periode && (new Date(cv.majLe) < debut || aujourdhui(new Date(cv.majLe)) > jour))
-      return false;
-    if (!termes.length) return true;
-    const texte = normaliser(`${cv.nom} ${cv.coordonnees.titre}`);
-    return termes.every((mot) => texte.includes(mot));
-  });
+  const liste = cvs
+    ?.filter((cv) => {
+      if (
+        archives.has(cv.id) !== (vue === 'archives') ||
+        (vue === 'favoris' && !favoris.has(cv.id))
+      )
+        return false;
+      if (langueFiltre && cv.langue !== langueFiltre) return false;
+      if (periode && (new Date(cv.majLe) < debut || aujourdhui(new Date(cv.majLe)) > jour))
+        return false;
+      if (!termes.length) return true;
+      const texte = normaliser(`${cv.nom} ${cv.coordonnees.titre}`);
+      return termes.every((mot) => texte.includes(mot));
+    })
+    .sort((a, b) => Number(favoris.has(b.id)) - Number(favoris.has(a.id)));
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-7 sm:py-10">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-7">
@@ -100,7 +144,9 @@ export function Accueil() {
           )}
         </div>
       </div>
-      {cvs && <SuiviAccueil jour={jour} sansCv={vide} />}
+      {cvs && (
+        <SuiviAccueil heure={maintenant.toTimeString().slice(0, 5)} jour={jour} sansCv={vide} />
+      )}
       {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
           « aucun CV » à la liste sous les yeux de l'utilisateur. */}
       <div
@@ -117,6 +163,29 @@ export function Accueil() {
             <h2 id="titre-liste" className="sr-only">
               {t('accueil.liste')}
             </h2>
+            <div
+              className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1"
+              role="group"
+              aria-label={t('classement.titre')}
+            >
+              {(['actifs', 'favoris', 'archives'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={vue === v}
+                  onClick={() => {
+                    setVue(v);
+                    setInfo('');
+                  }}
+                  className="flex items-center justify-center gap-1 rounded-lg text-[13px] font-semibold text-slate-700 hover:bg-slate-50 aria-pressed:bg-accent-light aria-pressed:text-accent sm:gap-2 sm:text-sm"
+                >
+                  {t('classement.' + v)} <span className="tabular-nums">{comptes[v]}</span>
+                </button>
+              ))}
+            </div>
+            <p role="status" className="mb-2 text-sm text-slate-700 empty:hidden">
+              {info}
+            </p>
             <div className="mb-3" role="search" aria-label={t('accueil.liste')}>
               <div className="flex items-center gap-2">
                 <label className="relative min-w-0 flex-1">
@@ -205,6 +274,9 @@ export function Accueil() {
                 )}
               </div>
             </div>
+            {!filtreActif && !liste?.length && (
+              <p className="surface p-5 text-sm text-slate-600">{t('classement.vide.' + vue)}</p>
+            )}
             <ul className="space-y-3">
               {liste?.map((cv) => (
                 <li
@@ -226,7 +298,13 @@ export function Accueil() {
                       {cv.coordonnees.titre && cv.coordonnees.titre !== cv.nom && (
                         <span className="block text-sm text-slate-700">{cv.coordonnees.titre}</span>
                       )}
-                      {cv.id === cvs?.[0]?.id && (
+                      {favoris.has(cv.id) && (
+                        <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-amber-900">
+                          <Icone nom="etoile" taille={15} className="fill-amber-200" />
+                          {t('classement.favori')}
+                        </span>
+                      )}
+                      {cv.id === actifs[0]?.id && (
                         <span className="mt-1 block text-xs font-semibold text-accent">
                           {t('accueil.recent')}
                         </span>
@@ -252,7 +330,7 @@ export function Accueil() {
                       <Icone nom="bas" taille={15} />
                     </summary>
                     <div
-                      className="absolute right-0 z-10 mt-1 flex w-44 flex-col rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200"
+                      className="absolute right-0 z-10 mt-1 flex w-52 flex-col rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200"
                       onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
                     >
                       <button
@@ -280,6 +358,28 @@ export function Accueil() {
                       >
                         {t('accueil.dupliquer')}
                       </button>
+                      {(['favori', 'archive'] as const).map((marque) => {
+                        const actif = (marque === 'favori' ? favoris : archives).has(cv.id);
+                        return (
+                          <button
+                            type="button"
+                            key={marque}
+                            className="flex items-center gap-2 rounded px-3 py-2 text-left text-sm hover:bg-slate-100"
+                            onClick={() => void classer(cv.id, marque, !actif)}
+                          >
+                            <Icone nom={marque === 'favori' ? 'etoile' : 'archive'} taille={16} />
+                            {t(
+                              marque === 'favori'
+                                ? actif
+                                  ? 'classement.retirer'
+                                  : 'classement.epingler'
+                                : actif
+                                  ? 'classement.restaurer'
+                                  : 'classement.archiver',
+                            )}
+                          </button>
+                        );
+                      })}
                       <button
                         type="button"
                         className="rounded px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"

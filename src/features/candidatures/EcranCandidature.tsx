@@ -1,3 +1,4 @@
+import { DatesCandidature } from './Calendrier';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -153,6 +154,7 @@ function Fiche({ initiale }: { initiale: Candidature }) {
             />
           </div>
         </div>
+        <DatesCandidature id={c.id} />
         {aRelancer(c) && (
           <button
             type="button"

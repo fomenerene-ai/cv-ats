@@ -1,3 +1,4 @@
+import { lireAgenda } from '../../db/agenda';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -6,12 +7,30 @@ import { db } from '../../db/db';
 import { relancesDues } from '../../features/candidatures/rappels';
 import { Icone } from './Icone';
 
-export function SuiviAccueil({ jour, sansCv }: { jour: string; sansCv: boolean }) {
+export function SuiviAccueil({
+  jour,
+  heure,
+  sansCv,
+}: {
+  jour: string;
+  heure: string;
+  sansCv: boolean;
+}) {
   const { t, i18n } = useTranslation();
+  const dates = useLiveQuery(lireAgenda, []);
   const candidatures = useLiveQuery(() => db.candidatures.orderBy('majLe').reverse().toArray(), []);
   const [detail, setDetail] = useState<'a_postuler' | 'relances' | 'entretien' | null>(null);
   if (!candidatures || (sansCv && !candidatures.length)) return null;
 
+  const prochain = candidatures
+    .flatMap((c) => {
+      const d = dates?.get(c.id);
+      if (!d?.entretien || c.statut === 'refus' || c.statut === 'offre' || d.entretien < jour)
+        return [];
+      if (d.heure && d.entretien === jour && d.heure < heure) return [];
+      return [{ c, jour: d.entretien, heure: d.heure }];
+    })
+    .sort((a, b) => (a.jour + a.heure).localeCompare(b.jour + b.heure))[0];
   const groupes = {
     a_postuler: candidatures.filter((c) => c.statut === 'a_postuler'),
     relances: relancesDues(candidatures, jour),
@@ -79,6 +98,23 @@ export function SuiviAccueil({ jour, sansCv }: { jour: string; sansCv: boolean }
           </button>
         ))}
       </div>
+      {prochain && (
+        <Link
+          to={'/candidatures/' + prochain.c.id}
+          className="mt-2 w-full gap-3 rounded-xl px-2 py-2 text-sm hover:bg-slate-50"
+        >
+          <Icone nom="calendrier" className="text-teal-800" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-teal-900">
+              {t('agenda.prochain')} · {format.format(new Date(prochain.jour + 'T12:00:00'))}{' '}
+              {prochain.heure}
+            </span>
+            {[prochain.c.poste, prochain.c.entreprise].filter(Boolean).join(' · ') ||
+              t('cand.sansTitre')}
+          </span>
+          <Icone nom="suite" taille={16} />
+        </Link>
+      )}
       <div id="detail-suivi" hidden={!detail} className="mt-3">
         {detail &&
           (groupes[detail].length ? (

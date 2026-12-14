@@ -1,3 +1,4 @@
+import { ReporterProfil } from '../../../app/composants/ProfilReference';
 import { useTranslation } from 'react-i18next';
 import type { Coordonnees, Cv } from '../../../schema';
 import { useCvStore } from '../../../store/cvStore';
@@ -16,6 +17,7 @@ export function FormCoordonnees({ cv }: { cv: Cv }) {
 
   return (
     <ContexteChamp.Provider value="champ-coord">
+      <ReporterProfil actuel={c} appliquer={m} />
       <div className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <ChampTexte
