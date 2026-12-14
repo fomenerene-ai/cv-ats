@@ -58,7 +58,7 @@ export function PanneauAnalyse({
         {erreur ? t('ats.erreur', { message: erreur }) : calcul || !analyse ? t('ats.calcul') : ''}
       </p>
       {analyse ? (
-        <Score analyse={analyse} />
+        <Score analyse={analyse} onAller={onAller} attente={calcul || !!erreur} />
       ) : (
         !erreur && (
           // Place du score réservée pendant le calcul : rien ne saute à son arrivée.
@@ -79,9 +79,26 @@ export function PanneauAnalyse({
   );
 }
 
-function Score({ analyse }: { analyse: Analyse }) {
+function afficherBloc(id: string) {
+  const titre = document.getElementById(id);
+  titre?.focus({ preventScroll: true });
+  titre?.scrollIntoView({ block: 'start' });
+}
+
+function Score({
+  analyse,
+  onAller,
+  attente,
+}: {
+  analyse: Analyse;
+  onAller: Props['onAller'];
+  attente: boolean;
+}) {
   const { t } = useTranslation();
   const { global, parCategorie } = analyse.score;
+  const premier = analyse.constats[0];
+  const offre = analyse.correspondance;
+  const mots = offre && offre.manquants.length + offre.trouves.length;
   return (
     <section className={`surface p-4 ${HAUTEUR_SCORE}`} aria-labelledby="titre-score">
       <div className="flex items-center gap-4">
@@ -121,11 +138,7 @@ function Score({ analyse }: { analyse: Analyse }) {
           <button
             type="button"
             className="flex items-center gap-2 text-left text-sm font-semibold text-accent hover:underline"
-            onClick={() => {
-              const titre = document.getElementById('titre-rapport');
-              titre?.focus({ preventScroll: true });
-              titre?.scrollIntoView({ block: 'start' });
-            }}
+            onClick={() => afficherBloc('titre-rapport')}
           >
             {t('ats.rapport')}
             <span className="rounded-lg bg-accent-light px-2 py-1">{analyse.constats.length}</span>
@@ -138,6 +151,61 @@ function Score({ analyse }: { analyse: Analyse }) {
         <p className="mt-3 rounded-xl bg-accent-light p-3 text-sm text-blue-950">
           {t('ats.sansOffre')}
         </p>
+      )}
+      {offre &&
+        (mots ? (
+          <button
+            type="button"
+            className="mt-3 flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-accent"
+            onClick={() => afficherBloc('titre-mots')}
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">{t('ats.priorites.objectif')}</span>
+              <span className="block text-[13px] text-slate-600">
+                {t('ats.priorites.taux', { n: Math.round(offre.taux * 100) })}
+              </span>
+              <span
+                className="mt-2 block h-1.5 overflow-hidden rounded-full bg-slate-100"
+                aria-hidden="true"
+              >
+                <span
+                  className="block h-full rounded-full bg-accent"
+                  style={{ width: offre.taux * 100 + '%' }}
+                />
+              </span>
+            </span>
+            <Icone nom="bas" taille={18} className="text-accent" />
+          </button>
+        ) : (
+          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+            {t('ats.priorites.aucun')}
+          </p>
+        ))}
+      {premier && (
+        <button
+          type="button"
+          disabled={attente}
+          onClick={() =>
+            premier.categorie === 'offre' ? afficherBloc('titre-mots') : onAller(premier.cible)
+          }
+          className="mt-3 flex w-full items-center gap-2 rounded-xl bg-accent-light p-3 text-left text-indigo-950 hover:ring-1 hover:ring-accent disabled:opacity-60"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent">
+              {t('ats.priorites.debut')}
+              <span className={`rounded-md px-2 py-1 ${pastille[premier.gravite]}`}>
+                {t(`ats.gravite.${premier.gravite}`)}
+              </span>
+            </span>
+            <span className="mt-1 block text-sm font-semibold">
+              {t(`ats.constat.${premier.code}.titre`, {
+                ...premier.params,
+                libelle: premier.params.champ ? t(`ats.champs.${premier.params.champ}`) : '',
+              })}
+            </span>
+          </span>
+          <Icone nom="suite" taille={18} className="text-accent" />
+        </button>
       )}
     </section>
   );
@@ -152,6 +220,7 @@ function DetailScore({ analyse }: { analyse: Analyse }) {
         <Icone nom="analyse" />
         {t('ats.detail')}
       </h2>
+      <p className="mt-2 text-sm text-slate-600">{t('ats.priorites.rappel')}</p>
       <ul className="mt-3 space-y-2">
         {CATEGORIES.map((c) => {
           const v = parCategorie[c];
@@ -257,7 +326,7 @@ function MotsCles({ analyse }: { analyse: Analyse }) {
   if (!c) return null;
   return (
     <section aria-labelledby="titre-mots" className="surface p-4">
-      <h2 id="titre-mots" className="titre-bloc">
+      <h2 id="titre-mots" tabIndex={-1} className="titre-bloc">
         {t('ats.offre.motsCles')}
       </h2>
       <p className="mt-1 text-sm text-slate-600">
@@ -314,6 +383,12 @@ function Rapport({
   onAller: (c: Cible) => void;
 }) {
   const { t } = useTranslation();
+  const [filtre, filtrer] = useState<Constat['gravite'] | null>(null);
+  const niveaux = (['critique', 'majeur', 'mineur'] as const)
+    .map((niveau) => ({ niveau, points: constats.filter((c) => c.gravite === niveau) }))
+    .filter((g) => g.points.length);
+  const groupe = niveaux.find((g) => g.niveau === filtre);
+  const visibles = groupe?.points ?? constats;
   return (
     <section aria-labelledby="titre-rapport" className="surface p-4">
       <h2 id="titre-rapport" tabIndex={-1} className="titre-bloc">
@@ -324,8 +399,33 @@ function Rapport({
       ) : (
         <>
           <p className="mt-1 text-sm text-slate-600">{t('ats.rapportAide')}</p>
+          {niveaux.length > 1 && (
+            <>
+              <div
+                role="group"
+                aria-label={t('ats.priorites.filtrer')}
+                className="mt-3 flex flex-wrap gap-2"
+              >
+                {[{ niveau: null, points: constats }, ...niveaux].map(({ niveau, points }) => (
+                  <button
+                    type="button"
+                    key={niveau ?? 'tous'}
+                    aria-pressed={(groupe?.niveau ?? null) === niveau}
+                    onClick={() => filtrer(niveau)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[13px] font-semibold text-slate-700 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-light aria-pressed:text-accent"
+                  >
+                    {niveau ? t(`ats.gravite.${niveau}`) : t('ats.priorites.tous')}
+                    <span className="tabular-nums">{points.length}</span>
+                  </button>
+                ))}
+              </div>
+              <p role="status" className="sr-only">
+                {t('ats.priorites.resultat', { count: visibles.length })}
+              </p>
+            </>
+          )}
           <ul className="mt-3 divide-y divide-slate-100" data-testid="rapport">
-            {constats.map((c) => {
+            {visibles.map((c) => {
               const params = {
                 ...c.params,
                 libelle: c.params.champ ? t(`ats.champs.${c.params.champ}`) : '',

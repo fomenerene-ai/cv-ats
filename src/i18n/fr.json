@@ -404,6 +404,17 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "priorites": {
+      "debut": "À traiter en premier",
+      "objectif": "Mots-clés de l’offre",
+      "taux": "{{n}} % de correspondance pondérée",
+      "aucun": "Aucun mot-clé exploitable. Ajoutez les missions et les compétences demandées pour obtenir une comparaison utile.",
+      "filtrer": "Filtrer les points à corriger",
+      "tous": "Tous",
+      "resultat_one": "{{count}} point affiché",
+      "resultat_other": "{{count}} points affichés",
+      "rappel": "Ce score estime la lisibilité et la qualité du CV. Il ne prédit pas vos chances d’entretien."
+    },
     "detail": "Détail du score",
     "titre": "Analyse ATS",
     "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",

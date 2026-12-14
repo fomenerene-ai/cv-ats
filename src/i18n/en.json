@@ -404,6 +404,17 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "priorites": {
+      "debut": "Start here",
+      "objectif": "Job keywords",
+      "taux": "{{n}}% weighted match",
+      "aucun": "No usable keywords. Add the responsibilities and required skills for a meaningful comparison.",
+      "filtrer": "Filter issues",
+      "tous": "All",
+      "resultat_one": "{{count}} issue shown",
+      "resultat_other": "{{count}} issues shown",
+      "rappel": "This score estimates resume readability and quality. It does not predict your chances of getting an interview."
+    },
     "detail": "Score breakdown",
     "titre": "ATS analysis",
     "intro": "Analysis of the exported PDF, as recruiting software reads it. Computed locally, no AI.",
