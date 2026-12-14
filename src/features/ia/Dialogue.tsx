@@ -1,6 +1,6 @@
 import { Icone } from '../../app/composants/Icone';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { boutonPrincipal, boutonSecondaire } from '../editeur/champs/styles';
 
@@ -29,10 +29,11 @@ export function Dialogue({
   const id = useId();
   const { t } = useTranslation();
   const boite = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const fenetre = boite.current;
     if (!fenetre) return;
     fenetre.showModal();
+    // Fermer avant le retrait du DOM permet au navigateur de rendre le focus.
     return () => fenetre.close();
   }, []);
   return createPortal(

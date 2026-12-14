@@ -219,6 +219,10 @@ body {
     }
   }
 }
+/* Conserver le contraste du texte pendant un changement de sélection. */
+.onglets [role='tab'] {
+  transition-property: box-shadow;
+}
 .onglets {
   box-shadow: 0 3px 14px #13275b09;
 }
