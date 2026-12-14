@@ -1,3 +1,4 @@
+import { classementCv } from '../../db/classement';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +24,11 @@ export function NouvelleCandidature() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const p = (useLocation().state as { prerempli?: Prerempli } | null)?.prerempli;
-  const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
+  const cvs = useLiveQuery(async () => {
+    const { archives } = await classementCv();
+    const liste = await db.cvs.orderBy('majLe').reverse().toArray();
+    return liste.filter((cv) => !archives.has(cv.id) || cv.id === p?.cvId);
+  }, [p?.cvId]);
   const [offre, setOffre] = useState(p?.offre ?? '');
   const [poste, setPoste] = useState(p?.poste ?? '');
   const [entreprise, setEntreprise] = useState(p?.entreprise ?? '');

@@ -1,4 +1,25 @@
 {
+  "classement": {
+    "titre": "Show resumes",
+    "actifs": "Active",
+    "favoris": "Favorites",
+    "archives": "Archived",
+    "favori": "Favorite",
+    "epingler": "Pin",
+    "retirer": "Unpin",
+    "archiver": "Archive",
+    "restaurer": "Restore",
+    "archiveOk": "Resume moved to the archive.",
+    "restaureOk": "Resume restored to the active list.",
+    "epingleOk": "Resume pinned to the top of the list.",
+    "retireOk": "Resume unpinned.",
+    "erreur": "Unable to update this list. Try again.",
+    "vide": {
+      "actifs": "All resumes are archived. Open the archive to restore one.",
+      "favoris": "Select Pin in the Actions menu of an active resume to add it here.",
+      "archives": "No archived resumes. Archiving keeps your resumes and their applications."
+    }
+  },
   "guide": {
     "titre": "Write an achievement",
     "aide": "Only the preview text will be added to your resume.",

@@ -1,4 +1,25 @@
 {
+  "classement": {
+    "titre": "Afficher les CV",
+    "actifs": "Actifs",
+    "favoris": "Favoris",
+    "archives": "Archives",
+    "favori": "Favori",
+    "epingler": "Épingler",
+    "retirer": "Désépingler",
+    "archiver": "Archiver",
+    "restaurer": "Restaurer",
+    "archiveOk": "CV déplacé dans les archives.",
+    "restaureOk": "CV restauré dans les CV actifs.",
+    "epingleOk": "CV épinglé en tête de liste.",
+    "retireOk": "CV désépinglé.",
+    "erreur": "Impossible de modifier le classement. Réessayez.",
+    "vide": {
+      "actifs": "Tous vos CV sont archivés. Ouvrez les archives pour en restaurer un.",
+      "favoris": "Pour épingler un CV actif, choisissez « Épingler » dans son menu Actions.",
+      "archives": "Aucun CV archivé. L’archivage conserve les CV et leurs candidatures."
+    }
+  },
   "guide": {
     "titre": "Rédiger une réalisation",
     "aide": "Seul le texte de l’aperçu sera ajouté au CV.",
