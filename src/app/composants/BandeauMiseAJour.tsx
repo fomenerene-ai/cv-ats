@@ -1,3 +1,4 @@
+import { Icone } from './Icone';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { useRegisterSW } from 'virtual:pwa-register/react';
@@ -25,13 +26,14 @@ export function BandeauMiseAJour({ maj }: { maj: ReturnType<typeof useRegisterSW
       id="bandeau-maj"
       tabIndex={-1}
       role="status"
-      className="pointer-events-none relative mx-auto my-2 w-[calc(100%-2rem)] max-w-2xl flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/95 p-3 text-sm text-white shadow-lg [&_button]:pointer-events-auto"
+      className="pointer-events-none relative mx-auto my-2 w-[calc(100%-2rem)] max-w-2xl flex flex-wrap items-center gap-2 rounded-xl border border-accent/20 bg-accent-light px-3 py-1 text-[13px] text-indigo-950 sm:text-sm [&_button]:pointer-events-auto"
     >
+      <Icone nom={majDispo ? 'actualiser' : 'valider'} className="text-accent" taille={18} />
       <span className="flex-1">{majDispo ? t('maj.disponible') : t('maj.horsLignePret')}</span>
       {majDispo && (
         <button
           type="button"
-          className="rounded-md bg-white px-3 py-1.5 font-medium text-slate-900"
+          className="rounded-md bg-accent px-3 py-1.5 font-medium text-white"
           onClick={() => void updateServiceWorker(true)}
         >
           {t('maj.installer')}
@@ -39,7 +41,7 @@ export function BandeauMiseAJour({ maj }: { maj: ReturnType<typeof useRegisterSW
       )}
       <button
         type="button"
-        className="rounded-md px-3 py-1.5 underline focus-visible:outline-white"
+        className="rounded-md px-1.5 py-1.5 font-semibold text-accent hover:underline"
         onClick={() => {
           setMajDispo(false);
           setPretHorsLigne(false);

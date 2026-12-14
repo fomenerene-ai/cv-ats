@@ -41,25 +41,25 @@ export function SuiviAccueil({
       cle: 'a_postuler',
       titre: t('cand.statuts.a_postuler'),
       icone: 'offre',
-      couleur: 'text-blue-800 bg-blue-50',
+      couleur: 'text-accent bg-accent-light',
     },
     {
       cle: 'relances',
       titre: t('accueil.relances'),
       icone: 'horloge',
-      couleur: 'text-amber-900 bg-amber-50',
+      couleur: 'text-amber-900 bg-[#fff3de]',
     },
     {
       cle: 'entretien',
       titre: t('accueil.entretiens'),
       icone: 'dialogue',
-      couleur: 'text-teal-900 bg-teal-50',
+      couleur: 'text-teal-900 bg-[#dff8f2]',
     },
   ] as const;
   const format = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' });
   return (
-    <section className="surface mb-5 p-3 sm:p-5" aria-labelledby="titre-suivi">
-      <div className="mb-2 flex items-center justify-between gap-2">
+    <section className="mb-5" aria-labelledby="titre-suivi">
+      <div className="mb-1 flex items-center justify-between gap-2">
         <h2 id="titre-suivi" className="text-lg font-bold">
           {t('accueil.suivi')}
         </h2>
@@ -79,15 +79,19 @@ export function SuiviAccueil({
             aria-expanded={detail === cle}
             aria-controls="detail-suivi"
             onClick={() => setDetail(detail === cle ? null : cle)}
-            className={`min-w-0 rounded-xl p-2.5 text-left hover:ring-1 hover:ring-current sm:p-4 ${couleur} ${detail === cle ? 'ring-2 ring-current' : ''}`}
+            className={`surface min-w-0 p-2.5 text-left hover:border-accent/60 sm:p-4 text-slate-900 ${detail === cle ? 'ring-2 ring-current' : ''}`}
           >
             <span className="flex items-center justify-between gap-1">
               <span className="text-2xl font-bold tabular-nums sm:text-3xl">
                 {groupes[cle].length}
               </span>
-              <Icone nom={icone} taille={18} />
+              <span
+                className={`grid size-7 place-items-center rounded-lg sm:size-10 sm:rounded-xl ${couleur}`}
+              >
+                <Icone nom={icone} taille={17} className="sm:size-5" />
+              </span>
             </span>
-            <span className="mt-1 flex items-center justify-between gap-1 text-[13px] leading-5 font-semibold sm:text-sm">
+            <span className="mt-1 flex items-center justify-between gap-1 text-[13px] leading-5 font-medium text-slate-700 sm:text-sm">
               {titre}
               <Icone
                 nom="bas"
@@ -101,7 +105,7 @@ export function SuiviAccueil({
       {prochain && (
         <Link
           to={'/candidatures/' + prochain.c.id}
-          className="mt-2 w-full gap-3 rounded-xl px-2 py-2 text-sm hover:bg-slate-50"
+          className="mt-2 w-full gap-3 rounded-xl bg-white px-3 py-2 text-sm hover:bg-slate-50"
         >
           <Icone nom="calendrier" className="text-teal-800" />
           <span className="min-w-0 flex-1">
@@ -115,7 +119,7 @@ export function SuiviAccueil({
           <Icone nom="suite" taille={16} />
         </Link>
       )}
-      <div id="detail-suivi" hidden={!detail} className="mt-3">
+      <div id="detail-suivi" hidden={!detail} className="surface mt-3 px-3 py-1">
         {detail &&
           (groupes[detail].length ? (
             <ul className="max-h-64 divide-y divide-slate-200 overflow-y-auto p-1">

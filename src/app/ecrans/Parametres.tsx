@@ -79,11 +79,11 @@ export function Parametres() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:py-10">
+    <div className="mx-auto max-w-3xl space-y-4 px-4 py-5 sm:space-y-5 sm:py-8">
       <h1 className="text-3xl font-bold">{t('app.parametres')}</h1>
 
-      <section className="surface p-4 sm:p-6">
-        <label htmlFor="langue-ui" className="titre-bloc mb-3">
+      <section className="surface grid items-center gap-3 p-4 sm:grid-cols-[1fr_14rem] sm:p-6">
+        <label htmlFor="langue-ui" className="titre-bloc">
           <Icone nom="langue" />
           {t('parametres.langueInterface')}
         </label>

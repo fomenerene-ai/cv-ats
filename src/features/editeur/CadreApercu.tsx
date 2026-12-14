@@ -9,7 +9,10 @@ export function CadreApercu({ children }: { children: ReactNode }) {
   return (
     <div className="surface min-w-0 overflow-hidden">
       <div className="flex items-center justify-between gap-1 border-b border-slate-200 px-3 py-1">
-        <strong className="text-sm">{t('ed.onglet.apercu')}</strong>
+        <strong className="flex items-center gap-2 text-sm">
+          <Icone nom="apercu" taille={18} className="text-accent" />
+          {t('ed.onglet.apercu')}
+        </strong>
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -22,7 +25,7 @@ export function CadreApercu({ children }: { children: ReactNode }) {
           </button>
           <button
             type="button"
-            className="min-w-16 rounded-lg bg-slate-100 px-2 text-sm font-semibold tabular-nums hover:bg-accent-light"
+            className="min-w-16 rounded-lg bg-accent-light px-2 text-sm font-semibold text-accent tabular-nums hover:bg-violet-100"
             aria-label={t('ed.reinitialiser', { zoom })}
             onClick={() => setZoom(100)}
           >
