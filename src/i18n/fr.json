@@ -1,4 +1,57 @@
 {
+  "guide": {
+    "titre": "Rédiger une réalisation",
+    "aide": "Seul le texte de l’aperçu sera ajouté au CV.",
+    "contexte": "Contexte",
+    "contexteAide": "Sur quel périmètre et à quelle fréquence ?",
+    "action": "Action (obligatoire)",
+    "actionAide": "Décrivez votre contribution avec un verbe précis.",
+    "resultat": "Résultat",
+    "resultatAide": "Quel effet ou quel écart avez-vous mesuré ?",
+    "source": "Source des chiffres",
+    "sourceAide": "Note privée, effacée à la fermeture.",
+    "apercu": "Aperçu de la puce",
+    "vide": "Votre texte apparaîtra ici.",
+    "long": "Limitez la puce à 1 000 caractères.",
+    "manque": "Indiquez la source du résultat chiffré avant l’ajout.",
+    "ajouter": "Ajouter au CV",
+    "ajoutee": "Réalisation ajoutée au CV."
+  },
+  "exemple": {
+    "titre": "Associer un exemple",
+    "aide": "Les exemples qui reprennent des mots de l’offre apparaissent en premier. Vérifiez le lien avant de le valider. Le texte du CV reste inchangé.",
+    "chercher": "Rechercher dans les expériences et la banque",
+    "valider": "Valider le lien",
+    "retenu": "Exemple retenu",
+    "changer": "Changer",
+    "delier": "Dissocier",
+    "vide": "Aucun résultat. Essayez un autre mot.",
+    "absent": "Ajoutez une expérience au CV ou une réalisation à la banque pour illustrer cet extrait.",
+    "chargement": "Chargement des réalisations…"
+  },
+  "exigences": {
+    "titre": "Exigences de l’offre",
+    "aide": "Ajustez les priorités suggérées sans changer le score ATS. Vos choix s’effacent si vous modifiez l’annonce ou quittez le CV.",
+    "requis": "Indispensable",
+    "souhaite": "Souhaité",
+    "incertain": "À classer",
+    "nombre_one": "{{count}} extrait",
+    "nombre_other": "{{count}} extraits",
+    "priorite": "Priorité",
+    "tout": "Tout afficher",
+    "suite": "Voir plus d’extraits"
+  },
+  "relecture": {
+    "titre": "Avant l’export",
+    "points_one": "1 point à vérifier",
+    "points_other": "{{count}} points à vérifier",
+    "ok": "Aucune alerte",
+    "aide": "Vérifiez les coordonnées, les dates et les doublons possibles. Sélectionnez une ligne pour corriger le champ. L’export reste disponible.",
+    "debut": "Date de début manquante",
+    "fin": "Date de fin manquante",
+    "inverse": "La fin précède le début",
+    "double": "Doublon possible"
+  },
   "app": {
     "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",

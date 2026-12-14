@@ -1,3 +1,4 @@
+import { GuideRealisation } from './GuideRealisation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icone } from '../../../app/composants/Icone';
@@ -21,6 +22,7 @@ const MAX_PUCES = 30;
 
 export function ChampPuces({ label, nom, value, onChange, banque = false }: Props) {
   const { t } = useTranslation();
+  const [guide, ouvrirGuide] = useState(false);
   const [insertion, setInsertion] = useState(false);
   const [annonce, setAnnonce] = useState('');
   const versBanque = async (texte: string) => {
@@ -116,6 +118,28 @@ export function ChampPuces({ label, nom, value, onChange, banque = false }: Prop
       </div>
       {banque && (
         <>
+          <button
+            type="button"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent-light px-3 text-sm font-semibold text-accent hover:bg-blue-100 disabled:opacity-50"
+            disabled={value.length >= MAX_PUCES}
+            onClick={() => ouvrirGuide(true)}
+          >
+            <Icone nom="contenu" taille={17} />
+            {t('guide.titre')}
+          </button>
+          {guide && (
+            <GuideRealisation
+              onFermer={() => ouvrirGuide(false)}
+              onAjouter={(texte) => {
+                onChange([...value, texte]);
+                ouvrirGuide(false);
+                setAnnonce(t('guide.ajoutee'));
+                requestAnimationFrame(() =>
+                  document.getElementById(id + '-' + value.length)?.focus(),
+                );
+              }}
+            />
+          )}
           <p role="status" className="mt-1 text-sm text-slate-600">
             {annonce}
           </p>

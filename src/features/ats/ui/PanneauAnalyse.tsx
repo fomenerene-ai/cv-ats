@@ -1,5 +1,5 @@
 import { Icone } from '../../../app/composants/Icone';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cv } from '../../../schema';
 import { PropositionConstat } from '../../ia/PropositionConstat';
@@ -13,6 +13,7 @@ import { idChamp } from '../types';
 
 interface Props {
   cv: Cv;
+  exigences: ReactNode;
   analyse: Analyse | null;
   calcul: boolean;
   erreur: string | null;
@@ -35,7 +36,16 @@ const pastille = {
 /** Hauteur du bloc score mesurée à 390 px et sur grand écran : réservée pendant le calcul. */
 const HAUTEUR_SCORE = 'min-h-[278px] lg:min-h-[238px]';
 
-export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, onAller }: Props) {
+export function PanneauAnalyse({
+  cv,
+  exigences,
+  analyse,
+  calcul,
+  erreur,
+  offre,
+  onOffre,
+  onAller,
+}: Props) {
   const { t } = useTranslation();
   return (
     <div className="space-y-4" data-testid="panneau-analyse">
@@ -59,6 +69,7 @@ export function PanneauAnalyse({ cv, analyse, calcul, erreur, offre, onOffre, on
       )}
       <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
 
+      {exigences}
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
       {analyse?.correspondance && <MotsCles analyse={analyse} />}
       {analyse && <DetailScore analyse={analyse} />}
