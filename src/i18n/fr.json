@@ -404,6 +404,47 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "comparaison": {
+      "demarrer": "Comparer mes retouches",
+      "titre": "Évolution du CV",
+      "avant": "Avant",
+      "apres": "Actuel",
+      "fin": "Arrêter le suivi",
+      "aide": "Le point de départ reste en mémoire jusqu’à la fermeture du CV ou au changement de l’offre ou des mots-clés analysés.",
+      "taux": "Couverture pondérée",
+      "pourcentage": "{{n}} %",
+      "gagnes": "Nouveaux termes détectés",
+      "perdus": "Termes qui ne sont plus détectés"
+    },
+    "contexte": {
+      "aide": "Ouvrez un mot-clé pour le lire dans son contexte et choisir une expérience à préciser.",
+      "recherche": "Rechercher un mot-clé",
+      "vide": "Aucun terme ne correspond à la recherche.",
+      "texteOffre": "Extrait de l’offre",
+      "texteCv": "Extrait du PDF",
+      "sansExtrait": "Aucun extrait direct dans l’offre. Un terme suggéré par l’IA peut être implicite.",
+      "absent": "Ce terme n’apparaît pas dans le PDF. Si vous avez exercé cette compétence, décrivez une action précise et son résultat.",
+      "partiel": "Certains mots sont présents, mais l’expression complète manque. Vérifiez le sens avant de reformuler.",
+      "repetitions": "Ce terme est très présent. Relisez les répétitions pour ne garder que les usages utiles.",
+      "occurrences_one": "{{count}} occurrence dans le PDF",
+      "occurrences_other": "{{count}} occurrences dans le PDF",
+      "explication": "Le taux tient compte du poids des termes et des correspondances partielles. Les répétitions excessives peuvent réduire le score de l’offre.",
+      "exemple": "Choisir un exemple du CV",
+      "ouvrir": "Modifier cet exemple",
+      "fermer": "Fermer",
+      "champ": "Ouvrir la rubrique à corriger"
+    },
+    "priorites": {
+      "debut": "À traiter en premier",
+      "objectif": "Mots-clés de l’offre",
+      "taux": "{{n}} % de correspondance pondérée",
+      "aucun": "Aucun mot-clé exploitable. Ajoutez les missions et les compétences demandées pour obtenir une comparaison utile.",
+      "filtrer": "Filtrer les points à corriger",
+      "tous": "Tous",
+      "resultat_one": "{{count}} point affiché",
+      "resultat_other": "{{count}} points affichés",
+      "rappel": "Ce score estime la lisibilité et la qualité du CV. Il ne prédit pas vos chances d’entretien."
+    },
     "detail": "Détail du score",
     "titre": "Analyse ATS",
     "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",

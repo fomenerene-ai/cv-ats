@@ -404,6 +404,47 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "comparaison": {
+      "demarrer": "Compare my edits",
+      "titre": "Resume progress",
+      "avant": "Before",
+      "apres": "Current",
+      "fin": "Stop tracking",
+      "aide": "The baseline stays in memory until you close the resume, change the job description or switch keyword sets.",
+      "taux": "Weighted match",
+      "pourcentage": "{{n}}%",
+      "gagnes": "Newly matched terms",
+      "perdus": "Terms no longer matched"
+    },
+    "contexte": {
+      "aide": "Open a keyword to see it in context and choose an example to refine.",
+      "recherche": "Search keywords",
+      "vide": "No terms match your search.",
+      "texteOffre": "Job posting excerpt",
+      "texteCv": "PDF excerpt",
+      "sansExtrait": "No direct excerpt in the posting. AI suggestions may include implied skills.",
+      "absent": "This term does not appear in the PDF. If you have used this skill, describe a specific action and its outcome.",
+      "partiel": "Some words appear, but the full phrase is missing. Check the meaning before rewording.",
+      "repetitions": "This term appears frequently. Review repeated mentions and keep those that add information.",
+      "occurrences_one": "{{count}} occurrence in the PDF",
+      "occurrences_other": "{{count}} occurrences in the PDF",
+      "explication": "The match rate includes keyword weights and partial matches. Excessive repetition can lower the job match score.",
+      "exemple": "Choose a resume example",
+      "ouvrir": "Edit this example",
+      "fermer": "Close",
+      "champ": "Open the relevant section"
+    },
+    "priorites": {
+      "debut": "Start here",
+      "objectif": "Job keywords",
+      "taux": "{{n}}% weighted match",
+      "aucun": "No usable keywords. Add the responsibilities and required skills for a meaningful comparison.",
+      "filtrer": "Filter issues",
+      "tous": "All",
+      "resultat_one": "{{count}} issue shown",
+      "resultat_other": "{{count}} issues shown",
+      "rappel": "This score estimates resume readability and quality. It does not predict your chances of getting an interview."
+    },
     "detail": "Score breakdown",
     "titre": "ATS analysis",
     "intro": "Analysis of the exported PDF, as recruiting software reads it. Computed locally, no AI.",
