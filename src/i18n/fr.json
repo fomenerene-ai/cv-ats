@@ -404,6 +404,24 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "contexte": {
+      "aide": "Ouvrez un mot-clé pour le lire dans son contexte et choisir une expérience à préciser.",
+      "recherche": "Rechercher un mot-clé",
+      "vide": "Aucun terme ne correspond à la recherche.",
+      "texteOffre": "Extrait de l’offre",
+      "texteCv": "Extrait du PDF",
+      "sansExtrait": "Aucun extrait direct dans l’offre. Un terme suggéré par l’IA peut être implicite.",
+      "absent": "Ce terme n’apparaît pas dans le PDF. Si vous avez exercé cette compétence, décrivez une action précise et son résultat.",
+      "partiel": "Certains mots sont présents, mais l’expression complète manque. Vérifiez le sens avant de reformuler.",
+      "repetitions": "Ce terme est très présent. Relisez les répétitions pour ne garder que les usages utiles.",
+      "occurrences_one": "{{count}} occurrence dans le PDF",
+      "occurrences_other": "{{count}} occurrences dans le PDF",
+      "explication": "Le taux tient compte du poids des termes et des correspondances partielles. Les répétitions excessives peuvent réduire le score de l’offre.",
+      "exemple": "Choisir un exemple du CV",
+      "ouvrir": "Modifier cet exemple",
+      "fermer": "Fermer",
+      "champ": "Ouvrir la rubrique à corriger"
+    },
     "priorites": {
       "debut": "À traiter en premier",
       "objectif": "Mots-clés de l’offre",

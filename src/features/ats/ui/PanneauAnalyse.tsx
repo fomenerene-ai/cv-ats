@@ -1,3 +1,6 @@
+import { DetailMot } from './DetailMot';
+import { normaliser } from '../texte';
+import type { ResultatMotCle } from '../correspondance';
 import { Icone } from '../../../app/composants/Icone';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -71,7 +74,9 @@ export function PanneauAnalyse({
 
       {exigences}
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
-      {analyse?.correspondance && <MotsCles analyse={analyse} />}
+      {analyse?.correspondance && (
+        <MotsCles analyse={analyse} offre={offre.texte} cv={cv} onAller={onAller} />
+      )}
       {analyse && <DetailScore analyse={analyse} />}
       {analyse && <Profils analyse={analyse} />}
       {analyse && <LectureAts analyse={analyse} />}
@@ -320,49 +325,113 @@ function PanneauOffre({ cv, offre, onOffre }: Pick<Props, 'cv' | 'offre' | 'onOf
   );
 }
 
-function MotsCles({ analyse }: { analyse: Analyse }) {
+function MotsCles({
+  analyse,
+  offre,
+  cv,
+  onAller,
+}: {
+  analyse: Analyse;
+  offre: string;
+  cv: Cv;
+  onAller: Props['onAller'];
+}) {
   const { t } = useTranslation();
+  const [recherche, chercher] = useState('');
+  const [cle, ouvrir] = useState<string | null>(null);
   const c = analyse.correspondance;
   if (!c) return null;
+  const terme = normaliser(recherche.trim());
+  const correspond = (m: ResultatMotCle) => normaliser(m.libelle).includes(terme);
+  const manquants = c.manquants.filter(correspond);
+  const trouves = c.trouves.filter(correspond);
+  const selection = [...c.manquants, ...c.trouves].find((m) => m.cles.join(' ') === cle);
+  const cible = analyse.constats.find((c) => c.categorie === 'offre')?.cible;
+  function pastilles(liste: ResultatMotCle[]) {
+    return liste.map((mot, i) => {
+      const id = mot.cles.join(' ');
+      const style =
+        mot.surOptimise || mot.partiel
+          ? 'border-amber-200 bg-amber-50 text-amber-950'
+          : mot.occurrences
+            ? 'border-teal-200 bg-teal-50 text-teal-950'
+            : 'border-rose-200 bg-rose-50 text-rose-950';
+      return (
+        <li key={`${id}:${i}`} className="max-w-full">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className={`inline-flex max-w-full items-center gap-1.5 rounded-xl border px-3 py-1.5 text-left text-sm font-medium hover:border-accent ${style}`}
+            onClick={() => ouvrir(id)}
+          >
+            <span className="min-w-0">
+              {mot.libelle}
+              {mot.partiel
+                ? ` (${t('ats.offre.partiel')})`
+                : mot.surOptimise
+                  ? ` (${t('ats.offre.surOptimise', { n: mot.occurrences })})`
+                  : ''}
+            </span>
+            <Icone nom="suite" taille={14} />
+          </button>
+        </li>
+      );
+    });
+  }
   return (
-    <section aria-labelledby="titre-mots" className="surface p-4">
+    <section aria-labelledby="titre-mots" className="surface min-w-0 p-4">
       <h2 id="titre-mots" tabIndex={-1} className="titre-bloc">
+        <Icone nom="recherche" />
         {t('ats.offre.motsCles')}
       </h2>
-      <p className="mt-1 text-sm text-slate-600">
-        {t('ats.offre.taux', { n: Math.round(c.taux * 100) })}
+      {c.manquants.length + c.trouves.length > 0 ? (
+        <>
+          <p className="mt-2 text-sm font-semibold text-accent">
+            {t('ats.offre.taux', { n: Math.round(c.taux * 100) })}
+          </p>
+          <p className="mt-1 text-[13px] leading-5 text-slate-600">
+            {t('ats.contexte.explication')}
+          </p>
+          <p className="my-3 text-sm text-slate-700">{t('ats.contexte.aide')}</p>
+          <input
+            type="search"
+            className={champ}
+            aria-label={t('ats.contexte.recherche')}
+            placeholder={t('ats.contexte.recherche')}
+            value={recherche}
+            onChange={(e) => chercher(e.target.value)}
+          />
+        </>
+      ) : (
+        <p className="mt-3 text-sm text-amber-900">{t('ats.priorites.aucun')}</p>
+      )}
+      <p className="mt-2 text-sm empty:hidden" role="status">
+        {terme && !manquants.length && !trouves.length && t('ats.contexte.vide')}
       </p>
-      <h3 className="mt-3 text-sm font-medium">
-        {t('ats.offre.manquants', { n: c.manquants.length })}
+      <h3 className="mt-4 text-sm font-semibold">
+        {t('ats.offre.manquants', { n: manquants.length })}
       </h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5" data-testid="mots-manquants">
-        {c.manquants.map((m) => (
-          <li
-            key={m.cles.join(' ')}
-            className="max-w-full rounded-xl bg-red-50 px-3 py-1 text-sm text-red-900"
-          >
-            {m.libelle}
-            {m.partiel ? ` (${t('ats.offre.partiel')})` : ''}
-          </li>
-        ))}
+      <ul className="mt-2 flex flex-wrap gap-2" data-testid="mots-manquants">
+        {pastilles(manquants)}
       </ul>
-      <h3 className="mt-3 text-sm font-medium">
-        {t('ats.offre.trouves', { n: c.trouves.length })}
+      <h3 className="mt-4 text-sm font-semibold">
+        {t('ats.offre.trouves', { n: trouves.length })}
       </h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5" data-testid="mots-trouves">
-        {c.trouves.map((m) => (
-          <li
-            key={m.cles.join(' ')}
-            className={`max-w-full rounded-xl px-3 py-1 text-sm ${
-              m.surOptimise ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-900'
-            }`}
-          >
-            {m.libelle}
-            {m.surOptimise ? ` (${t('ats.offre.surOptimise', { n: m.occurrences })})` : ''}
-          </li>
-        ))}
+      <ul className="mt-2 flex flex-wrap gap-2" data-testid="mots-trouves">
+        {pastilles(trouves)}
       </ul>
       <p className="mt-3 text-sm text-slate-600">{t('ats.offre.rappel')}</p>
+      {selection && (
+        <DetailMot
+          cv={cv}
+          mot={selection}
+          offre={offre}
+          pdf={analyse.texte}
+          cible={selection.occurrences && !selection.surOptimise ? undefined : cible}
+          onAller={onAller}
+          onFermer={() => ouvrir(null)}
+        />
+      )}
     </section>
   );
 }

@@ -404,6 +404,24 @@
     "page": "Preview, page {{n}}"
   },
   "ats": {
+    "contexte": {
+      "aide": "Open a keyword to see it in context and choose an example to refine.",
+      "recherche": "Search keywords",
+      "vide": "No terms match your search.",
+      "texteOffre": "Job posting excerpt",
+      "texteCv": "PDF excerpt",
+      "sansExtrait": "No direct excerpt in the posting. AI suggestions may include implied skills.",
+      "absent": "This term does not appear in the PDF. If you have used this skill, describe a specific action and its outcome.",
+      "partiel": "Some words appear, but the full phrase is missing. Check the meaning before rewording.",
+      "repetitions": "This term appears frequently. Review repeated mentions and keep those that add information.",
+      "occurrences_one": "{{count}} occurrence in the PDF",
+      "occurrences_other": "{{count}} occurrences in the PDF",
+      "explication": "The match rate includes keyword weights and partial matches. Excessive repetition can lower the job match score.",
+      "exemple": "Choose a resume example",
+      "ouvrir": "Edit this example",
+      "fermer": "Close",
+      "champ": "Open the relevant section"
+    },
     "priorites": {
       "debut": "Start here",
       "objectif": "Job keywords",
