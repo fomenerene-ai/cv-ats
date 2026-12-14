@@ -181,6 +181,13 @@
     "reglages": "Accéder aux paramètres",
     "retour": "Retour à mes CV"
   },
+  "modeLocal": {
+    "titre": "Application mobile",
+    "attente": "Préparation du mode hors connexion…",
+    "pret": "Mode hors connexion prêt",
+    "inconnu": "Mode hors connexion non confirmé. Rouvrez l’app avec une connexion pour réessayer.",
+    "info": "La création de CV et l’analyse ATS fonctionnent hors connexion. Les fonctions IA nécessitent Internet."
+  },
   "app": {
     "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",

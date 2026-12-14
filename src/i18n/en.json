@@ -181,6 +181,13 @@
     "reglages": "Go to settings",
     "retour": "Back to my resumes"
   },
+  "modeLocal": {
+    "titre": "Mobile app",
+    "attente": "Preparing offline access…",
+    "pret": "Ready for offline use",
+    "inconnu": "Offline access is unconfirmed. Reopen the app while online to try again.",
+    "info": "You can create resumes and run ATS checks offline. AI features require internet access."
+  },
   "app": {
     "local": "Resumes saved on this device",
     "nom": "CV ATS",

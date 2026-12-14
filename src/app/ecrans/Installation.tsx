@@ -1,3 +1,4 @@
+import { EtatHorsLigne } from '../composants/EtatHorsLigne';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -43,6 +44,7 @@ export function Installation() {
             </h1>
           </div>
           <p className="mt-4 text-[15px] leading-6 text-slate-700">{t('installation.intro')}</p>
+          <EtatHorsLigne />
           <p role="status" className="mt-3 text-sm font-semibold text-slate-800 empty:hidden">
             {statut !== 'disponible' && statut !== 'manuel' && t(`installation.${statut}`)}
           </p>
