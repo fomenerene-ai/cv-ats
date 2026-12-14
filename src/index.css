@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2552ce;
-  --color-accent-light: #eaf0ff;
+  --color-accent: #5538cc;
+  --color-accent-light: #efecff;
 }
 
 html {
@@ -23,14 +23,14 @@ body {
     scroll-padding-block: 5rem 7rem;
   }
   body {
-    background: #f5f7fb;
-    color: #15213c;
+    background: #f6f7fc;
+    color: #191933;
     font-family: system-ui, sans-serif;
   }
   h1,
   h2,
   h3 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.032em;
   }
   h1,
   h2,
@@ -79,8 +79,8 @@ body {
   select.border {
     min-height: 48px;
     border-radius: 10px;
-    border-color: #75859a;
-    color: #172544;
+    border-color: #86869c;
+    color: #22213b;
     box-shadow: 0 1px 2px #12204c08;
   }
   :is(input, textarea, select).border:focus {
@@ -105,11 +105,11 @@ body {
     accent-color: var(--color-accent);
   }
   label:has(input[type='file']:focus-visible) {
-    outline: 2px solid #163885;
+    outline: 2px solid #482fad;
     outline-offset: 3px;
   }
   :is(input, textarea, select):focus-visible {
-    box-shadow: 0 0 0 4px #dce7ff;
+    box-shadow: 0 0 0 4px #e5e0ff;
   }
   @media (prefers-reduced-motion: no-preference) {
     button,
@@ -131,12 +131,12 @@ body {
 }
 @layer components {
   .surface {
-    border: 1px solid #dfe5ef;
+    border: 1px solid #e2e3ee;
     border-radius: 16px;
     background: white;
     box-shadow:
-      0 2px 4px #27396206,
-      0 6px 16px #27396204;
+      0 1px 2px #19194405,
+      0 6px 22px -10px #23205214;
   }
   .action {
     display: inline-flex;
@@ -150,30 +150,30 @@ body {
     line-height: 1.35;
     color: white;
     border-radius: 10px;
-    background: var(--color-accent);
+    background: linear-gradient(110deg, #6644e4, var(--color-accent));
     box-shadow:
-      0 2px 4px #204ac527,
+      0 3px 8px #4726c32b,
       inset 0 1px 0 #ffffff32;
   }
   .action:enabled:hover {
-    background: #153ea8;
+    background: #4326b5;
   }
   .secondaire {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 1px solid #bac7dc;
-    color: #273d61;
+    border: 1px solid #d0d1e2;
+    color: #343456;
     background: white;
     border-radius: 10px;
     padding: 8px 13px;
     font-size: 14px;
     font-weight: 600;
   }
-  .secondaire:hover {
-    background: #f1f5ff;
-    border-color: #8296bf;
+  .secondaire:not(:disabled):hover {
+    background: #f5f3ff;
+    border-color: #9186c6;
   }
   .action:disabled,
   .secondaire:disabled {
@@ -184,7 +184,7 @@ body {
     align-items: center;
     gap: 10px;
     font-size: 18px;
-    font-weight: 650;
+    font-weight: 700;
   }
   .titre-bloc svg {
     color: var(--color-accent);
@@ -193,20 +193,23 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    border-radius: 10px;
-    padding: 0 14px;
-    font-size: 14px;
+    gap: 5px;
+    font-size: 13px;
     font-weight: 600;
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
   }
-  @media (max-width: 480px) {
+  .navigation[aria-current='page'] {
+    border-color: currentColor;
+  }
+  @media (width >= 40rem) {
     .navigation {
-      padding: 0 9px;
-      gap: 5px;
-      font-size: 13px;
+      min-height: 72px;
+      gap: 8px;
+      font-size: 14px;
     }
   }
-  @media (max-width: 365px) {
+  @media (width < 23rem) {
     .navigation svg {
       display: none;
     }

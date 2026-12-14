@@ -9,7 +9,7 @@ import { BandeauRelances } from '../features/candidatures/BandeauRelances';
 import { useEnLigne } from './composants/useEnLigne';
 
 const lien = ({ isActive }: { isActive: boolean }) =>
-  `navigation ${isActive ? 'bg-accent-light text-accent' : 'text-slate-700 hover:bg-slate-100'}`;
+  `navigation ${isActive ? 'text-accent' : 'text-slate-700 hover:text-accent'}`;
 
 export function Layout() {
   const { t } = useTranslation();
@@ -20,31 +20,32 @@ export function Layout() {
   }, []);
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:py-3 lg:px-7">
-          <p className="flex items-center gap-2 text-lg font-bold tracking-tight sm:text-xl">
-            <svg aria-hidden="true" width="34" height="36" viewBox="0 0 36 38" fill="none">
-              <rect
-                x="1"
-                y="6"
-                width="25"
-                height="29"
-                rx="6"
-                transform="rotate(-8 1 6)"
-                fill="#a2bcff"
-              />
-              <rect x="7" y="4" width="28" height="32" rx="7" fill="#2552ce" />
+      <header className="border-b border-[#e5e5f0] bg-white pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-3 sm:pt-0 lg:px-7">
+          <p className="flex items-center gap-2 text-xl font-extrabold tracking-[-0.05em] sm:text-[22px]">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <rect x="1" y="1" width="38" height="38" rx="12" fill="var(--color-accent)" />
               <path
-                d="M14 12h14m-14 5h8m-7 8 4 4 9-9"
+                d="M13 29h-2V11h16v3M16 17h5"
                 stroke="white"
-                strokeWidth="2.6"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m18 25 4 4 8-10"
+                stroke="#88ffda"
+                strokeWidth="3.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
             {t('app.nom')}
           </p>
-          <nav aria-label={t('app.navigation')} className="flex gap-1 sm:ml-5 sm:mr-auto">
+          <nav
+            aria-label={t('app.navigation')}
+            className="order-last flex w-full justify-between sm:order-none sm:ml-6 sm:mr-auto sm:w-auto sm:gap-6 lg:gap-9"
+          >
             <NavLink to="/" end className={lien}>
               <Icone nom="documents" taille={17} />
               {t('app.accueil')}
@@ -58,8 +59,8 @@ export function Layout() {
               {t('app.parametres')}
             </NavLink>
           </nav>
-          <p className="hidden items-center gap-2 text-sm font-medium text-slate-600 lg:flex">
-            <Icone nom="securite" className="text-teal-700" taille={18} />
+          <p className="flex min-w-0 max-w-[64%] max-[23rem]:max-w-[55%] items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-900 sm:hidden lg:flex lg:text-[13px]">
+            <Icone nom="securite" className="text-teal-700" taille={16} />
             {t('app.local')}
           </p>
         </div>

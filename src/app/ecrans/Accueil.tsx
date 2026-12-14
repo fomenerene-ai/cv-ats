@@ -506,7 +506,7 @@ export function Accueil() {
           ))}
         </ol>
       )}
-      <p className="mt-7 flex items-center gap-2 text-sm text-slate-600 lg:hidden">
+      <p className="mt-7 hidden items-center gap-2 text-sm text-slate-600 sm:flex lg:hidden">
         <Icone nom="securite" className="text-teal-700" taille={18} />
         {t('app.local')}
       </p>
