@@ -116,6 +116,21 @@ export function Accueil() {
       return termes.every((mot) => texte.includes(mot));
     })
     .sort((a, b) => Number(favoris.has(b.id)) - Number(favoris.has(a.id)));
+  // Ne monter les champs qu’une fois visibles pour que le focus ne se perde pas au chargement.
+  if (cvs === undefined) {
+    return (
+      <div aria-busy="true" className="mx-auto max-w-[1120px] px-4 py-4 sm:px-7 sm:py-8">
+        <h1 className="mb-4 text-[28px] font-bold tracking-tight sm:mb-6 sm:text-[34px]">
+          {t('app.accueil')}
+        </h1>
+        <div aria-hidden="true" className="surface space-y-5 p-5 motion-safe:animate-pulse">
+          <div className="h-6 w-1/3 rounded-lg bg-accent-light" />
+          <div className="h-12 rounded-lg bg-slate-100" />
+          <div className="h-12 rounded-lg bg-slate-100" />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-4 sm:px-7 sm:py-8">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
@@ -147,20 +162,8 @@ export function Accueil() {
           )}
         </div>
       </div>
-      {cvs && (
-        <SuiviAccueil heure={maintenant.toTimeString().slice(0, 5)} jour={jour} sansCv={vide} />
-      )}
-      {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
-          « aucun CV » à la liste sous les yeux de l'utilisateur. */}
-      <div
-        className={
-          cvs === undefined
-            ? 'invisible'
-            : vide
-              ? ''
-              : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'
-        }
-      >
+      <SuiviAccueil heure={maintenant.toTimeString().slice(0, 5)} jour={jour} sansCv={vide} />
+      <div className={vide ? '' : 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_356px]'}>
         {!vide && (
           <section className="min-w-0" aria-labelledby="titre-liste">
             <h2 id="titre-liste" className="sr-only">
