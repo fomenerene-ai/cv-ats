@@ -142,6 +142,52 @@
     "inverse": "La fin précède le début",
     "double": "Doublon possible"
   },
+  "installation": {
+    "acces": "Installer l’app",
+    "titre": "Installer CV ATS",
+    "intro": "Ouvrez CV ATS depuis votre écran d’accueil. Si vous avez déjà des CV, exportez une sauvegarde dans Paramètres avant de continuer.",
+    "action": "Installer sur cet appareil",
+    "attente": "Confirmation en cours…",
+    "acceptee": "Installation demandée. Attendez l’apparition de l’icône CV ATS.",
+    "faite": "CV ATS est installée. Ouvrez-la depuis son icône.",
+    "autonome": "CV ATS est ouverte en mode application.",
+    "annulee": "Installation annulée. Vous pouvez réessayer depuis le menu du navigateur.",
+    "erreur": "La fenêtre d’installation ne s’est pas ouverte. Utilisez le menu du navigateur.",
+    "manuel": "Installation depuis le navigateur",
+    "choix": "Choisir un appareil",
+    "android": "Android",
+    "apple": "iPhone et iPad",
+    "ordinateur": "Ordinateur",
+    "etapes": {
+      "android": [
+        "Ouvrez ce site dans Chrome, puis touchez le menu ⋮.",
+        "Sélectionnez « Installer et créer un raccourci » ou « Ajouter à l’écran d’accueil », selon la version.",
+        "Choisissez « Installer » si cette option est proposée, puis confirmez."
+      ],
+      "apple": [
+        "Ouvrez ce site dans Safari et touchez Partager. Si nécessaire, ouvrez d’abord le menu Plus.",
+        "Choisissez « Sur l’écran d’accueil ». Si l’option manque, ouvrez « Modifier les actions ».",
+        "Activez « Ouvrir comme app web » si proposé, puis touchez « Ajouter »."
+      ],
+      "ordinateur": [
+        "Ouvrez ce site dans Chrome ou Edge.",
+        "Cherchez l’icône d’installation dans la barre d’adresse ou la commande d’installation dans le menu du navigateur.",
+        "Confirmez l’installation de CV ATS."
+      ]
+    },
+    "aide": "Si aucune option n’apparaît, vérifiez si CV ATS est déjà installée ou ouvrez le site dans un navigateur compatible, hors navigation privée.",
+    "donnees": "Gardez une copie de vos CV",
+    "sauvegarde": "Vos CV restent sur cet appareil. Si la liste est vide, vérifiez le navigateur utilisé. Importer une sauvegarde remplace les CV et les candidatures déjà présents dans l’app.",
+    "reglages": "Accéder aux paramètres",
+    "retour": "Retour à mes CV"
+  },
+  "modeLocal": {
+    "titre": "Application mobile",
+    "attente": "Préparation du mode hors connexion…",
+    "pret": "Mode hors connexion prêt",
+    "inconnu": "Mode hors connexion non confirmé. Rouvrez l’app avec une connexion pour réessayer.",
+    "info": "La création de CV et l’analyse ATS fonctionnent hors connexion. Les fonctions IA nécessitent Internet."
+  },
   "app": {
     "local": "CV stockés sur cet appareil",
     "nom": "CV ATS",
@@ -404,6 +450,47 @@
     "page": "Aperçu, page {{n}}"
   },
   "ats": {
+    "comparaison": {
+      "demarrer": "Comparer mes retouches",
+      "titre": "Évolution du CV",
+      "avant": "Avant",
+      "apres": "Actuel",
+      "fin": "Arrêter le suivi",
+      "aide": "Le point de départ reste en mémoire jusqu’à la fermeture du CV ou au changement de l’offre ou des mots-clés analysés.",
+      "taux": "Couverture pondérée",
+      "pourcentage": "{{n}} %",
+      "gagnes": "Nouveaux termes détectés",
+      "perdus": "Termes qui ne sont plus détectés"
+    },
+    "contexte": {
+      "aide": "Ouvrez un mot-clé pour le lire dans son contexte et choisir une expérience à préciser.",
+      "recherche": "Rechercher un mot-clé",
+      "vide": "Aucun terme ne correspond à la recherche.",
+      "texteOffre": "Extrait de l’offre",
+      "texteCv": "Extrait du PDF",
+      "sansExtrait": "Aucun extrait direct dans l’offre. Un terme suggéré par l’IA peut être implicite.",
+      "absent": "Ce terme n’apparaît pas dans le PDF. Si vous avez exercé cette compétence, décrivez une action précise et son résultat.",
+      "partiel": "Certains mots sont présents, mais l’expression complète manque. Vérifiez le sens avant de reformuler.",
+      "repetitions": "Ce terme est très présent. Relisez les répétitions pour ne garder que les usages utiles.",
+      "occurrences_one": "{{count}} occurrence dans le PDF",
+      "occurrences_other": "{{count}} occurrences dans le PDF",
+      "explication": "Le taux tient compte du poids des termes et des correspondances partielles. Les répétitions excessives peuvent réduire le score de l’offre.",
+      "exemple": "Choisir un exemple du CV",
+      "ouvrir": "Modifier cet exemple",
+      "fermer": "Fermer",
+      "champ": "Ouvrir la rubrique à corriger"
+    },
+    "priorites": {
+      "debut": "À traiter en premier",
+      "objectif": "Mots-clés de l’offre",
+      "taux": "{{n}} % de correspondance pondérée",
+      "aucun": "Aucun mot-clé exploitable. Ajoutez les missions et les compétences demandées pour obtenir une comparaison utile.",
+      "filtrer": "Filtrer les points à corriger",
+      "tous": "Tous",
+      "resultat_one": "{{count}} point affiché",
+      "resultat_other": "{{count}} points affichés",
+      "rappel": "Ce score estime la lisibilité et la qualité du CV. Il ne prédit pas vos chances d’entretien."
+    },
     "detail": "Détail du score",
     "titre": "Analyse ATS",
     "intro": "Analyse du PDF exporté, tel qu'un logiciel de recrutement le lit. Calcul local, sans IA.",

@@ -1,3 +1,4 @@
+import type { Repere } from '../ats/ui/Comparaison';
 import { Exigences, type Revue } from '../ats/ui/Exigences';
 import { Relecture } from './Relecture';
 import { CadreApercu } from './CadreApercu';
@@ -80,6 +81,18 @@ export function EcranEditeur() {
     [utiliserIa, motsClesIa],
   );
   const ats = useAnalyse(pdf.pour, pdf.resultat, offre.champs.texte, enrichis);
+  // Suivi temporaire, conservé en changeant d’onglet sans enregistrer le contenu du CV.
+  const [suivi, setSuivi] = useState<{
+    id: string;
+    texte: string;
+    enrichis: typeof enrichis;
+    avant: Repere;
+  } | null>(null);
+  if (
+    suivi &&
+    (suivi.id !== id || suivi.texte !== offre.champs.texte || suivi.enrichis !== enrichis)
+  )
+    setSuivi(null);
   const [volet, setVolet] = useState<Volet>(ongletDemande === 'analyse' ? 'analyse' : 'apercu');
   // Mobile : après un clic dans le rapport, un bouton ramène à l'analyse.
   const [retour, setRetour] = useState(false);
@@ -136,6 +149,10 @@ export function EcranEditeur() {
     <PanneauAnalyse
       cv={cv}
       analyse={ats.analyse}
+      avant={suivi?.avant ?? null}
+      onComparer={(avant) =>
+        setSuivi(avant ? { id, texte: offre.champs.texte, enrichis, avant } : null)
+      }
       calcul={ats.calcul || pdf.etat === 'calcul'}
       erreur={ats.erreur ?? pdf.erreur}
       exigences={

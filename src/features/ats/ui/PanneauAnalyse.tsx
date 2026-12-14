@@ -1,3 +1,7 @@
+import { Comparaison, type Repere } from './Comparaison';
+import { DetailMot } from './DetailMot';
+import { normaliser } from '../texte';
+import type { ResultatMotCle } from '../correspondance';
 import { Icone } from '../../../app/composants/Icone';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +19,8 @@ interface Props {
   cv: Cv;
   exigences: ReactNode;
   analyse: Analyse | null;
+  avant: Repere | null;
+  onComparer: (avant: Repere | null) => void;
   calcul: boolean;
   erreur: string | null;
   offre: ChampsOffre;
@@ -40,6 +46,8 @@ export function PanneauAnalyse({
   cv,
   exigences,
   analyse,
+  avant,
+  onComparer,
   calcul,
   erreur,
   offre,
@@ -58,7 +66,7 @@ export function PanneauAnalyse({
         {erreur ? t('ats.erreur', { message: erreur }) : calcul || !analyse ? t('ats.calcul') : ''}
       </p>
       {analyse ? (
-        <Score analyse={analyse} />
+        <Score analyse={analyse} onAller={onAller} attente={calcul || !!erreur} />
       ) : (
         !erreur && (
           // Place du score réservée pendant le calcul : rien ne saute à son arrivée.
@@ -67,11 +75,21 @@ export function PanneauAnalyse({
           </div>
         )
       )}
+      {analyse && (
+        <Comparaison
+          analyse={analyse}
+          attente={calcul || !!erreur}
+          avant={avant}
+          onChanger={onComparer}
+        />
+      )}
       <PanneauOffre cv={cv} offre={offre} onOffre={onOffre} />
 
       {exigences}
       {analyse && <Rapport cv={cv} constats={analyse.constats} onAller={onAller} />}
-      {analyse?.correspondance && <MotsCles analyse={analyse} />}
+      {analyse?.correspondance && (
+        <MotsCles analyse={analyse} offre={offre.texte} cv={cv} onAller={onAller} />
+      )}
       {analyse && <DetailScore analyse={analyse} />}
       {analyse && <Profils analyse={analyse} />}
       {analyse && <LectureAts analyse={analyse} />}
@@ -79,9 +97,26 @@ export function PanneauAnalyse({
   );
 }
 
-function Score({ analyse }: { analyse: Analyse }) {
+function afficherBloc(id: string) {
+  const titre = document.getElementById(id);
+  titre?.focus({ preventScroll: true });
+  titre?.scrollIntoView({ block: 'start' });
+}
+
+function Score({
+  analyse,
+  onAller,
+  attente,
+}: {
+  analyse: Analyse;
+  onAller: Props['onAller'];
+  attente: boolean;
+}) {
   const { t } = useTranslation();
   const { global, parCategorie } = analyse.score;
+  const premier = analyse.constats[0];
+  const offre = analyse.correspondance;
+  const mots = offre && offre.manquants.length + offre.trouves.length;
   return (
     <section
       className={`surface bg-linear-to-br from-white via-white to-accent-light p-4 ${HAUTEUR_SCORE}`}
@@ -126,11 +161,7 @@ function Score({ analyse }: { analyse: Analyse }) {
           <button
             type="button"
             className="flex items-center gap-2 text-left text-sm font-semibold text-accent hover:underline"
-            onClick={() => {
-              const titre = document.getElementById('titre-rapport');
-              titre?.focus({ preventScroll: true });
-              titre?.scrollIntoView({ block: 'start' });
-            }}
+            onClick={() => afficherBloc('titre-rapport')}
           >
             {t('ats.rapport')}
             <span className="rounded-lg bg-accent-light px-2 py-1">{analyse.constats.length}</span>
@@ -143,6 +174,61 @@ function Score({ analyse }: { analyse: Analyse }) {
         <p className="mt-3 rounded-xl border border-violet-200 bg-white/80 p-3 text-sm text-indigo-950">
           {t('ats.sansOffre')}
         </p>
+      )}
+      {offre &&
+        (mots ? (
+          <button
+            type="button"
+            className="mt-3 flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-accent"
+            onClick={() => afficherBloc('titre-mots')}
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">{t('ats.priorites.objectif')}</span>
+              <span className="block text-[13px] text-slate-600">
+                {t('ats.priorites.taux', { n: Math.round(offre.taux * 100) })}
+              </span>
+              <span
+                className="mt-2 block h-1.5 overflow-hidden rounded-full bg-slate-100"
+                aria-hidden="true"
+              >
+                <span
+                  className="block h-full rounded-full bg-accent"
+                  style={{ width: offre.taux * 100 + '%' }}
+                />
+              </span>
+            </span>
+            <Icone nom="bas" taille={18} className="text-accent" />
+          </button>
+        ) : (
+          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+            {t('ats.priorites.aucun')}
+          </p>
+        ))}
+      {premier && (
+        <button
+          type="button"
+          disabled={attente}
+          onClick={() =>
+            premier.categorie === 'offre' ? afficherBloc('titre-mots') : onAller(premier.cible)
+          }
+          className="mt-3 flex w-full items-center gap-2 rounded-xl bg-accent-light p-3 text-left text-indigo-950 hover:ring-1 hover:ring-accent disabled:opacity-60"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent">
+              {t('ats.priorites.debut')}
+              <span className={`rounded-md px-2 py-1 ${pastille[premier.gravite]}`}>
+                {t(`ats.gravite.${premier.gravite}`)}
+              </span>
+            </span>
+            <span className="mt-1 block text-sm font-semibold">
+              {t(`ats.constat.${premier.code}.titre`, {
+                ...premier.params,
+                libelle: premier.params.champ ? t(`ats.champs.${premier.params.champ}`) : '',
+              })}
+            </span>
+          </span>
+          <Icone nom="suite" taille={18} className="text-accent" />
+        </button>
       )}
     </section>
   );
@@ -157,6 +243,7 @@ function DetailScore({ analyse }: { analyse: Analyse }) {
         <Icone nom="analyse" />
         {t('ats.detail')}
       </h2>
+      <p className="mt-2 text-sm text-slate-600">{t('ats.priorites.rappel')}</p>
       <ul className="mt-3 space-y-2">
         {CATEGORIES.map((c) => {
           const v = parCategorie[c];
@@ -256,49 +343,113 @@ function PanneauOffre({ cv, offre, onOffre }: Pick<Props, 'cv' | 'offre' | 'onOf
   );
 }
 
-function MotsCles({ analyse }: { analyse: Analyse }) {
+function MotsCles({
+  analyse,
+  offre,
+  cv,
+  onAller,
+}: {
+  analyse: Analyse;
+  offre: string;
+  cv: Cv;
+  onAller: Props['onAller'];
+}) {
   const { t } = useTranslation();
+  const [recherche, chercher] = useState('');
+  const [cle, ouvrir] = useState<string | null>(null);
   const c = analyse.correspondance;
   if (!c) return null;
+  const terme = normaliser(recherche.trim());
+  const correspond = (m: ResultatMotCle) => normaliser(m.libelle).includes(terme);
+  const manquants = c.manquants.filter(correspond);
+  const trouves = c.trouves.filter(correspond);
+  const selection = [...c.manquants, ...c.trouves].find((m) => m.cles.join(' ') === cle);
+  const cible = analyse.constats.find((c) => c.categorie === 'offre')?.cible;
+  function pastilles(liste: ResultatMotCle[]) {
+    return liste.map((mot, i) => {
+      const id = mot.cles.join(' ');
+      const style =
+        mot.surOptimise || mot.partiel
+          ? 'border-amber-200 bg-amber-50 text-amber-950'
+          : mot.occurrences
+            ? 'border-teal-200 bg-teal-50 text-teal-950'
+            : 'border-rose-200 bg-rose-50 text-rose-950';
+      return (
+        <li key={`${id}:${i}`} className="max-w-full">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className={`inline-flex max-w-full items-center gap-1.5 rounded-xl border px-3 py-1.5 text-left text-sm font-medium hover:border-accent ${style}`}
+            onClick={() => ouvrir(id)}
+          >
+            <span className="min-w-0">
+              {mot.libelle}
+              {mot.partiel
+                ? ` (${t('ats.offre.partiel')})`
+                : mot.surOptimise
+                  ? ` (${t('ats.offre.surOptimise', { n: mot.occurrences })})`
+                  : ''}
+            </span>
+            <Icone nom="suite" taille={14} />
+          </button>
+        </li>
+      );
+    });
+  }
   return (
-    <section aria-labelledby="titre-mots" className="surface p-4">
-      <h2 id="titre-mots" className="titre-bloc">
+    <section aria-labelledby="titre-mots" className="surface min-w-0 p-4">
+      <h2 id="titre-mots" tabIndex={-1} className="titre-bloc">
+        <Icone nom="recherche" />
         {t('ats.offre.motsCles')}
       </h2>
-      <p className="mt-1 text-sm text-slate-600">
-        {t('ats.offre.taux', { n: Math.round(c.taux * 100) })}
+      {c.manquants.length + c.trouves.length > 0 ? (
+        <>
+          <p className="mt-2 text-sm font-semibold text-accent">
+            {t('ats.offre.taux', { n: Math.round(c.taux * 100) })}
+          </p>
+          <p className="mt-1 text-[13px] leading-5 text-slate-600">
+            {t('ats.contexte.explication')}
+          </p>
+          <p className="my-3 text-sm text-slate-700">{t('ats.contexte.aide')}</p>
+          <input
+            type="search"
+            className={champ}
+            aria-label={t('ats.contexte.recherche')}
+            placeholder={t('ats.contexte.recherche')}
+            value={recherche}
+            onChange={(e) => chercher(e.target.value)}
+          />
+        </>
+      ) : (
+        <p className="mt-3 text-sm text-amber-900">{t('ats.priorites.aucun')}</p>
+      )}
+      <p className="mt-2 text-sm empty:hidden" role="status">
+        {terme && !manquants.length && !trouves.length && t('ats.contexte.vide')}
       </p>
-      <h3 className="mt-3 text-sm font-medium">
-        {t('ats.offre.manquants', { n: c.manquants.length })}
+      <h3 className="mt-4 text-sm font-semibold">
+        {t('ats.offre.manquants', { n: manquants.length })}
       </h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5" data-testid="mots-manquants">
-        {c.manquants.map((m) => (
-          <li
-            key={m.cles.join(' ')}
-            className="max-w-full rounded-xl bg-red-50 px-3 py-1 text-sm text-red-900"
-          >
-            {m.libelle}
-            {m.partiel ? ` (${t('ats.offre.partiel')})` : ''}
-          </li>
-        ))}
+      <ul className="mt-2 flex flex-wrap gap-2" data-testid="mots-manquants">
+        {pastilles(manquants)}
       </ul>
-      <h3 className="mt-3 text-sm font-medium">
-        {t('ats.offre.trouves', { n: c.trouves.length })}
+      <h3 className="mt-4 text-sm font-semibold">
+        {t('ats.offre.trouves', { n: trouves.length })}
       </h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5" data-testid="mots-trouves">
-        {c.trouves.map((m) => (
-          <li
-            key={m.cles.join(' ')}
-            className={`max-w-full rounded-xl px-3 py-1 text-sm ${
-              m.surOptimise ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-900'
-            }`}
-          >
-            {m.libelle}
-            {m.surOptimise ? ` (${t('ats.offre.surOptimise', { n: m.occurrences })})` : ''}
-          </li>
-        ))}
+      <ul className="mt-2 flex flex-wrap gap-2" data-testid="mots-trouves">
+        {pastilles(trouves)}
       </ul>
       <p className="mt-3 text-sm text-slate-600">{t('ats.offre.rappel')}</p>
+      {selection && (
+        <DetailMot
+          cv={cv}
+          mot={selection}
+          offre={offre}
+          pdf={analyse.texte}
+          cible={selection.occurrences && !selection.surOptimise ? undefined : cible}
+          onAller={onAller}
+          onFermer={() => ouvrir(null)}
+        />
+      )}
     </section>
   );
 }
@@ -319,6 +470,12 @@ function Rapport({
   onAller: (c: Cible) => void;
 }) {
   const { t } = useTranslation();
+  const [filtre, filtrer] = useState<Constat['gravite'] | null>(null);
+  const niveaux = (['critique', 'majeur', 'mineur'] as const)
+    .map((niveau) => ({ niveau, points: constats.filter((c) => c.gravite === niveau) }))
+    .filter((g) => g.points.length);
+  const groupe = niveaux.find((g) => g.niveau === filtre);
+  const visibles = groupe?.points ?? constats;
   return (
     <section aria-labelledby="titre-rapport" className="surface p-4">
       <h2 id="titre-rapport" tabIndex={-1} className="titre-bloc">
@@ -329,8 +486,33 @@ function Rapport({
       ) : (
         <>
           <p className="mt-1 text-sm text-slate-600">{t('ats.rapportAide')}</p>
+          {niveaux.length > 1 && (
+            <>
+              <div
+                role="group"
+                aria-label={t('ats.priorites.filtrer')}
+                className="mt-3 flex flex-wrap gap-2"
+              >
+                {[{ niveau: null, points: constats }, ...niveaux].map(({ niveau, points }) => (
+                  <button
+                    type="button"
+                    key={niveau ?? 'tous'}
+                    aria-pressed={(groupe?.niveau ?? null) === niveau}
+                    onClick={() => filtrer(niveau)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[13px] font-semibold text-slate-700 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-light aria-pressed:text-accent"
+                  >
+                    {niveau ? t(`ats.gravite.${niveau}`) : t('ats.priorites.tous')}
+                    <span className="tabular-nums">{points.length}</span>
+                  </button>
+                ))}
+              </div>
+              <p role="status" className="sr-only">
+                {t('ats.priorites.resultat', { count: visibles.length })}
+              </p>
+            </>
+          )}
           <ul className="mt-3 divide-y divide-slate-100" data-testid="rapport">
-            {constats.map((c) => {
+            {visibles.map((c) => {
               const params = {
                 ...c.params,
                 libelle: c.params.champ ? t(`ats.champs.${c.params.champ}`) : '',

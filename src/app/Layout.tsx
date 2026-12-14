@@ -1,7 +1,8 @@
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useEffect } from 'react';
 import { Icone } from './composants/Icone';
-import { NavLink, Outlet } from 'react-router';
+import { useInstallation } from './composants/useInstallation';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useIaStore } from '../store/iaStore';
 import { useTranslation } from 'react-i18next';
 import { BandeauMiseAJour } from './composants/BandeauMiseAJour';
@@ -14,6 +15,9 @@ const lien = ({ isActive }: { isActive: boolean }) =>
 export function Layout() {
   const { t } = useTranslation();
   const enLigne = useEnLigne();
+  const { installee } = useInstallation();
+  const { pathname } = useLocation();
+  const proposerInstallation = pathname === '/' && !installee;
   const maj = useRegisterSW();
   useEffect(() => {
     void useIaStore.getState().charger();
@@ -21,30 +25,19 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-[#e5e5f0] bg-white pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-3 sm:pt-0 lg:px-7">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-3 md:pt-0 lg:px-7">
           <p className="flex items-center gap-2 text-xl font-extrabold tracking-[-0.05em] sm:text-[22px]">
-            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none">
-              <rect x="1" y="1" width="38" height="38" rx="12" fill="var(--color-accent)" />
-              <path
-                d="M13 29h-2V11h16v3M16 17h5"
-                stroke="white"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="m18 25 4 4 8-10"
-                stroke="#88ffda"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img
+              src={import.meta.env.BASE_URL + 'icons/icon-192.png'}
+              width="36"
+              height="36"
+              alt=""
+            />
             {t('app.nom')}
           </p>
           <nav
             aria-label={t('app.navigation')}
-            className="order-last flex w-full justify-between sm:order-none sm:ml-6 sm:mr-auto sm:w-auto sm:gap-6 lg:gap-9"
+            className="order-last flex w-full justify-between md:order-none md:ml-6 md:mr-auto md:w-auto md:gap-6 lg:gap-9"
           >
             <NavLink to="/" end className={lien}>
               <Icone nom="documents" taille={17} />
@@ -59,10 +52,21 @@ export function Layout() {
               {t('app.parametres')}
             </NavLink>
           </nav>
-          <p className="flex min-w-0 max-w-[64%] max-[23rem]:max-w-[55%] items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-900 sm:hidden lg:flex lg:text-[13px]">
+          <p
+            className={`${proposerInstallation ? 'hidden xl:flex' : 'flex md:hidden lg:flex'} min-w-0 max-w-[64%] max-[23rem]:max-w-[55%] items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-900 lg:text-[13px]`}
+          >
             <Icone nom="securite" className="text-teal-700" taille={16} />
             {t('app.local')}
           </p>
+          {proposerInstallation && (
+            <Link
+              to="/installation"
+              className="installer ml-auto gap-1.5 rounded-xl bg-accent-light px-3 text-[13px] font-semibold text-accent hover:underline md:ml-0"
+            >
+              <Icone nom="telecharger" taille={17} />
+              {t('installation.acces')}
+            </Link>
+          )}
         </div>
       </header>
       {!enLigne && (
