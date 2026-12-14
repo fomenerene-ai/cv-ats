@@ -1,3 +1,4 @@
+import { VersionApplication } from '../composants/VersionApplication';
 import { Icone } from '../composants/Icone';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -92,6 +93,8 @@ export function Parametres() {
         </select>
       </section>
 
+      <VersionApplication />
+
       <SectionIa />
 
       <section aria-labelledby="titre-sauvegarde" className="space-y-3 surface p-4 sm:p-6">
@@ -180,9 +183,6 @@ export function Parametres() {
             {persistant ? t('parametres.persistant') : t('parametres.nonPersistant')}
           </p>
         )}
-        <p className="text-sm text-slate-500">
-          {t('parametres.version', { version: __APP_VERSION__ })}
-        </p>
       </section>
     </div>
   );

@@ -1,6 +1,8 @@
 import { IllustrationCv } from '../composants/IllustrationCv';
 import { Icone } from '../composants/Icone';
-import { useState, type FormEvent } from 'react';
+import { SuiviAccueil } from '../composants/SuiviAccueil';
+import { aujourdhui } from '../../features/candidatures/rappels';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -13,10 +15,26 @@ import type { Langue } from '../../schema';
 const champ =
   'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base focus:border-accent';
 
+const normaliser = (texte: string) => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export function Accueil() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const cvs = useLiveQuery(() => db.cvs.orderBy('majLe').reverse().toArray(), []);
+  const [jour, setJour] = useState(() => aujourdhui());
+  useEffect(() => {
+    const actualiser = () => setJour(aujourdhui());
+    const timer = window.setInterval(actualiser, 60_000);
+    document.addEventListener('visibilitychange', actualiser);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', actualiser);
+    };
+  }, []);
+  const [recherche, setRecherche] = useState('');
+  const [langueFiltre, setLangueFiltre] = useState('');
+  const [periode, setPeriode] = useState('');
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
   const [nom, setNom] = useState('');
   const [langue, setLangue] = useState<Langue>(i18n.language === 'en' ? 'en' : 'fr');
   const [idModele, setIdModele] = useState('generaliste');
@@ -40,6 +58,20 @@ export function Accueil() {
   });
 
   const vide = !cvs?.length;
+  const termes = normaliser(recherche.trim()).split(/\s+/).filter(Boolean);
+  const nbFiltres = Number(!!langueFiltre) + Number(!!periode);
+  const filtreActif = nbFiltres > 0 || termes.length > 0;
+  // Jours calendaires locaux, y compris lors des changements d’heure.
+  const debut = new Date(jour + 'T00:00:00');
+  debut.setDate(debut.getDate() - Number(periode) + 1);
+  const liste = cvs?.filter((cv) => {
+    if (langueFiltre && cv.langue !== langueFiltre) return false;
+    if (periode && (new Date(cv.majLe) < debut || aujourdhui(new Date(cv.majLe)) > jour))
+      return false;
+    if (!termes.length) return true;
+    const texte = normaliser(`${cv.nom} ${cv.coordonnees.titre}`);
+    return termes.every((mot) => texte.includes(mot));
+  });
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-7 sm:py-10">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-7">
@@ -51,14 +83,14 @@ export function Accueil() {
             </span>
           )}
         </h1>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/realisations" className="secondaire">
+        <div className="flex w-full gap-2 sm:w-auto">
+          <Link to="/realisations" className="secondaire max-sm:flex-1 max-sm:gap-1 max-sm:px-2">
             <Icone nom="banque" taille={18} />
             {t('banque.titre')}
           </Link>
           {!vide && (
             <button
-              className="action lg:hidden"
+              className="action max-sm:gap-1 max-sm:px-2 max-sm:text-sm lg:hidden"
               type="button"
               onClick={() => document.getElementById('nom-cv')?.focus()}
             >
@@ -68,6 +100,7 @@ export function Accueil() {
           )}
         </div>
       </div>
+      {cvs && <SuiviAccueil jour={jour} sansCv={vide} />}
       {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
           « aucun CV » à la liste sous les yeux de l'utilisateur. */}
       <div
@@ -84,8 +117,96 @@ export function Accueil() {
             <h2 id="titre-liste" className="sr-only">
               {t('accueil.liste')}
             </h2>
+            <div className="mb-3" role="search" aria-label={t('accueil.liste')}>
+              <div className="flex items-center gap-2">
+                <label className="relative min-w-0 flex-1">
+                  <Icone
+                    nom="recherche"
+                    taille={18}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600"
+                  />
+                  <input
+                    id="recherche-cv"
+                    type="search"
+                    className={`${champ} pl-10`}
+                    aria-label={t('accueil.recherche')}
+                    placeholder={t('accueil.indiceRecherche')}
+                    value={recherche}
+                    onChange={(e) => setRecherche(e.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  className={`secondaire min-h-12 ${filtresOuverts || nbFiltres ? 'border-accent text-accent' : ''}`}
+                  aria-expanded={filtresOuverts}
+                  aria-controls="filtres-cv"
+                  onClick={() => setFiltresOuverts(!filtresOuverts)}
+                >
+                  <Icone nom="reglages" taille={18} />
+                  {t('accueil.filtres')}
+                  {nbFiltres > 0 && (
+                    <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-white">
+                      {nbFiltres}
+                    </span>
+                  )}
+                </button>
+              </div>
+              <div hidden={!filtresOuverts} id="filtres-cv" className="mt-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label>
+                    <span className="mb-1 block text-sm font-medium">
+                      {t('accueil.langueFiltre')}
+                    </span>
+                    <select
+                      className={champ}
+                      value={langueFiltre}
+                      onChange={(e) => setLangueFiltre(e.target.value)}
+                    >
+                      <option value="">{t('accueil.toutesLangues')}</option>
+                      <option value="fr">{t('langues.fr')}</option>
+                      <option value="en">{t('langues.en')}</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span className="mb-1 block text-sm font-medium">{t('accueil.periode')}</span>
+                    <select
+                      className={champ}
+                      value={periode}
+                      onChange={(e) => setPeriode(e.target.value)}
+                    >
+                      <option value="">{t('accueil.toujours')}</option>
+                      <option value="1">{t('accueil.jour')}</option>
+                      <option value="7">{t('accueil.semaine')}</option>
+                      <option value="30">{t('accueil.mois')}</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <p role="status" className="text-slate-700">
+                  {filtreActif &&
+                    (liste?.length
+                      ? t('accueil.resultats', { count: liste.length })
+                      : t('accueil.sansResultat'))}
+                </p>
+                {filtreActif && (
+                  <button
+                    type="button"
+                    className="font-semibold text-accent hover:underline"
+                    onClick={() => {
+                      setRecherche('');
+                      setPeriode('');
+                      setLangueFiltre('');
+                      document.getElementById('recherche-cv')?.focus();
+                    }}
+                  >
+                    {t('accueil.effacer')}
+                  </button>
+                )}
+              </div>
+            </div>
             <ul className="space-y-3">
-              {cvs?.map((cv) => (
+              {liste?.map((cv) => (
                 <li
                   key={cv.id}
                   className="surface flex items-center gap-2 p-3 hover:border-blue-300 sm:gap-4 sm:p-5"
@@ -102,6 +223,14 @@ export function Accueil() {
                       <span className="block font-semibold leading-snug group-hover:text-accent sm:text-lg">
                         {cv.nom}
                       </span>
+                      {cv.coordonnees.titre && cv.coordonnees.titre !== cv.nom && (
+                        <span className="block text-sm text-slate-700">{cv.coordonnees.titre}</span>
+                      )}
+                      {cv.id === cvs?.[0]?.id && (
+                        <span className="mt-1 block text-xs font-semibold text-accent">
+                          {t('accueil.recent')}
+                        </span>
+                      )}
                       <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
                         <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-bold">
                           {cv.langue.toUpperCase()}

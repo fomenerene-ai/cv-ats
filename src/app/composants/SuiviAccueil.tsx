@@ -1,0 +1,125 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../../db/db';
+import { relancesDues } from '../../features/candidatures/rappels';
+import { Icone } from './Icone';
+
+export function SuiviAccueil({ jour, sansCv }: { jour: string; sansCv: boolean }) {
+  const { t, i18n } = useTranslation();
+  const candidatures = useLiveQuery(() => db.candidatures.orderBy('majLe').reverse().toArray(), []);
+  const [detail, setDetail] = useState<'a_postuler' | 'relances' | 'entretien' | null>(null);
+  if (!candidatures || (sansCv && !candidatures.length)) return null;
+
+  const groupes = {
+    a_postuler: candidatures.filter((c) => c.statut === 'a_postuler'),
+    relances: relancesDues(candidatures, jour),
+    entretien: candidatures.filter((c) => c.statut === 'entretien'),
+  };
+  const indicateurs = [
+    {
+      cle: 'a_postuler',
+      titre: t('cand.statuts.a_postuler'),
+      icone: 'offre',
+      couleur: 'text-blue-800 bg-blue-50',
+    },
+    {
+      cle: 'relances',
+      titre: t('accueil.relances'),
+      icone: 'horloge',
+      couleur: 'text-amber-900 bg-amber-50',
+    },
+    {
+      cle: 'entretien',
+      titre: t('accueil.entretiens'),
+      icone: 'dialogue',
+      couleur: 'text-teal-900 bg-teal-50',
+    },
+  ] as const;
+  const format = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' });
+  return (
+    <section className="surface mb-5 p-3 sm:p-5" aria-labelledby="titre-suivi">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 id="titre-suivi" className="text-lg font-bold">
+          {t('accueil.suivi')}
+        </h2>
+        <Link
+          to="/candidatures/statistiques"
+          className="gap-1.5 text-sm font-semibold text-accent hover:underline"
+        >
+          <Icone nom="analyse" taille={17} />
+          {t('cand.stats.titre')}
+        </Link>
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {indicateurs.map(({ cle, titre, icone, couleur }) => (
+          <button
+            key={cle}
+            type="button"
+            aria-expanded={detail === cle}
+            aria-controls="detail-suivi"
+            onClick={() => setDetail(detail === cle ? null : cle)}
+            className={`min-w-0 rounded-xl p-2.5 text-left hover:ring-1 hover:ring-current sm:p-4 ${couleur} ${detail === cle ? 'ring-2 ring-current' : ''}`}
+          >
+            <span className="flex items-center justify-between gap-1">
+              <span className="text-2xl font-bold tabular-nums sm:text-3xl">
+                {groupes[cle].length}
+              </span>
+              <Icone nom={icone} taille={18} />
+            </span>
+            <span className="mt-1 flex items-center justify-between gap-1 text-[13px] leading-5 font-semibold sm:text-sm">
+              {titre}
+              <Icone
+                nom="bas"
+                taille={15}
+                className={`hidden sm:block ${detail === cle ? 'rotate-180' : ''}`}
+              />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div id="detail-suivi" hidden={!detail} className="mt-3">
+        {detail &&
+          (groupes[detail].length ? (
+            <ul className="max-h-64 divide-y divide-slate-200 overflow-y-auto p-1">
+              {groupes[detail].map((c) => (
+                <li key={c.id}>
+                  <Link
+                    to={`/candidatures/${c.id}`}
+                    className="w-full justify-between gap-2 rounded-lg p-2 hover:bg-slate-50"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-semibold">
+                        {c.poste || c.entreprise || t('cand.sansTitre')}
+                      </span>
+                      {c.poste && c.entreprise && (
+                        <span className="block text-sm text-slate-600">{c.entreprise}</span>
+                      )}
+                      {detail === 'relances' && c.relanceLe && (
+                        <span className="block text-sm text-amber-900">
+                          {t('accueil.dateRelance', {
+                            date: Number.isNaN(Date.parse(c.relanceLe))
+                              ? c.relanceLe
+                              : format.format(new Date(c.relanceLe + 'T12:00:00')),
+                          })}
+                        </span>
+                      )}
+                    </span>
+                    <Icone nom="suite" taille={18} className="text-accent" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+              <p>{t('accueil.aucunDossier')}</p>
+              <Link to="/candidatures" className="font-semibold text-accent hover:underline">
+                {t('accueil.ouvrirSuivi')}
+              </Link>
+            </div>
+          ))}
+      </div>
+    </section>
+  );
+}

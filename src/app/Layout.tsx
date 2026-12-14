@@ -1,3 +1,4 @@
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useEffect } from 'react';
 import { Icone } from './composants/Icone';
 import { NavLink, Outlet } from 'react-router';
@@ -13,6 +14,7 @@ const lien = ({ isActive }: { isActive: boolean }) =>
 export function Layout() {
   const { t } = useTranslation();
   const enLigne = useEnLigne();
+  const maj = useRegisterSW();
   useEffect(() => {
     void useIaStore.getState().charger();
   }, []);
@@ -67,10 +69,10 @@ export function Layout() {
           {t('app.horsLigne')}
         </p>
       )}
-      <BandeauMiseAJour />
+      <BandeauMiseAJour maj={maj} />
       <BandeauRelances />
       <main className="flex-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <Outlet />
+        <Outlet context={maj.needRefresh} />
       </main>
     </div>
   );
