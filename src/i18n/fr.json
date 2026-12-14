@@ -1,4 +1,22 @@
 {
+  "guide": {
+    "titre": "Rédiger une réalisation",
+    "aide": "Seul le texte de l’aperçu sera ajouté au CV.",
+    "contexte": "Contexte",
+    "contexteAide": "Sur quel périmètre et à quelle fréquence ?",
+    "action": "Action (obligatoire)",
+    "actionAide": "Décrivez votre contribution avec un verbe précis.",
+    "resultat": "Résultat",
+    "resultatAide": "Quel effet ou quel écart avez-vous mesuré ?",
+    "source": "Source des chiffres",
+    "sourceAide": "Note privée, effacée à la fermeture.",
+    "apercu": "Aperçu de la puce",
+    "vide": "Votre texte apparaîtra ici.",
+    "long": "Limitez la puce à 1 000 caractères.",
+    "manque": "Indiquez la source du résultat chiffré avant l’ajout.",
+    "ajouter": "Ajouter au CV",
+    "ajoutee": "Réalisation ajoutée au CV."
+  },
   "exemple": {
     "titre": "Associer un exemple",
     "aide": "Les exemples qui reprennent des mots de l’offre apparaissent en premier. Vérifiez le lien avant de le valider. Le texte du CV reste inchangé.",

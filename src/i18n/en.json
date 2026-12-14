@@ -1,4 +1,22 @@
 {
+  "guide": {
+    "titre": "Write an achievement",
+    "aide": "Only the preview text will be added to your resume.",
+    "contexte": "Context",
+    "contexteAide": "What was the scope and frequency?",
+    "action": "Action (required)",
+    "actionAide": "Describe your contribution using a precise verb.",
+    "resultat": "Result",
+    "resultatAide": "Describe an observed outcome or a measured variance.",
+    "source": "Source of figures",
+    "sourceAide": "Private note, excluded from the resume and discarded on close.",
+    "apercu": "Bullet preview",
+    "vide": "Your text will appear here.",
+    "long": "Keep the bullet within 1,000 characters.",
+    "manque": "Provide the source of the numerical result before adding it.",
+    "ajouter": "Add to resume",
+    "ajoutee": "Achievement added to the resume."
+  },
   "exemple": {
     "titre": "Link an example",
     "aide": "Examples that share words with the posting appear first. Verify the match before confirming. The resume text stays unchanged.",
