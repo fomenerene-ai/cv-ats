@@ -272,3 +272,66 @@ html:has(dialog[open]) {
     padding: 22px 24px 12px;
   }
 }
+
+/* Le visuel partage la ligne du titre sur mobile et la colonne des conseils sur grand écran. */
+.premier-cv {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  border-radius: 22px;
+  background: linear-gradient(120deg, #f3f1ff 10%, #ded8ff 85%);
+  box-shadow: 0 12px 42px -18px #30267929;
+}
+.intro-cv {
+  padding: 20px 0 20px 20px;
+  align-self: center;
+}
+.illustration-cv {
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  padding-block: 8px;
+}
+.creation-cv,
+.conseils-cv {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 20px;
+}
+.conseils-cv {
+  background: #f9f9ff;
+  border-top: 1px solid #e8e6f4;
+}
+@media (width >= 48rem) {
+  .premier-cv {
+    --marge: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    background:
+      radial-gradient(ellipse at 86% 20%, #dcd5ff, transparent 40%),
+      linear-gradient(150deg, #eeeaff, #f4f3ff);
+  }
+  .intro-cv,
+  .creation-cv {
+    grid-column: 1;
+    background: white;
+    padding-inline: var(--marge);
+  }
+  .intro-cv {
+    align-self: stretch;
+    padding-block: 40px 24px;
+  }
+  .creation-cv {
+    padding-block: 0 40px;
+  }
+  .illustration-cv {
+    padding-block: 28px 0;
+  }
+  .illustration-cv svg {
+    max-height: 270px;
+  }
+  .conseils-cv {
+    background: transparent;
+    border: 0;
+    padding: 24px var(--marge) 40px;
+  }
+}

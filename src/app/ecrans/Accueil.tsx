@@ -1,5 +1,5 @@
 import { classementCv, classerCv } from '../../db/classement';
-import { IllustrationCv } from '../composants/IllustrationCv';
+import { IllustrationCv, VignetteCv } from '../composants/IllustrationCv';
 import { Icone } from '../composants/Icone';
 import { SuiviAccueil } from '../composants/SuiviAccueil';
 import { aujourdhui } from '../../features/candidatures/rappels';
@@ -117,18 +117,21 @@ export function Accueil() {
     })
     .sort((a, b) => Number(favoris.has(b.id)) - Number(favoris.has(a.id)));
   return (
-    <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-7 sm:py-10">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-7">
+    <div className="mx-auto max-w-[1120px] px-4 py-4 sm:px-7 sm:py-8">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
         <h1 className="flex items-center gap-3 text-[28px] font-bold tracking-tight sm:text-[34px]">
           {t('app.accueil')}
           {!vide && (
-            <span className="rounded-xl border border-slate-200 bg-white px-3 py-1 text-base font-semibold text-slate-600">
+            <span className="rounded-full bg-accent-light px-3 py-1 text-base font-semibold text-accent">
               {cvs?.length}
             </span>
           )}
         </h1>
-        <div className="flex w-full gap-2 sm:w-auto">
-          <Link to="/realisations" className="secondaire max-sm:flex-1 max-sm:gap-1 max-sm:px-2">
+        <div className={`flex gap-2 ${vide ? '' : 'w-full sm:w-auto'}`}>
+          <Link
+            to="/realisations"
+            className="secondaire max-sm:flex-1 max-sm:gap-1 max-sm:px-2 max-sm:text-[13px]"
+          >
             <Icone nom="banque" taille={18} />
             {t('banque.titre')}
           </Link>
@@ -164,7 +167,7 @@ export function Accueil() {
               {t('accueil.liste')}
             </h2>
             <div
-              className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1"
+              className="mb-3 grid grid-cols-3 gap-1 rounded-xl bg-[#e9e9f4] p-1"
               role="group"
               aria-label={t('classement.titre')}
             >
@@ -177,7 +180,7 @@ export function Accueil() {
                     setVue(v);
                     setInfo('');
                   }}
-                  className="flex items-center justify-center gap-1 rounded-lg text-[13px] font-semibold text-slate-700 hover:bg-slate-50 aria-pressed:bg-accent-light aria-pressed:text-accent sm:gap-2 sm:text-sm"
+                  className="flex items-center justify-center gap-1 rounded-lg text-[13px] font-semibold text-slate-700 hover:bg-slate-50 aria-pressed:bg-white aria-pressed:text-accent aria-pressed:shadow-sm sm:gap-2 sm:text-sm"
                 >
                   {t('classement.' + v)} <span className="tabular-nums">{comptes[v]}</span>
                 </button>
@@ -281,15 +284,15 @@ export function Accueil() {
               {liste?.map((cv) => (
                 <li
                   key={cv.id}
-                  className="surface flex items-center gap-2 p-3 hover:border-blue-300 sm:gap-4 sm:p-5"
+                  className="surface flex items-center gap-2 p-3 hover:border-accent/50 hover:shadow-md focus-within:border-accent sm:gap-4 sm:p-4"
                   data-testid="cv-ligne"
                 >
                   <Link
                     to={`/cv/${cv.id}`}
                     className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg sm:gap-4"
                   >
-                    <span className="grid h-14 w-11 shrink-0 place-items-center rounded-lg border border-blue-100 bg-accent-light text-accent sm:h-16 sm:w-14">
-                      <Icone nom="documents" taille={25} />
+                    <span className="grid shrink-0 place-items-center rounded-xl bg-accent-light p-2 text-accent sm:p-3">
+                      <VignetteCv />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-snug group-hover:text-accent sm:text-lg">
@@ -305,11 +308,11 @@ export function Accueil() {
                         </span>
                       )}
                       {cv.id === actifs[0]?.id && (
-                        <span className="mt-1 block text-xs font-semibold text-accent">
+                        <span className="mt-1 block w-fit rounded-md bg-accent-light px-1.5 py-0.5 text-xs font-semibold text-accent">
                           {t('accueil.recent')}
                         </span>
                       )}
-                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 sm:text-[13px]">
                         <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-bold">
                           {cv.langue.toUpperCase()}
                         </span>
@@ -399,23 +402,32 @@ export function Accueil() {
         )}
         <section
           aria-labelledby="titre-nouveau"
-          className={`surface overflow-hidden ${vide ? 'grid md:grid-cols-2' : 'lg:sticky lg:top-5'}`}
+          className={`surface overflow-hidden ${vide ? 'premier-cv' : 'p-5 sm:p-6 lg:sticky lg:top-5'}`}
         >
-          <div className={vide ? 'p-5 sm:p-9 lg:px-14 lg:py-10' : 'p-5 sm:p-6'}>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-light text-accent">
-                <Icone nom="plus" taille={23} />
-              </div>
-              <h2 id="titre-nouveau" className="text-xl font-bold sm:text-2xl">
+          <div className={vide ? 'intro-cv' : 'mb-5'}>
+            <div className="flex items-center gap-3">
+              {!vide && (
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-light text-accent">
+                  <Icone nom="plus" taille={23} />
+                </span>
+              )}
+              <h2
+                id="titre-nouveau"
+                className={vide ? 'text-2xl font-bold md:text-[28px]' : 'text-xl font-bold'}
+              >
                 {t('accueil.nouveau')}
               </h2>
             </div>
             {vide && (
-              <p className="mb-6 text-[15px] leading-6 text-slate-600">{t('accueil.vide')}</p>
+              <p className="mt-1.5 text-sm leading-5 text-slate-600 md:text-base md:leading-6">
+                {t('accueil.vide')}
+              </p>
             )}
+          </div>
+          <div className={vide ? 'creation-cv' : undefined}>
             <form onSubmit={(e) => void creer(e)} className="grid gap-4">
               <div>
-                <label htmlFor="nom-cv" className="mb-1.5 block text-sm font-medium">
+                <label htmlFor="nom-cv" className="mb-1.5 block text-sm font-semibold">
                   {t('accueil.nomCv')}
                 </label>
                 <input
@@ -428,7 +440,7 @@ export function Accueil() {
                 />
               </div>
               <div>
-                <label htmlFor="langue-cv" className="mb-1.5 block text-sm font-medium">
+                <label htmlFor="langue-cv" className="mb-1.5 block text-sm font-semibold">
                   {t('accueil.langueCv')}
                 </label>
                 <select
@@ -442,7 +454,7 @@ export function Accueil() {
                 </select>
               </div>
               <div>
-                <label htmlFor="modele-cv" className="mb-1.5 block text-sm font-medium">
+                <label htmlFor="modele-cv" className="mb-1.5 block text-sm font-semibold">
                   {t('accueil.modele')}
                 </label>
                 <select
@@ -458,13 +470,13 @@ export function Accueil() {
                     </option>
                   ))}
                 </select>
-                <p id="modele-aide" className="mt-1.5 text-sm text-slate-600">
+                <p id="modele-aide" className="mt-2 text-[13px] leading-5 text-slate-600">
                   {t('accueil.modeleAide')}
                 </p>
               </div>
               {pistes.length > 0 && (
-                <div className="rounded-md bg-slate-50 p-3 text-sm" data-testid="pistes-modele">
-                  <p className="mb-1 font-medium">{t('accueil.pistes')}</p>
+                <div className="rounded-xl bg-accent-light p-4 text-sm" data-testid="pistes-modele">
+                  <p className="mb-1 font-semibold text-indigo-950">{t('accueil.pistes')}</p>
                   <ul className="list-disc space-y-1 pl-5 text-slate-700">
                     {pistes.map((p) => (
                       <li key={p}>{p}</li>
@@ -477,35 +489,37 @@ export function Accueil() {
                 <Icone nom="suite" taille={18} />
               </button>
             </form>
-            <Link to="/importer" className="secondaire mt-3 w-full">
+            <Link to="/importer" className="secondaire mt-3 min-h-12 w-full max-sm:text-[13px]">
               <Icone nom="importer" taille={18} />
               {t('import.lien')}
             </Link>
           </div>
           {vide && (
-            <div className="relative hidden place-items-center bg-linear-to-br from-[#eef4ff] to-[#dee8ff] p-5 md:grid">
-              <IllustrationCv />
+            <div className="contents md:flex md:flex-col md:justify-center md:col-start-2 md:row-span-2 md:row-start-1">
+              <div className="illustration-cv">
+                <IllustrationCv />
+              </div>
+              <ol className="conseils-cv grid gap-5">
+                {(['contenu', 'analyse', 'telecharger'] as const).map((nom) => (
+                  <li key={nom} className="flex gap-3">
+                    <span
+                      className={`grid size-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm ${nom === 'analyse' ? 'text-orange-800' : nom === 'contenu' ? 'text-accent' : 'text-teal-800'}`}
+                    >
+                      <Icone nom={nom} />
+                    </span>
+                    <div>
+                      <h3 className="font-semibold">{t(`accueil.${nom}`)}</h3>
+                      <p className="mt-1 text-sm leading-5 text-slate-600">
+                        {t(`accueil.${nom}Aide`)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           )}
         </section>
       </div>
-      {vide && (
-        <ol className="mt-6 grid gap-5 sm:mt-9 md:grid-cols-3 md:gap-8">
-          {(['contenu', 'analyse', 'telecharger'] as const).map((nom) => (
-            <li key={nom} className="flex gap-3">
-              <span
-                className={`grid size-10 shrink-0 place-items-center rounded-xl ${nom === 'analyse' ? 'bg-violet-100 text-violet-800' : nom === 'contenu' ? 'bg-blue-100 text-accent' : 'bg-teal-100 text-teal-800'}`}
-              >
-                <Icone nom={nom} />
-              </span>
-              <div>
-                <h3 className="font-semibold">{t(`accueil.${nom}`)}</h3>
-                <p className="mt-1 text-sm leading-5 text-slate-600">{t(`accueil.${nom}Aide`)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
       <p className="mt-7 hidden items-center gap-2 text-sm text-slate-600 sm:flex lg:hidden">
         <Icone nom="securite" className="text-teal-700" taille={18} />
         {t('app.local')}
