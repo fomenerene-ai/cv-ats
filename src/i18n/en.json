@@ -1,4 +1,28 @@
 {
+  "agenda": {
+    "titre": "Calendar",
+    "tableau": "Board",
+    "champ": {
+      "limite": "Application deadline",
+      "entretien": "Interview date",
+      "heure": "Local time (optional)"
+    },
+    "limite": "Deadline",
+    "entretien": "Interview",
+    "relance": "Follow-up",
+    "precedent": "Previous month",
+    "suivant": "Next month",
+    "mois": "Events this month",
+    "ceMois": "Current month",
+    "voirMois": "Full month",
+    "jour_zero": "{{date}}, no events",
+    "jour_one": "{{date}}, 1 event",
+    "jour_other": "{{date}}, {{count}} events",
+    "vide": "No events for this selection. Add a deadline or interview from an application.",
+    "videJour": "No events on this day.",
+    "erreur": "Could not save this date. Try again.",
+    "prochain": "Next interview"
+  },
   "doublons": {
     "nombre_one": "One similar application already exists",
     "nombre_other": "{{count}} similar applications found",

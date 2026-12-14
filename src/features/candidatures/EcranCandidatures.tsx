@@ -1,3 +1,5 @@
+import { Calendrier } from './Calendrier';
+import { useSearchParams } from 'react-router';
 import {
   DndContext,
   KeyboardSensor,
@@ -33,6 +35,8 @@ export function EcranCandidatures() {
   const { t } = useTranslation();
   const large = useMediaQuery('(min-width: 1024px)');
   const toutes = useLiveQuery(() => db.candidatures.toArray(), []);
+  const [params, changerVue] = useSearchParams();
+  const agenda = params.get('vue') === 'calendrier';
   const [recherche, setRecherche] = useState('');
   const [onglet, setOnglet] = useState<StatutCandidature>('a_postuler');
   const [erreur, setErreur] = useState('');
@@ -81,11 +85,28 @@ export function EcranCandidatures() {
           />
         </div>
       )}
+      {toutes && toutes.length > 0 && (
+        <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1 sm:max-w-sm">
+          {(['tableau', 'calendrier'] as const).map((v) => (
+            <button
+              type="button"
+              key={v}
+              aria-pressed={agenda === (v === 'calendrier')}
+              onClick={() => changerVue(v === 'tableau' ? {} : { vue: v }, { replace: true })}
+              className="flex items-center justify-center gap-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 aria-pressed:bg-accent-light aria-pressed:text-accent"
+            >
+              <Icone nom={v === 'tableau' ? 'sections' : 'calendrier'} taille={17} />
+              {t(v === 'tableau' ? 'agenda.tableau' : 'agenda.titre')}
+            </button>
+          ))}
+        </div>
+      )}
+      {agenda && toutes && toutes.length > 0 && <Calendrier liste={filtrer(toutes, recherche)} />}
       {erreur && <p className="text-red-700">{erreur}</p>}
-      {toutes && toutes.length > 0 && large && (
+      {toutes && toutes.length > 0 && !agenda && large && (
         <Colonnes colonnes={colonnes} onDeplacer={(c, s) => void deplacer(c, s)} />
       )}
-      {toutes && toutes.length > 0 && !large && (
+      {toutes && toutes.length > 0 && !agenda && !large && (
         <div>
           <div
             role="tablist"

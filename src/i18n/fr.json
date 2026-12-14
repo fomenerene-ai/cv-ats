@@ -1,4 +1,28 @@
 {
+  "agenda": {
+    "titre": "Calendrier",
+    "tableau": "Tableau",
+    "champ": {
+      "limite": "Date limite de dépôt",
+      "entretien": "Date de l’entretien",
+      "heure": "Heure locale (facultative)"
+    },
+    "limite": "Date limite",
+    "entretien": "Entretien",
+    "relance": "Relance",
+    "precedent": "Mois précédent",
+    "suivant": "Mois suivant",
+    "mois": "Événements du mois",
+    "ceMois": "Mois en cours",
+    "voirMois": "Tout le mois",
+    "jour_zero": "{{date}}, aucun événement",
+    "jour_one": "{{date}}, 1 événement",
+    "jour_other": "{{date}}, {{count}} événements",
+    "vide": "Aucun événement pour cette sélection. Ajoutez une échéance ou un entretien depuis une fiche de candidature.",
+    "videJour": "Aucun événement ce jour.",
+    "erreur": "Échec de l’enregistrement de la date. Réessayez.",
+    "prochain": "Prochain entretien"
+  },
   "doublons": {
     "nombre_one": "Une candidature similaire existe déjà",
     "nombre_other": "{{count}} candidatures similaires trouvées",

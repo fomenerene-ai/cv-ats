@@ -1,3 +1,4 @@
+import { modifierAgenda } from './agenda';
 import {
   candidatureSchema,
   nouvelId,
@@ -126,9 +127,10 @@ export async function marquerEnvoyee(
 
 /** Supprime la candidature, son PDF et sa copie figée. L'offre reste (elle peut servir ailleurs). */
 export async function supprimerCandidature(c: Candidature) {
-  await db.transaction('rw', [db.candidatures, db.versions, db.pieces], async () => {
+  await db.transaction('rw', [db.candidatures, db.versions, db.pieces, db.parametres], async () => {
     await db.pieces.where('candidatureId').equals(c.id).delete();
     if (c.versionId) await db.versions.delete(c.versionId);
+    await modifierAgenda(c.id, null);
     await db.candidatures.delete(c.id);
   });
 }

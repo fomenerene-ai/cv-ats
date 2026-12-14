@@ -57,9 +57,10 @@ export function Accueil() {
       setInfo(t('classement.erreur'));
     }
   }
-  const [jour, setJour] = useState(() => aujourdhui());
+  const [maintenant, setMaintenant] = useState(() => new Date());
+  const jour = aujourdhui(maintenant);
   useEffect(() => {
-    const actualiser = () => setJour(aujourdhui());
+    const actualiser = () => setMaintenant(new Date());
     const timer = window.setInterval(actualiser, 60_000);
     document.addEventListener('visibilitychange', actualiser);
     return () => {
@@ -143,7 +144,9 @@ export function Accueil() {
           )}
         </div>
       </div>
-      {cvs && <SuiviAccueil jour={jour} sansCv={vide} />}
+      {cvs && (
+        <SuiviAccueil heure={maintenant.toTimeString().slice(0, 5)} jour={jour} sansCv={vide} />
+      )}
       {/* Tant que la base n'a pas répondu, rien n'est montré : la page ne bascule pas de
           « aucun CV » à la liste sous les yeux de l'utilisateur. */}
       <div

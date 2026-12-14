@@ -1,4 +1,5 @@
 const traces = {
+  calendrier: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
   etoile: 'm12 2 3.1 6.4 7 1-5.1 5 1.2 7L12 18l-6.2 3.4 1.2-7-5.1-5 7-1Z',
   archive: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
   actualiser: 'M20 5v5h-5m5 0a8 8 0 0 0-14-3M4 19v-5h5m-5 0a8 8 0 0 0 14 3',
